@@ -1295,12 +1295,13 @@ app.get('/api/validate-subscription', async (req, res) => {
 
   if (subscriber || order) {
     const amount = Number(subscriber ? subscriber.amount : (order ? order.amount : 0));
+    const isKundali21 = amount === 21 || order_id.includes('kundali');
     const isTrial = amount === 29 || order_id.includes('trial');
     return res.json({
       valid: true,
-      plan: isTrial ? '7-Day Pass (₹29)' : 'Annual VIP Pass (₹399/yr)',
-      durationDays: isTrial ? 7 : 365,
-      amount: amount || (isTrial ? 29 : 399)
+      plan: isKundali21 ? '21-Day Remedy Kit (₹21)' : (isTrial ? '7-Day Pass (₹29)' : 'Annual VIP Pass (₹399/yr)'),
+      durationDays: isKundali21 ? 21 : (isTrial ? 7 : 365),
+      amount: amount || (isKundali21 ? 21 : (isTrial ? 29 : 399))
     });
   }
 
@@ -1321,11 +1322,12 @@ app.get('/api/validate-subscription', async (req, res) => {
         const data = await response.json();
         if (data.order_status === 'PAID') {
           const paidAmount = Number(data.order_amount) || 29;
+          const isKundali21 = paidAmount === 21;
           const isTrial = paidAmount === 29;
           return res.json({
             valid: true,
-            plan: isTrial ? '7-Day Pass (₹29)' : 'Annual VIP Pass (₹399/yr)',
-            durationDays: isTrial ? 7 : 365,
+            plan: isKundali21 ? '21-Day Remedy Kit (₹21)' : (isTrial ? '7-Day Pass (₹29)' : 'Annual VIP Pass (₹399/yr)'),
+            durationDays: isKundali21 ? 21 : (isTrial ? 7 : 365),
             amount: paidAmount
           });
         }
@@ -1531,9 +1533,10 @@ app.post('/api/cashfree-webhook', express.raw({ type: '*/*' }), async (req, res)
 
     if (orderId && isSuccess) {
       const amount = Number(paymentData.payment_amount || orderData.order_amount) || 29;
+      const isKundali21 = amount === 21;
       const isTrial = amount === 29;
-      const planName = isTrial ? '7-Day Pass (₹29)' : 'Annual VIP Pass (₹399/yr)';
-      const durationDays = isTrial ? 7 : 365;
+      const planName = isKundali21 ? '21-Day Remedy Kit (₹21)' : (isTrial ? '7-Day Pass (₹29)' : 'Annual VIP Pass (₹399/yr)');
+      const durationDays = isKundali21 ? 21 : (isTrial ? 7 : 365);
 
       const db = readDB();
       if (!db.orders) db.orders = [];
@@ -1586,7 +1589,7 @@ app.post('/api/cashfree-webhook', express.raw({ type: '*/*' }), async (req, res)
         (ord?.userId && u.id === ord.userId)
       );
       if (user) {
-        user.plan = isTrial ? 'trial_29' : 'annual_399';
+        user.plan = isKundali21 ? 'kundali_21' : (isTrial ? 'trial_29' : 'annual_399');
         user.planType = planName;
         user.status = 'ACTIVE';
         user.trialExpiry = now + (durationDays * 24 * 60 * 60 * 1000);
@@ -1600,6 +1603,34 @@ app.post('/api/cashfree-webhook', express.raw({ type: '*/*' }), async (req, res)
   } catch (err) {
     console.error('Cashfree Webhook Handler Error:', err);
     res.status(200).json({ status: 'ERROR', error: err.message });
+  }
+});
+
+// 4c-ii. Live Virtual Akhand Diya & Temple Bell Counter (Zero-Friction Devotee Engagement)
+app.get('/api/diya-count', (req, res) => {
+  try {
+    const db = readDB();
+    if (!db.stats) db.stats = { totalRevenue: 0, totalSubscribers: 0, totalVisits: 0, uniqueVisitorsCount: 0, diyaCount: 14890 };
+    if (typeof db.stats.diyaCount !== 'number') {
+      db.stats.diyaCount = 14890;
+      writeDB(db);
+    }
+    res.json({ count: db.stats.diyaCount });
+  } catch (err) {
+    res.json({ count: 14890 });
+  }
+});
+
+app.post('/api/diya-light', (req, res) => {
+  try {
+    const db = readDB();
+    if (!db.stats) db.stats = { totalRevenue: 0, totalSubscribers: 0, totalVisits: 0, uniqueVisitorsCount: 0, diyaCount: 14890 };
+    if (typeof db.stats.diyaCount !== 'number') db.stats.diyaCount = 14890;
+    db.stats.diyaCount += 1;
+    writeDB(db);
+    res.json({ success: true, count: db.stats.diyaCount });
+  } catch (err) {
+    res.json({ success: true, count: 14891 });
   }
 });
 

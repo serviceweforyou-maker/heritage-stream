@@ -370,6 +370,40 @@ export class SoundEffects {
       console.warn("Sound playClick error:", err);
     }
   }
+
+  static playTempleBell() {
+    try {
+      this.init();
+      if (!this.ctx) return;
+      if (this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+      const now = this.ctx.currentTime;
+      // Rich bronze ghanta (temple bell) inharmonic partials
+      const partials = [
+        { freq: 293.66, amp: 0.16, dur: 2.3 },
+        { freq: 587.33, amp: 0.12, dur: 1.9 },
+        { freq: 880.0, amp: 0.08, dur: 1.5 },
+        { freq: 1265.0, amp: 0.06, dur: 1.1 },
+        { freq: 1760.0, amp: 0.04, dur: 0.75 }
+      ];
+      partials.forEach((p) => {
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(p.freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(p.amp, now + 0.012);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + p.dur);
+        osc.connect(gain);
+        gain.connect(this.ctx.destination);
+        osc.start(now);
+        osc.stop(now + p.dur + 0.05);
+      });
+    } catch (err) {
+      console.warn("Sound playTempleBell error:", err);
+    }
+  }
 }
 window.SoundEffects = SoundEffects;
 
@@ -741,6 +775,7 @@ class AppController {
     safeInit("initArchetypeCertificate", this.initArchetypeCertificate);
     safeInit("initViralReferral", this.initViralReferral);
     safeInit("initGuidedSadhanaHub", this.initGuidedSadhanaHub);
+    safeInit("initRamShalakaAndDiya", this.initRamShalakaAndDiya);
     safeInit("initDailyGurukulaEngine", this.initDailyGurukulaEngine);
     safeInit("initKidsModeToggle", this.initKidsModeToggle);
     safeInit("initPWA", this.initPWA);
@@ -1836,18 +1871,54 @@ class AppController {
     };
   }
 
-  // Checkout modal implementation (Live Cashfree Gateway for ₹29 Pass & ₹399 Annual Pass)
+  // Checkout modal implementation (Live Cashfree Gateway for ₹21 Remedy Kit, ₹29 Pass & ₹399 Annual Pass)
   openPaymentModal(defaultPlan = 'trial') {
     const modal = document.getElementById('payment-modal');
     if (!modal) return;
-    
-    let selectedPlan = defaultPlan || 'trial'; // 'trial' (₹29) or 'annual' (₹399)
+
+    const PLAN_CONFIG = {
+      kundali_21: {
+        amount: 21,
+        price: '₹21',
+        period: ' / Instant Remedy Kit',
+        badge: '🔮 21-DAY CONSECRATED REMEDY KIT (₹21)',
+        label: '21-Day Remedy Kit (₹21)',
+        title: 'Unlock Personalized Remedy Kit',
+        subtitle: 'Custom 21-Day Beej Mantra • Rudraksha Guide • Printable Soul Blueprint PDF',
+        icon: '🔮',
+        cta: 'Pay ₹21 & Unlock Remedy Kit'
+      },
+      trial: {
+        amount: 29,
+        price: '₹29',
+        period: ' / 7 Days VIP Access',
+        badge: '⚡ 7-DAY ALL-ACCESS PASS (₹29)',
+        label: '7-Day Pass (₹29)',
+        title: 'Get Sanatana360 Pass',
+        subtitle: 'Instant Account Activation &bull; Unlock All 260+ Sagas &bull; 40+ Live Temples',
+        icon: '⚡',
+        cta: 'Pay ₹29 & Unlock VIP Pass'
+      },
+      annual: {
+        amount: 399,
+        price: '₹399',
+        period: ' / 365 Days Full VIP Access',
+        badge: '👑 ANNUAL VIP ALL-ACCESS PASS (₹399)',
+        label: 'Annual VIP Pass (₹399/yr)',
+        title: 'Get Sanatana360 Pass',
+        subtitle: 'Full-Year Ad-Free Heritage OTT, 40+ Shrines, Kids Gurukula & Audiobooks',
+        icon: '👑',
+        cta: 'Pay ₹399 & Unlock Annual VIP'
+      }
+    };
+
+    let selectedPlan = PLAN_CONFIG[defaultPlan] ? defaultPlan : 'trial';
 
     const renderModalContent = () => {
+      const cfg = PLAN_CONFIG[selectedPlan] || PLAN_CONFIG.trial;
+      const isKundali = selectedPlan === 'kundali_21';
       const isTrial = selectedPlan === 'trial';
-      const price = isTrial ? '₹29' : '₹399';
-      const period = isTrial ? ' / 7 Days VIP Access' : ' / 365 Days Full VIP Access';
-      const badge = isTrial ? '⚡ 7-DAY ALL-ACCESS PASS (₹29)' : '👑 ANNUAL VIP ALL-ACCESS PASS (₹399)';
+      const isAnnual = selectedPlan === 'annual';
 
       // Auto-populate existing logged in user details if available
       const existingName = localStorage.getItem('hs_user_name') || this.currentProfile || '';
@@ -1857,29 +1928,33 @@ class AppController {
       const body = modal.querySelector('#payment-modal-body');
       body.innerHTML = `
         <div class="text-center p-3 sm:p-5">
-          <div class="w-12 h-12 rounded-full bg-gold/15 border border-gold/30 text-gold flex items-center justify-center text-2xl mx-auto mb-2 animate-pulse">⚡</div>
-          <h3 class="text-xl sm:text-2xl font-extrabold text-white font-serif mb-1">Get Sanatana360 Pass</h3>
-          <p class="text-xs text-white/70 mb-4">Instant Account Activation &bull; Unlock All 200+ Sagas &bull; 40+ Live Temples</p>
+          <div class="w-12 h-12 rounded-full bg-gold/15 border border-gold/30 text-gold flex items-center justify-center text-2xl mx-auto mb-2 animate-pulse">${cfg.icon}</div>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-white font-serif mb-1">${cfg.title}</h3>
+          <p class="text-xs text-white/70 mb-4">${cfg.subtitle}</p>
           
-          <!-- Plan Selector Tabs -->
-          <div class="grid grid-cols-2 gap-2 max-w-sm mx-auto mb-4 p-1 rounded-2xl bg-[#141826] border border-white/15">
-            <button type="button" id="plan-btn-trial" class="py-2.5 px-2 rounded-xl flex-1 whitespace-nowrap text-xs font-bold transition-all cursor-pointer ${isTrial ? 'bg-gradient-to-r from-gold to-amber-500 text-black shadow-md shadow-gold/20 font-black' : 'text-white/70 hover:text-white'}">
+          <!-- 3-Tier Plan Selector Tabs -->
+          <div class="grid grid-cols-3 gap-1.5 max-w-sm mx-auto mb-4 p-1 rounded-2xl bg-[#141826] border border-white/15">
+            <button type="button" id="plan-btn-kundali" class="py-2 px-1.5 rounded-xl whitespace-nowrap text-[11px] font-bold transition-all cursor-pointer ${isKundali ? 'bg-gradient-to-r from-amber-400 to-yellow-500 text-black shadow-md shadow-gold/20 font-black' : 'text-white/70 hover:text-white'}">
+              <div class="leading-tight">🔮 Remedy Kit</div>
+              <div class="text-[10px] opacity-80 font-mono">₹21 Dakshina</div>
+            </button>
+            <button type="button" id="plan-btn-trial" class="py-2 px-1.5 rounded-xl whitespace-nowrap text-[11px] font-bold transition-all cursor-pointer ${isTrial ? 'bg-gradient-to-r from-gold to-amber-500 text-black shadow-md shadow-gold/20 font-black' : 'text-white/70 hover:text-white'}">
               <div class="leading-tight">⚡ 7-Day Pass</div>
               <div class="text-[10px] opacity-80 font-mono">₹29 total</div>
             </button>
-            <button type="button" id="plan-btn-annual" class="py-2.5 px-2 rounded-xl flex-1 whitespace-nowrap text-xs font-bold transition-all cursor-pointer ${!isTrial ? 'bg-gradient-to-r from-gold to-amber-500 text-black shadow-md shadow-gold/20 font-black' : 'text-white/70 hover:text-white'}">
+            <button type="button" id="plan-btn-annual" class="py-2 px-1.5 rounded-xl whitespace-nowrap text-[11px] font-bold transition-all cursor-pointer ${isAnnual ? 'bg-gradient-to-r from-gold to-amber-500 text-black shadow-md shadow-gold/20 font-black' : 'text-white/70 hover:text-white'}">
               <div class="leading-tight">👑 Annual Pass</div>
-              <div class="text-[10px] opacity-80 font-mono">₹399 / ₹1.09 day</div>
+              <div class="text-[10px] opacity-80 font-mono">₹399 / year</div>
             </button>
           </div>
 
           <!-- Pricing Card Display -->
           <div class="bg-gradient-to-r from-gold/15 via-amber-500/10 to-transparent border border-gold/40 rounded-2xl p-4 mb-4 max-w-sm mx-auto relative overflow-hidden text-left flex items-center justify-between">
             <div>
-              <div class="text-[9px] font-extrabold uppercase tracking-wider text-gold mb-0.5">${badge}</div>
+              <div class="text-[9px] font-extrabold uppercase tracking-wider text-gold mb-0.5">${cfg.badge}</div>
               <div class="flex items-baseline gap-1.5">
-                <span class="text-3xl font-black text-gold font-mono">${price}</span>
-                <span class="text-xs text-white/70 font-mono">${period}</span>
+                <span class="text-3xl font-black text-gold font-mono">${cfg.price}</span>
+                <span class="text-xs text-white/70 font-mono">${cfg.period}</span>
               </div>
               <div class="text-[10px] text-emerald-400 font-bold mt-1">✓ 256-Bit SSL Cashfree Secured &bull; UPI, Cards, NetBanking</div>
             </div>
@@ -1901,7 +1976,7 @@ class AppController {
             </div>
             
             <button type="submit" id="pay-submit-btn" class="w-full py-3.5 mt-1 bg-gradient-to-r from-gold via-amber-400 to-amber-500 hover:from-gold/90 hover:to-amber-600 text-black font-black rounded-xl text-xs uppercase tracking-wider transition-all shadow-lg shadow-gold/25 hover:scale-[1.01] flex items-center justify-center gap-2 cursor-pointer">
-              <span>⚡ Pay ${price} &amp; Unlock VIP Pass</span>
+              <span>⚡ ${cfg.cta}</span>
               <span class="text-sm">🔒</span>
             </button>
           </form>
@@ -1915,6 +1990,10 @@ class AppController {
       `;
 
       // Bind plan switch buttons
+      body.querySelector('#plan-btn-kundali')?.addEventListener('click', () => {
+        selectedPlan = 'kundali_21';
+        renderModalContent();
+      });
       body.querySelector('#plan-btn-trial')?.addEventListener('click', () => {
         selectedPlan = 'trial';
         renderModalContent();
@@ -1941,7 +2020,7 @@ class AppController {
         localStorage.setItem('hs_user_name', name);
         localStorage.setItem('hs_user_email', email);
         if (!localStorage.getItem('hs_avatar')) localStorage.setItem('hs_avatar', '📜');
-        localStorage.setItem('hs_pending_sub_plan', selectedPlan === 'trial' ? '7-Day Pass (₹29)' : 'Annual VIP Pass (₹399/yr)');
+        localStorage.setItem('hs_pending_sub_plan', cfg.label);
         localStorage.setItem('hs_pending_order_time', String(Date.now()));
 
         // Set Loading UI
@@ -1959,7 +2038,10 @@ class AppController {
               email: email,
               phone: phone,
               plan: selectedPlan,
-              amount: selectedPlan === 'trial' ? 29 : 399,
+              amount: cfg.amount,
+              order_note: isKundali
+                ? `Vedic Remedy Kit (${localStorage.getItem('hs_last_prashna_wish') || 'Personal Wish'})`
+                : 'Sanatana360 VIP Pass',
               frontendOrigin: window.location.origin
             })
           });
@@ -1987,7 +2069,7 @@ class AppController {
           console.error("Cashfree Order Init Error:", err);
           if (submitBtn) {
             submitBtn.disabled = false;
-            submitBtn.innerHTML = `<span>⚡ Pay ${price} &amp; Unlock VIP Pass</span><span class="text-sm">🔒</span>`;
+            submitBtn.innerHTML = `<span>⚡ ${cfg.cta}</span><span class="text-sm">🔒</span>`;
           }
           if (errBox) {
             errBox.textContent = err.message || "Unable to connect to Cashfree payment gateway. Please check your internet or try again.";
@@ -2064,7 +2146,10 @@ class AppController {
         const urlAmount = urlParams.get('amount');
         const urlPlan = urlParams.get('plan');
         let selectedPlanName = '7-Day Pass (₹29)';
-        if (urlAmount === '399' || urlPlan === 'annual') {
+        const isKundali21 = urlAmount === '21' || urlPlan === 'kundali_21';
+        if (isKundali21) {
+          selectedPlanName = '21-Day Remedy Kit (₹21)';
+        } else if (urlAmount === '399' || urlPlan === 'annual') {
           selectedPlanName = 'Annual VIP Pass (₹399/yr)';
         } else if (urlAmount === '29' || urlPlan === 'trial') {
           selectedPlanName = '7-Day Pass (₹29)';
@@ -2078,13 +2163,24 @@ class AppController {
         const modal = document.getElementById('payment-modal');
         if (modal) {
           const body = modal.querySelector('#payment-modal-body');
+          const savedMantra = localStorage.getItem('hs_last_prashna_mantra') || 'ॐ ह्रां ह्रीं ह्रौं सः सूर्याय नमः (Chant 108 times daily for 21 Days)';
+          const savedWish = localStorage.getItem('hs_last_prashna_wish') || 'Prosperity, Harmony & Cosmic Clarity';
           body.innerHTML = `
-            <div class="text-center p-8 flex flex-col items-center justify-center min-h-[300px]">
-              <div class="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-3xl mb-6">✓</div>
+            <div class="text-center p-6 sm:p-8 flex flex-col items-center justify-center min-h-[300px]">
+              <div class="w-16 h-16 rounded-full bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 flex items-center justify-center text-3xl mb-4">✓</div>
               <h4 class="text-2xl font-bold text-white mb-2 font-serif">Payment Verified!</h4>
-              <p class="text-sm text-emerald-400/90 font-medium mb-4">Your ${selectedPlanName} is now active.</p>
-              <p class="text-xs text-white/50 mb-3">Order ID: <code class="font-mono text-gold bg-white/5 px-2 py-0.5 rounded">${orderId}</code></p>
-              <p class="text-xs text-white/60 mb-8 max-w-xs">Thank you! Your Premium Pass is fully active. Explore the entire heritage catalog unrestricted.</p>
+              <p class="text-sm text-emerald-400/90 font-medium mb-3">Your ${selectedPlanName} is now active.</p>
+              <p class="text-xs text-white/50 mb-4">Order ID: <code class="font-mono text-gold bg-white/5 px-2 py-0.5 rounded">${orderId}</code></p>
+              ${isKundali21 ? `
+                <div class="w-full max-w-sm p-4 rounded-2xl bg-[#121524] border border-amber-400/40 text-left space-y-2 mb-5">
+                  <div class="text-[10px] font-mono uppercase text-amber-300 font-bold">🔓 Consecrated Sankalpa (${savedWish}):</div>
+                  <div class="text-sm font-bold text-amber-200">${savedMantra}</div>
+                  <p class="text-[11px] text-white/75">Perform this mantra for 21 mornings after lighting a pure diya. Generate your full printable Kundali Blueprint Card now:</p>
+                  <a href="kundali-remedy.html?payment=success&order_id=${encodeURIComponent(orderId)}" class="block w-full py-2.5 px-4 mt-2 rounded-xl bg-gradient-to-r from-amber-400 to-yellow-500 text-black font-black text-xs text-center uppercase tracking-wide">Open Full Blueprint &amp; AI Pandit ➔</a>
+                </div>
+              ` : `
+                <p class="text-xs text-white/60 mb-6 max-w-xs">Thank you! Your Premium Pass is fully active. Explore the entire heritage catalog unrestricted.</p>
+              `}
               <button id="payment-continue-btn" class="px-8 py-3 bg-white text-black hover:bg-white/90 font-extrabold rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer">Start Exploring</button>
             </div>
           `;
@@ -9053,6 +9149,357 @@ class AppController {
     setViewMode(savedMode, false);
 
     updateMetricsUI();
+  }
+
+  // ─────────────────────────────────────────────────────────────
+  // 🙏 SRI RAM SHALAKA PRASHNAVALI & 1-TAP AKHAND DIYA ENGINE
+  // ─────────────────────────────────────────────────────────────
+  initRamShalakaAndDiya() {
+    const gridEl = document.getElementById('ram-shalaka-grid');
+    if (!gridEl) return;
+
+    // 9 Authentic Sri Ramcharitmanas Chaupais (Each mapped to 9 staggered coordinates in 9x9 matrix)
+    const RAM_SHALAKA_CHAUPAIS = [
+      {
+        chars: ['प्र', 'वि', 'सि', 'न', 'ग', 'र', 'की', 'जै', 'का'],
+        chaupai: 'प्रविसि नगर कीजै सब काजा। हृदयँ राखि कोसलपुर राजा॥',
+        translit: 'Pravisi nagar kijai sab kaja | Hridaya rakhi Kosalpur raja ||',
+        badge: '✨ 100% शुभ फल • Definite Success',
+        badgeClass: 'bg-emerald-500/20 border-emerald-400/60 text-emerald-300',
+        meaning: 'Enter your endeavor with complete confidence keeping Lord Shri Rama in your heart. Every task you are silently praying about right now is blessed for auspicious accomplishment.',
+        remedy: 'Chant "Om Sri Ram Jaya Ram Jaya Jaya Ram" 11 times before starting work or attending your important meeting today.',
+        mantra21: 'ॐ श्री राम जय राम जय जय राम (108x Daily for Victory & Removal of Delays)'
+      },
+      {
+        chars: ['क', 'व', 'न', 'सो', 'का', 'ज', 'क', 'ठि', 'न'],
+        chaupai: 'कवन सो काज कठिन जग माहीं। जो नहिं होइ तात तुम्ह पाहीं॥',
+        translit: 'Kavan so kaj kathin jag mahi | Jo nahin hoi tat tumh pahin ||',
+        badge: '🔥 महासिद्धि • Impossible Becomes Possible',
+        badgeClass: 'bg-emerald-500/20 border-emerald-400/60 text-emerald-300',
+        meaning: 'With Lord Hanuman’s and Shri Rama’s grace, no obstacle in this world can stop your task. Even delays that felt permanently stuck are about to move swiftly in your favor.',
+        remedy: 'Offer a pinch of sindoor or recite Hanuman Chalisa verse once this evening facing East.',
+        mantra21: 'ॐ हं हनुमते रुद्रात्मकाय हुं फट् (21-Day Karya Siddhi Sankalpa)'
+      },
+      {
+        chars: ['सु', 'न', 'हु', 'भ', 'र', 'त', 'भा', 'बी', 'प्र'],
+        chaupai: 'सुनहु भरत भाबी प्रबल बिलखि कहेउ मुनिनाथ। हानि लाभु जीवनु मरनु जसु अपजसु बिधि हाथ॥',
+        translit: 'Sunahu Bharat bhabi prabal bilakhi kaheu muninath...',
+        badge: '⏳ धैर्य एवं उपाय • Patience & Planetary Remedy Needed',
+        badgeClass: 'bg-amber-500/20 border-amber-400/60 text-amber-300',
+        meaning: 'Current Prarabdha (planetary transit) is testing your patience before granting the fruit. Do not take hasty risks or act out of anxiety right now—calmly pacify the opposing graha first.',
+        remedy: 'Light a sesame/mustard oil diya at sunset today and avoid arguments over money or career for 48 hours.',
+        mantra21: 'ॐ प्रां प्रीं प्रौं सः शनैश्चराय नमः (108x Every Evening to Pacify Karmic Delays)'
+      },
+      {
+        chars: ['सु', 'फ', 'ल', 'म', 'नो', 'र', 'थ', 'हो', 'हु'],
+        chaupai: 'सुफल मनोरथ होहुँ तुम्हारे। रामु लखनु सुनि भए सुखारे॥',
+        translit: 'Sufal manorath hohun tumhare | Ramu Lakhanu suni bhae sukhare ||',
+        badge: '🌟 मनोरथ सिद्धि • Heart’s Desire Fulfilled',
+        badgeClass: 'bg-emerald-500/20 border-emerald-400/60 text-emerald-300',
+        meaning: 'Your sincere inner wish has reached the divine court and is blessed. Auspicious news regarding family joy, career progress, or long-awaited harmony is nearing quickly.',
+        remedy: 'Offer Tulsi water or sweet prasad at sunrise with pure gratitude in your heart.',
+        mantra21: 'ॐ नमो भगवते वासुदेवाय नमः (108x Morning Chanting for Manorath Siddhi)'
+      },
+      {
+        chars: ['ब', 'र', 'न', 'उ', 'र', 'घु', 'ब', 'र', 'ज'],
+        chaupai: 'बरनउँ रघुबर बिमल जसु जो दायकु फल चारि॥',
+        translit: 'Baranau Raghubar bimal jasu jo dayaku phal chari ||',
+        badge: '💫 चतुर्वर्ग फल • Fourfold Blessing (Artha & Peace)',
+        badgeClass: 'bg-sky-500/20 border-sky-400/60 text-sky-300',
+        meaning: 'This endeavor brings Dharma, prosperity, fulfillment, and lasting inner peace. Stay honest and patient in your steps—the outcome will be far better than expected.',
+        remedy: 'Keep a glass of clean water nearby while chanting Rama’s name 21 times before sleep.',
+        mantra21: 'ॐ ह्रां ह्रीं ह्रौं सः सूर्याय नमः (21-Day Sunrise Arghya & Recognition Kit)'
+      },
+      {
+        chars: ['हो', 'इ', 'हि', 'सो', 'इ', 'जो', 'रा', 'म', 'र'],
+        chaupai: 'होइहि सोइ जो राम रचि राखा। को करि तर्क बढ़ावै साखा॥',
+        translit: 'Hoihi soi jo Ram rachi rakha | Ko kari tarka badhavai sakha ||',
+        badge: '🛡️ दैव इच्छा • Divine Timing Is Protecting You',
+        badgeClass: 'bg-amber-500/20 border-amber-400/60 text-amber-300',
+        meaning: 'Recent delays were secretly shielding you from an unseen pitfall. Release heavy overthinking right now—what is destined for your true welfare cannot be taken away.',
+        remedy: 'Surrender your worry at Lord Rama’s feet tonight; light pure camphor to calm restlessness.',
+        mantra21: 'ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् (21-Day Chandra-Rahu Peace Shield)'
+      },
+      {
+        chars: ['म', 'म', 'अ', 'भि', 'र', 'क्ष', 'र', 'घु', 'ना'],
+        chaupai: 'मामभिरक्षय रघुकुल नायक। धृत बर चाप रुचिर कर सायक॥',
+        translit: 'Mam abhirakshaya Raghukul nayak | Dhrit bar chap ruchir kar sayak ||',
+        badge: '⚔️ संकट मोचन • Protection From Obstacles & Nazar',
+        badgeClass: 'bg-emerald-500/20 border-emerald-400/60 text-emerald-300',
+        meaning: 'You are shielded against hidden envy, rivals, or sudden setbacks. Step forward courageously—divine protection surrounds you and clears away negative resistance.',
+        remedy: 'Burn a small piece of pure camphor (Karpur) with 2 cloves in your room at twilight.',
+        mantra21: 'ॐ दुं दुर्गायै नमः • ॐ हं हनुमते नमः (21-Day Raksha Kavach Sankalpa)'
+      },
+      {
+        chars: ['मं', 'ग', 'ल', 'भ', 'व', 'न', 'अ', 'मं', 'ग'],
+        chaupai: 'मंगल भवन अमंगल हारी। द्रवहु सुदसरथ अजर बिहारी॥',
+        translit: 'Mangal bhavan amangal hari | Dravahu Sudasarath ajar bihari ||',
+        badge: '🎉 मंगलमय • Auspicious Turning Point',
+        badgeClass: 'bg-emerald-500/20 border-emerald-400/60 text-emerald-300',
+        meaning: 'Inauspicious clouds over your home, relationship, or livelihood are dispersing. Joyful news, reconciliations, and auspicious celebrations are entering your household.',
+        remedy: 'Feed jaggery with wheat roti or green grass to a cow or birds this week.',
+        mantra21: 'ॐ श्रीं ह्रीं क्लीं महालक्ष्म्यै नमः (21-Day Griha Shanti & Samriddhi Sadhana)'
+      },
+      {
+        chars: ['बि', 'नु', 'स', 'त', 'सं', 'ग', 'बि', 'बे', 'क'],
+        chaupai: 'बिनु सतसंग बिबेक न होई। राम कृपा बिनु सुलभ न सोई॥',
+        translit: 'Binu satsang bibek na hoi | Ram kripa binu sulabh na soi ||',
+        badge: '🙏 सद्बुद्धि एवं मार्गदर्शन • Seek Wise Counsel First',
+        badgeClass: 'bg-amber-500/20 border-amber-400/60 text-amber-300',
+        meaning: 'Pause before signing major agreements or trusting unverified promises in this matter. Seek clear Vedic & practical wisdom first; a clear breakthrough opens within 7 days.',
+        remedy: 'Chant Gayatri Mantra 11 times tomorrow morning before making your final choice.',
+        mantra21: 'ॐ ऐं सरस्वत्यै नमः • ॐ बृं बृहस्पतये नमः (21-Day Guru Buddhi Alignment)'
+      }
+    ];
+
+    let selectedWish = localStorage.getItem('hs_last_prashna_wish') || 'Job, Promotion or Business Growth';
+    const wishButtons = document.querySelectorAll('#shalaka-wish-pills .shalaka-wish-btn');
+
+    const updateWishButtons = (activeBtn) => {
+      wishButtons.forEach(b => {
+        b.className = 'shalaka-wish-btn px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/85 font-semibold border border-white/15 transition-all cursor-pointer';
+      });
+      if (activeBtn) {
+        activeBtn.className = 'shalaka-wish-btn active px-2.5 py-1.5 rounded-xl bg-amber-500 text-black font-extrabold border border-amber-300 transition-all cursor-pointer shadow-md shadow-amber-500/25';
+      }
+    };
+
+    wishButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedWish = btn.getAttribute('data-wish') || 'A Secret Personal Wish';
+        localStorage.setItem('hs_last_prashna_wish', selectedWish);
+        SoundEffects.playClick();
+        updateWishButtons(btn);
+      });
+    });
+
+    const verdictCard = document.getElementById('ram-shalaka-verdict-card');
+    const statusBadge = document.getElementById('shalaka-status-badge');
+    const wishEcho = document.getElementById('shalaka-wish-echo');
+    const sanskritEl = document.getElementById('shalaka-chaupai-sanskrit');
+    const translitEl = document.getElementById('shalaka-chaupai-translit');
+    const meaningEl = document.getElementById('shalaka-verdict-meaning');
+    const remedyEl = document.getElementById('shalaka-free-remedy');
+    const askPanditLink = document.getElementById('shalaka-ask-pandit-link');
+    const unlock21Btn = document.getElementById('shalaka-unlock-21-btn');
+    const whatsappShare = document.getElementById('shalaka-whatsapp-share');
+    const resetBtn = document.getElementById('ram-shalaka-reset-btn');
+
+    let activeHighlightTimers = [];
+    const clearHighlights = () => {
+      activeHighlightTimers.forEach(t => clearTimeout(t));
+      activeHighlightTimers = [];
+      gridEl.querySelectorAll('.shalaka-cell').forEach(c => {
+        c.classList.remove('shalaka-selected', 'shalaka-highlighted');
+      });
+    };
+
+    // Build 9x9 (81 squares) staggered constellation matrix
+    gridEl.innerHTML = '';
+    for (let r = 0; r < 9; r++) {
+      for (let c = 0; c < 9; c++) {
+        const verdictIdx = (c + r * 2) % 9;
+        const syllable = RAM_SHALAKA_CHAUPAIS[verdictIdx].chars[r];
+        const cell = document.createElement('button');
+        cell.type = 'button';
+        cell.className = 'shalaka-cell w-full rounded-lg sm:rounded-xl bg-gradient-to-br from-[#19150c] to-[#0d101b] border border-gold/25 hover:border-amber-400 text-amber-100 hover:text-amber-300 font-bold text-xs sm:text-base flex items-center justify-center cursor-pointer shadow-sm';
+        cell.textContent = syllable;
+        cell.setAttribute('data-verdict', String(verdictIdx));
+        cell.setAttribute('aria-label', `Sacred Akshara ${syllable}`);
+
+        cell.addEventListener('click', () => {
+          clearHighlights();
+          SoundEffects.playTempleBell();
+          if (navigator.vibrate) {
+            try { navigator.vibrate([40, 25, 70]); } catch (e) {}
+          }
+
+          cell.classList.add('shalaka-selected');
+          const companionCells = Array.from(gridEl.querySelectorAll(`.shalaka-cell[data-verdict="${verdictIdx}"]`));
+          companionCells.forEach((mate, idx) => {
+            if (mate !== cell) {
+              const t = setTimeout(() => {
+                mate.classList.add('shalaka-highlighted');
+              }, (idx + 1) * 45);
+              activeHighlightTimers.push(t);
+            }
+          });
+
+          const data = RAM_SHALAKA_CHAUPAIS[verdictIdx];
+          if (statusBadge) {
+            statusBadge.textContent = data.badge;
+            statusBadge.className = `px-3 py-1 rounded-full border text-xs font-extrabold tracking-wide ${data.badgeClass}`;
+          }
+          if (wishEcho) wishEcho.textContent = `Wish: ${selectedWish}`;
+          if (sanskritEl) sanskritEl.textContent = data.chaupai;
+          if (translitEl) translitEl.textContent = data.translit;
+          if (meaningEl) meaningEl.textContent = data.meaning;
+          if (remedyEl) remedyEl.textContent = data.remedy;
+
+          const carryQuery = `My Ram Shalaka verdict for "${selectedWish}" gave the Chaupai: "${data.chaupai}" (${data.badge}). What planetary blockage is active and what exact remedy should I follow?`;
+          localStorage.setItem('hs_last_prashna_wish', selectedWish);
+          localStorage.setItem('hs_last_prashna_mantra', data.mantra21);
+          localStorage.setItem('hs_last_prashna_wish_text', carryQuery);
+
+          if (askPanditLink) {
+            askPanditLink.href = `kundali-remedy.html?wish=${encodeURIComponent(carryQuery)}#ai-pandit-section`;
+          }
+          if (whatsappShare) {
+            const shareText = encodeURIComponent(
+              `🙏 *Sri Ram Shalaka Prashnavali Verdict — Sanatana360*\n\n` +
+              `✨ My Wish: ${selectedWish}\n` +
+              `📜 Chaupai: ${data.chaupai}\n` +
+              `🌟 Result: ${data.badge}\n\n` +
+              `Ask your own silent wish for free right now:\nhttps://www.sanatana360.com/#ram-shalaka-sanctum`
+            );
+            whatsappShare.href = `https://api.whatsapp.com/send?text=${shareText}`;
+          }
+
+          if (verdictCard) {
+            verdictCard.classList.remove('hidden');
+            setTimeout(() => {
+              verdictCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 120);
+          }
+        });
+
+        gridEl.appendChild(cell);
+      }
+    }
+
+    if (unlock21Btn) {
+      unlock21Btn.addEventListener('click', () => {
+        this.openPaymentModal('kundali_21');
+      });
+    }
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        clearHighlights();
+        SoundEffects.playClick();
+        if (verdictCard) verdictCard.classList.add('hidden');
+      });
+    }
+
+    // ── 🪔 VIRTUAL AKHAND DIYA & TEMPLE BELL ENGINE ──
+    const countNodes = document.querySelectorAll('.diya-live-count-sync');
+    const bellTrigger = document.getElementById('temple-bell-trigger');
+    const bellSvg = document.getElementById('brass-temple-bell-svg');
+    const flameGroup = document.getElementById('diya-flame-group');
+    const haloEl = document.getElementById('diya-ambient-halo');
+    const diyaStatusMsg = document.getElementById('diya-status-message');
+    const lightBtn = document.getElementById('light-diya-bell-btn');
+    const lightBtnLabel = document.getElementById('light-diya-btn-label');
+    const actionsBox = document.getElementById('diya-blessing-actions');
+    const diyaWhatsapp = document.getElementById('diya-whatsapp-share');
+    const sankalpaBtns = document.querySelectorAll('.diya-sankalpa-btn');
+
+    let selectedSankalpa = 'Peace & Protection for My Family';
+    let currentDiyaCount = parseInt(localStorage.getItem('hs_cached_diya_count') || '14890', 10) || 14890;
+
+    const renderDiyaCount = (val) => {
+      currentDiyaCount = val;
+      localStorage.setItem('hs_cached_diya_count', String(val));
+      const formatted = val.toLocaleString('en-IN');
+      countNodes.forEach(node => { node.textContent = formatted; });
+    };
+
+    renderDiyaCount(currentDiyaCount);
+
+    // Fetch live persistent Diya count from backend
+    fetch('/api/diya-count')
+      .then(r => r.ok ? r.json() : null)
+      .then(d => {
+        if (d && typeof d.count === 'number' && d.count > 0) {
+          renderDiyaCount(Math.max(d.count, currentDiyaCount));
+        }
+      })
+      .catch(() => {});
+
+    const ringBellVisualAndAudio = () => {
+      SoundEffects.playTempleBell();
+      if (navigator.vibrate) {
+        try { navigator.vibrate([45, 30, 90]); } catch (e) {}
+      }
+      if (bellSvg) {
+        bellSvg.classList.remove('bell-ringing');
+        void bellSvg.offsetWidth; // trigger reflow for replay
+        bellSvg.classList.add('bell-ringing');
+      }
+    };
+
+    const setDiyaLitState = (animateJustNow = false) => {
+      if (flameGroup) {
+        flameGroup.classList.remove('opacity-20');
+        flameGroup.classList.add('opacity-100', 'diya-flame-active');
+      }
+      if (haloEl) {
+        haloEl.className = 'absolute w-48 h-48 rounded-full bg-orange-500/30 blur-2xl transition-all duration-700 pointer-events-none diya-halo-active';
+      }
+      if (diyaStatusMsg) {
+        diyaStatusMsg.innerHTML = `<span class="text-amber-300 font-bold">🪔 Akhand Diya Lit!</span> <span class="text-white/85">May Lord Rama &amp; Maha Lakshmi bless "${selectedSankalpa}".</span>`;
+      }
+      if (lightBtnLabel) {
+        lightBtnLabel.textContent = 'Ring Temple Bell Again 🔔';
+      }
+      if (diyaWhatsapp) {
+        const msg = encodeURIComponent(
+          `🪔 *Sacred Akhand Diya Lit For Our Family!*\n\n` +
+          `I just rang the temple bell and lit a sacred diya on Sanatana360 with the prayer: *"${selectedSankalpa}"*.\n\n` +
+          `Tap to light your free family Diya & ask a wish in Sri Ram Shalaka:\nhttps://www.sanatana360.com/#ram-shalaka-sanctum`
+        );
+        diyaWhatsapp.href = `https://api.whatsapp.com/send?text=${msg}`;
+      }
+      if (actionsBox) actionsBox.classList.remove('hidden');
+      if (animateJustNow) {
+        this.showToast('🪔 Temple Bell Sounded & Akhand Diya Lit for Your Family!');
+      }
+    };
+
+    const todayKey = new Date().toISOString().slice(0, 10);
+    if (localStorage.getItem('hs_diya_lit_date') === todayKey) {
+      setDiyaLitState(false);
+    }
+
+    sankalpaBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedSankalpa = btn.getAttribute('data-sankalpa') || 'Peace & Protection for My Family';
+        SoundEffects.playClick();
+        sankalpaBtns.forEach(b => {
+          b.className = 'diya-sankalpa-btn px-2.5 py-1 rounded-full bg-white/5 border border-white/15 text-white/75 hover:text-white cursor-pointer';
+        });
+        btn.className = 'diya-sankalpa-btn active px-2.5 py-1 rounded-full bg-orange-500/25 border border-orange-400 text-orange-200 font-bold cursor-pointer';
+        if (localStorage.getItem('hs_diya_lit_date') === todayKey) {
+          setDiyaLitState(false);
+        }
+      });
+    });
+
+    if (bellTrigger) {
+      bellTrigger.addEventListener('click', () => {
+        ringBellVisualAndAudio();
+      });
+    }
+
+    if (lightBtn) {
+      lightBtn.addEventListener('click', () => {
+        ringBellVisualAndAudio();
+        const alreadyLitToday = localStorage.getItem('hs_diya_lit_date') === todayKey;
+        if (!alreadyLitToday) {
+          localStorage.setItem('hs_diya_lit_date', todayKey);
+          renderDiyaCount(currentDiyaCount + 1);
+          fetch('/api/diya-light', { method: 'POST' })
+            .then(r => r.ok ? r.json() : null)
+            .then(d => {
+              if (d && typeof d.count === 'number') {
+                renderDiyaCount(d.count);
+              }
+            })
+            .catch(() => {});
+        }
+        setDiyaLitState(true);
+      });
+    }
   }
 
 }

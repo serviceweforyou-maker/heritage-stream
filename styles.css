@@ -1452,3 +1452,69 @@ header#main-header nav {
 #human-eye #eye-pupil-group {
   will-change: transform;
 }
+
+/* =============================================
+   🙏 SRI RAM SHALAKA PRASHNAVALI & AKHAND DIYA SHRINE
+   ============================================= */
+@keyframes bellSwing {
+  0% { transform: rotate(0deg); }
+  15% { transform: rotate(22deg); }
+  35% { transform: rotate(-18deg); }
+  55% { transform: rotate(12deg); }
+  75% { transform: rotate(-7deg); }
+  90% { transform: rotate(3deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.bell-ringing {
+  animation: bellSwing 1.4s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  transform-origin: top center;
+}
+
+@keyframes diyaFlicker {
+  0%, 100% { transform: scale(1) skewX(-1deg); opacity: 0.95; }
+  25% { transform: scale(1.06, 1.1) skewX(2deg); opacity: 1; }
+  50% { transform: scale(0.96, 1.04) skewX(-2deg); opacity: 0.9; }
+  75% { transform: scale(1.04, 1.08) skewX(1.5deg); opacity: 1; }
+}
+
+.diya-flame-active {
+  animation: diyaFlicker 1.2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+@keyframes diyaGlowPulse {
+  0%, 100% { transform: scale(1); opacity: 0.55; }
+  50% { transform: scale(1.18); opacity: 0.85; }
+}
+
+.diya-halo-active {
+  animation: diyaGlowPulse 2.4s ease-in-out infinite;
+}
+
+.shalaka-cell {
+  aspect-ratio: 1 / 1;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.shalaka-cell:hover {
+  transform: scale(1.12);
+  z-index: 5;
+}
+
+.shalaka-cell.shalaka-highlighted {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.35), rgba(212, 175, 55, 0.2)) !important;
+  border-color: #f59e0b !important;
+  color: #fde68a !important;
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.5);
+  transform: scale(1.06);
+}
+
+.shalaka-cell.shalaka-selected {
+  background: linear-gradient(135deg, #fbbf24, #f59e0b) !important;
+  border-color: #fef3c7 !important;
+  color: #090a0f !important;
+  box-shadow: 0 0 22px rgba(251, 191, 36, 0.85);
+  transform: scale(1.15);
+  z-index: 10;
+}

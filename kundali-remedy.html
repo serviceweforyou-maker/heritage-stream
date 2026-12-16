@@ -727,7 +727,7 @@
         const payload = {
           name: window.currentDevotee.name || 'Devotee',
           email: 'seeker@sanatana360.com',
-          phone: '9035442904',
+          phone: '9876543210',
           plan: 'kundali_21',
           amount: 21,
           order_note: `Vedic Kundali Remedy (${window.currentDevotee.problem})`,
@@ -778,16 +778,18 @@
       document.getElementById('remedy-rudraksha').textContent = window.currentDevotee.rudraksha || '7-Mukhi Nepali Rudraksha';
       document.getElementById('remedy-charity').textContent = window.currentDevotee.charity || 'Sesame Oil Peepal Diya';
 
-      // WhatsApp Share Link
+      // WhatsApp Share Link (Share personalized consecrated report with family / self)
       const waText = encodeURIComponent(
-        `Namaste Sanatana360 Pandit Ji! 🙏\n\nI have unlocked my Vedic Kundali & Graha Remedy on Sanatana360:\n` +
+        `🕉️ *My Consecrated Vedic Kundali & 21-Day Remedy Report — Sanatana360*\n\n` +
         `• Name: ${window.currentDevotee.name || 'Devotee'}\n` +
         `• Birth: ${window.currentDevotee.dob || ''} (${window.currentDevotee.place || ''})\n` +
         `• Lagna: ${window.currentDevotee.lagna || 'Simha'} | Rashi: ${window.currentDevotee.rashi || 'Vrischika'}\n` +
         `• Concern: ${window.currentDevotee.problem || 'Life Guidance'}\n` +
-        `• Order: ${orderId || 'CF_PAID_21'}\n\nPlease bless my family and share guidance on my 21-Day Sankalp!`
+        `• Sacred Mantra: ${(window.currentDevotee.mantra || '').replace(/&bull;/g, '•')}\n` +
+        `• Order ID: ${orderId || 'CF_PAID_21'}\n\n` +
+        `Discover your Vedic Kundali & Ask AI Pandit Ji Free:\nhttps://www.sanatana360.com/kundali-remedy.html`
       );
-      document.getElementById('whatsapp-share-report-btn').href = `https://api.whatsapp.com/send?phone=919035442904&text=${waText}`;
+      document.getElementById('whatsapp-share-report-btn').href = `https://api.whatsapp.com/send?text=${waText}`;
 
       // Render Canvas Card
       window.renderBlueprintCard();
@@ -906,6 +908,18 @@
           if (cached.name) window.currentDevotee = cached;
         } catch(e) {}
         window.revealUnlockedRemedy(orderId);
+      } else {
+        const prefillWish = urlParams.get('wish') || localStorage.getItem('hs_last_prashna_wish_text');
+        if (prefillWish) {
+          const qInput = document.getElementById('ai-pandit-query');
+          if (qInput) {
+            qInput.value = prefillWish;
+          }
+          if (urlParams.get('wish')) {
+            const sec = document.getElementById('ai-pandit-section');
+            if (sec) setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 250);
+          }
+        }
       }
     });
   </script>

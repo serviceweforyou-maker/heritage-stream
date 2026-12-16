@@ -1770,7 +1770,7 @@
   }
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="styles.css?v=158.0">
+  <link rel="stylesheet" href="styles.css?v=160.0">
   <link rel="stylesheet" href="flipbook.css?v=143.0">
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap&display=swap" rel="stylesheet">
   <script>
@@ -2196,7 +2196,32 @@
   </section>
 
   <!-- ── ⚡ 6-APP QUICK LAUNCHER DOCK (Instant 1-Tap Access) ── -->
-  <section id="quick-launcher-dock" class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 pb-2">
+  <section id="quick-launcher-dock" class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 pb-2 space-y-3">
+    <!-- ── 🙏 ABOVE-THE-FOLD 1-TAP FREE ORACLE & FAMILY DIYA STRIP ── -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+      <a href="#ram-shalaka-sanctum" onclick="document.getElementById('ram-shalaka-sanctum')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return false;" class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#211509] via-[#2d1c0a] to-[#1a1108] border border-amber-400/60 hover:border-amber-300 shadow-lg shadow-amber-500/15 hover:scale-[1.01] transition-all cursor-pointer group">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="text-xl sm:text-2xl flex-shrink-0 group-hover:scale-110 transition-transform">🙏</span>
+          <div class="min-w-0">
+            <div class="text-xs sm:text-sm font-black text-amber-300 truncate">Sri Ram Shalaka Prashnavali (Free)</div>
+            <div class="text-[10.5px] text-white/75 truncate">Think of your wish &amp; tap any letter for Lord Rama's Verdict</div>
+          </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-amber-400 text-black font-black text-[10px] uppercase tracking-wide flex-shrink-0 whitespace-nowrap">Ask Wish ➔</span>
+      </a>
+
+      <a href="#akhand-diya-card" onclick="document.getElementById('akhand-diya-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return false;" class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#1f120b] via-[#26140c] to-[#140c08] border border-orange-400/50 hover:border-amber-300 shadow-lg shadow-orange-500/10 hover:scale-[1.01] transition-all cursor-pointer group">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="text-xl sm:text-2xl flex-shrink-0 animate-pulse">🪔</span>
+          <div class="min-w-0">
+            <div class="text-xs sm:text-sm font-black text-orange-300 truncate">Ring Temple Bell &amp; Light Free Diya</div>
+            <div class="text-[10.5px] text-white/75 truncate"><span class="diya-live-count-sync font-mono text-gold font-bold">14,890</span> Diyas lit across India today</div>
+          </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-orange-400 text-black font-black text-[10px] uppercase tracking-wide flex-shrink-0 whitespace-nowrap">Light Diya ➔</span>
+      </a>
+    </div>
+
     <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3.5 text-center">
       
       <!-- App 1: Vedic AI Pandit & Kundali Remedy -->
@@ -2277,6 +2302,225 @@
   <!-- Main Container -->
   
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-16 space-y-12 md:space-y-24 w-full">
+
+    <!-- ── 🙏 SRI RAM SHALAKA PRASHNAVALI & 1-TAP AKHAND DIYA SHRINE (80%+ Visitor Engagement Hub) ── -->
+    <section id="ram-shalaka-sanctum" class="scroll-mt-24 rounded-3xl bg-gradient-to-br from-[#14100b] via-[#0c0e17] to-[#120d18] border-2 border-gold/50 p-4 sm:p-7 shadow-2xl shadow-gold/10 relative overflow-hidden">
+      <div class="absolute -top-24 -left-24 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <!-- Top Header Strip -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-gold/20 pb-4 mb-6 relative z-10">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[10px] font-mono font-bold uppercase tracking-widest">
+            <span>🕉️ Goswami Tulsidas Ramcharitmanas</span>
+            <span>&bull;</span>
+            <span class="text-emerald-300">100% Free &bull; Instant Answer</span>
+          </div>
+          <h2 class="text-xl sm:text-2xl md:text-3xl font-black font-serif text-white leading-tight">
+            Sri Ram Shalaka Prashnavali &amp; <span class="text-gradient-gold">Akhand Diya Shrine</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-white/75 font-sans">
+            No birth time or signup needed. Hold your silent wish in your heart and tap any sacred letter below.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <button type="button" id="ram-shalaka-reset-btn" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-white/80 hover:text-gold transition-all cursor-pointer flex items-center gap-1.5">
+            <span>🔄</span> <span>Reset Grid</span>
+          </button>
+          <a href="kundali-remedy.html#ai-pandit-section" class="px-3.5 py-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/40 text-xs font-bold text-amber-200 transition-all flex items-center gap-1.5">
+            <span>🔮</span> <span>Ask AI Pandit</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start relative z-10">
+
+        <!-- LEFT: 9x9 SRI RAM SHALAKA ORACLE MATRIX (7/12 Cols) -->
+        <div class="lg:col-span-7 space-y-4">
+          <!-- Optional 1-Tap Wish Focus Selector (Zero Typing) -->
+          <div class="space-y-1.5">
+            <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-gold/80 block">Step 1 (Optional) &bull; Tap What Your Heart Is Asking About:</span>
+            <div id="shalaka-wish-pills" class="flex flex-wrap gap-1.5 text-[11px]">
+              <button type="button" data-wish="Job, Promotion or Business Growth" class="shalaka-wish-btn active px-2.5 py-1.5 rounded-xl bg-amber-500 text-black font-extrabold border border-amber-300 transition-all cursor-pointer">💼 Job / Business</button>
+              <button type="button" data-wish="Marriage, Love or Family Harmony" class="shalaka-wish-btn px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/85 font-semibold border border-white/15 transition-all cursor-pointer">💍 Marriage / Love</button>
+              <button type="button" data-wish="Money Recovery, Debt Relief & Prosperity" class="shalaka-wish-btn px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/85 font-semibold border border-white/15 transition-all cursor-pointer">💰 Money / Debt</button>
+              <button type="button" data-wish="Health, Mental Peace & Protection from Nazar" class="shalaka-wish-btn px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/85 font-semibold border border-white/15 transition-all cursor-pointer">🌿 Health / Peace</button>
+              <button type="button" data-wish="A Secret Personal Wish in My Heart" class="shalaka-wish-btn px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/85 font-semibold border border-white/15 transition-all cursor-pointer">✨ Secret Wish</button>
+            </div>
+          </div>
+
+          <!-- Step 2: 9x9 Sacred Grid -->
+          <div class="p-3 sm:p-4 rounded-2xl bg-[#070910] border border-gold/30 shadow-inner space-y-2.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="font-mono font-bold text-amber-300 uppercase tracking-wider">Step 2 &bull; Close Eyes 3s &amp; Tap Any Akshara:</span>
+              <span class="text-white/50 font-mono hidden sm:inline">9&times;9 Sacred Yantra (81 Syllables)</span>
+            </div>
+
+            <div id="ram-shalaka-grid" class="grid grid-cols-9 gap-1 sm:gap-1.5 select-none">
+              <!-- 81 Devanagari tiles injected by app.js -->
+            </div>
+          </div>
+
+          <!-- Step 3: Divine Verdict Reveal Box (Initially Hidden until Tap) -->
+          <div id="ram-shalaka-verdict-card" class="hidden rounded-2xl bg-gradient-to-br from-[#19130a] via-[#12101a] to-[#0b0d16] border-2 border-amber-400/70 p-4 sm:p-5 space-y-4 shadow-2xl shadow-amber-500/20">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/25 pb-3">
+              <div class="flex items-center gap-2">
+                <span class="text-xl">📜</span>
+                <span id="shalaka-status-badge" class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-extrabold tracking-wide">✨ 100% शुभ फल</span>
+              </div>
+              <span id="shalaka-wish-echo" class="text-[10.5px] font-mono text-amber-300/90 bg-black/50 px-2.5 py-1 rounded-lg border border-white/10">Focus: Job / Business</span>
+            </div>
+
+            <!-- Sacred Chaupai Verse -->
+            <div class="p-3.5 rounded-xl bg-black/60 border border-gold/25 text-center space-y-1.5">
+              <span class="text-[9.5px] font-mono uppercase text-gold/80 tracking-widest block">Sri Ramcharitmanas Divine Chaupai</span>
+              <p id="shalaka-chaupai-sanskrit" class="text-base sm:text-lg font-bold text-amber-200 leading-relaxed"></p>
+              <p id="shalaka-chaupai-translit" class="text-[11px] font-mono text-white/60 italic"></p>
+            </div>
+
+            <!-- Clear Meaning + Free Immediate Upay -->
+            <div class="space-y-2 text-xs sm:text-sm">
+              <p id="shalaka-verdict-meaning" class="text-white/90 leading-relaxed font-sans"></p>
+              <div class="p-3 rounded-xl bg-emerald-950/35 border border-emerald-500/30 text-emerald-200 text-xs flex items-start gap-2">
+                <span class="text-base flex-shrink-0">🕉️</span>
+                <div>
+                  <strong class="text-emerald-300 block font-mono uppercase text-[10px]">Free Immediate Mantra &amp; Upay:</strong>
+                  <span id="shalaka-free-remedy"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- High-Converting Order Bridge (From Free Joy -> ₹21 Consecrated Remedy Kit) -->
+            <div class="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-purple-900/25 to-amber-500/10 border border-amber-400/60 space-y-3">
+              <div class="flex items-start gap-2.5">
+                <span class="text-2xl flex-shrink-0">🔮</span>
+                <div>
+                  <h4 class="text-xs sm:text-sm font-black text-amber-200">Want to Clear Planetary Obstacles Blocking This Wish?</h4>
+                  <p class="text-[11px] text-white/75 leading-snug mt-0.5">
+                    Unlock your customized <strong>21-Day Consecrated Beej Mantra, Rudraksha Guide &amp; Yantra Blueprint PDF</strong> for a token Shubh Dakshina of just <strong class="text-amber-300 font-mono">₹21</strong>.
+                  </p>
+                </div>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-2">
+                <button type="button" id="shalaka-unlock-21-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-gold via-amber-400 to-yellow-500 hover:from-amber-400 hover:to-amber-500 text-black font-black text-xs uppercase tracking-wide shadow-lg shadow-amber-500/30 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                  <span>⚡ Unlock 21-Day Remedy Kit (₹21 UPI) ➔</span>
+                </button>
+                <a id="shalaka-ask-pandit-link" href="kundali-remedy.html#ai-pandit-section" class="py-2.5 px-3.5 rounded-xl bg-purple-600/25 hover:bg-purple-600/40 border border-purple-400/50 text-amber-200 font-bold text-xs text-center transition-all flex items-center justify-center gap-1.5 whitespace-nowrap">
+                  <span>🕉️ Ask AI Pandit Free</span>
+                </a>
+                <a id="shalaka-whatsapp-share" href="#" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3.5 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366]/35 border border-[#25D366]/50 text-emerald-300 font-bold text-xs text-center transition-all flex items-center justify-center gap-1.5 whitespace-nowrap">
+                  <span>📲 Share Verdict</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: 1-TAP VIRTUAL AKHAND DIYA & TEMPLE BELL SHRINE (5/12 Cols) -->
+        <div id="akhand-diya-card" class="lg:col-span-5 rounded-2xl bg-gradient-to-b from-[#1a120a] via-[#100d15] to-[#080a12] border border-orange-500/40 p-4 sm:p-5 space-y-4 shadow-xl relative overflow-hidden">
+          <div class="flex items-center justify-between gap-2 border-b border-orange-500/20 pb-3">
+            <div>
+              <h3 class="text-sm sm:text-base font-black font-serif text-white flex items-center gap-1.5">
+                <span>🔔</span> <span>Virtual Temple Bell &amp; Diya</span>
+              </h3>
+              <p class="text-[10.5px] text-white/65">Offer light &amp; invoke divine protection for your home</p>
+            </div>
+            <div class="px-2.5 py-1 rounded-full bg-orange-500/15 border border-orange-400/40 text-orange-300 text-[10px] font-mono font-bold whitespace-nowrap">
+              🪔 <span id="diya-live-count" class="diya-live-count-sync">14,890</span> Lit
+            </div>
+          </div>
+
+          <!-- Visual Interactive Altar (Bell + Akhand Brass Diya SVG) -->
+          <div id="diya-altar-stage" class="relative rounded-2xl bg-[#07080e] border border-gold/25 py-5 px-4 flex flex-col items-center justify-center text-center overflow-hidden min-h-[215px]">
+            <!-- Ambient Halo behind Diya (brightens on light) -->
+            <div id="diya-ambient-halo" class="absolute w-44 h-44 rounded-full bg-orange-500/5 blur-2xl transition-all duration-700 pointer-events-none"></div>
+
+            <!-- Swinging Hanging Brass Bell (Ghanta) -->
+            <button type="button" id="temple-bell-trigger" class="group cursor-pointer mb-2 focus:outline-none" title="Tap to Ring Brass Temple Bell">
+              <svg id="brass-temple-bell-svg" class="w-14 h-16 mx-auto drop-shadow-[0_4px_12px_rgba(212,175,55,0.4)] transition-transform group-hover:scale-105" viewBox="0 0 64 72">
+                <defs>
+                  <linearGradient id="bellGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#fde68a" />
+                    <stop offset="50%" stop-color="#d4af37" />
+                    <stop offset="100%" stop-color="#78350f" />
+                  </linearGradient>
+                </defs>
+                <line x1="32" y1="0" x2="32" y2="14" stroke="#d4af37" stroke-width="3" />
+                <circle cx="32" cy="15" r="4" fill="#fbbf24" />
+                <path d="M 16 50 C 18 26, 23 18, 32 18 C 41 18, 46 26, 48 50 L 54 56 L 10 56 Z" fill="url(#bellGoldGrad)" stroke="#fef3c7" stroke-width="1.2" />
+                <circle cx="32" cy="58" r="4.5" fill="#d97706" />
+              </svg>
+              <span class="text-[9.5px] font-mono text-gold/70 group-hover:text-gold block -mt-1">Tap Bell ➔ 🔔</span>
+            </button>
+
+            <!-- Glowing Akhand Brass Diya SVG -->
+            <div class="relative mt-1">
+              <svg id="akhand-diya-svg" class="w-32 h-24 mx-auto overflow-visible" viewBox="0 0 120 90">
+                <defs>
+                  <linearGradient id="outerFlameGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#fde047" />
+                    <stop offset="60%" stop-color="#f97316" />
+                    <stop offset="100%" stop-color="#dc2626" />
+                  </linearGradient>
+                  <linearGradient id="brassBowlGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#92400e" />
+                    <stop offset="45%" stop-color="#f59e0b" />
+                    <stop offset="100%" stop-color="#78350f" />
+                  </linearGradient>
+                </defs>
+                <!-- Animated Flame Group (hidden or dim until lit) -->
+                <g id="diya-flame-group" class="opacity-20 transition-opacity duration-500">
+                  <path d="M 60 8 C 68 22, 72 34, 60 44 C 48 34, 52 22, 60 8 Z" fill="url(#outerFlameGrad)" />
+                  <path d="M 60 18 C 64 27, 66 35, 60 42 C 54 35, 56 27, 60 18 Z" fill="#fef9c3" />
+                </g>
+                <!-- Diya Cotton Wick -->
+                <line x1="60" y1="42" x2="60" y2="50" stroke="#fef3c7" stroke-width="2.5" stroke-linecap="round" />
+                <!-- Brass Oil Bowl -->
+                <ellipse cx="60" cy="54" rx="34" ry="8" fill="#78350f" stroke="#fbbf24" stroke-width="1.5" />
+                <path d="M 26 54 C 30 74, 90 74, 94 54 Z" fill="url(#brassBowlGrad)" stroke="#d4af37" stroke-width="1.5" />
+                <!-- Brass Base Stand -->
+                <path d="M 46 72 L 74 72 L 80 82 L 40 82 Z" fill="#b45309" stroke="#fbbf24" stroke-width="1.2" />
+              </svg>
+            </div>
+
+            <p id="diya-status-message" class="text-xs text-amber-200/80 font-sans mt-1">
+              Tap below to sound the sacred temple bell &amp; ignite your family Akhand Diya.
+            </p>
+          </div>
+
+          <!-- 1-Tap Sankalpa Choice -->
+          <div class="flex flex-wrap gap-1.5 justify-center text-[10.5px]">
+            <button type="button" data-sankalpa="Peace & Protection for My Family" class="diya-sankalpa-btn active px-2.5 py-1 rounded-full bg-orange-500/25 border border-orange-400 text-orange-200 font-bold cursor-pointer">🙏 Family Peace</button>
+            <button type="button" data-sankalpa="Career & Financial Breakthrough" class="diya-sankalpa-btn px-2.5 py-1 rounded-full bg-white/5 border border-white/15 text-white/75 hover:text-white cursor-pointer">💰 Career Rise</button>
+            <button type="button" data-sankalpa="Good Health & Long Life" class="diya-sankalpa-btn px-2.5 py-1 rounded-full bg-white/5 border border-white/15 text-white/75 hover:text-white cursor-pointer">🌿 Good Health</button>
+          </div>
+
+          <!-- Giant 1-Tap Trigger Button -->
+          <button type="button" id="light-diya-bell-btn" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-orange-500 via-amber-400 to-yellow-500 hover:from-orange-400 hover:to-amber-500 text-black font-black text-xs sm:text-sm uppercase tracking-wider shadow-xl shadow-orange-500/30 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer">
+            <span>🪔</span>
+            <span id="light-diya-btn-label">Light Free Akhand Diya &amp; Ring Bell</span>
+          </button>
+
+          <!-- Post-Light Share & Upgrade Box -->
+          <div id="diya-blessing-actions" class="hidden space-y-2.5 pt-2 border-t border-orange-500/20">
+            <a id="diya-whatsapp-share" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366]/35 border border-[#25D366]/50 text-emerald-300 font-bold text-xs flex items-center justify-center gap-2 transition-all">
+              <span>📲</span> <span>Send Diya Blessing to Family on WhatsApp</span>
+            </a>
+            <div class="grid grid-cols-2 gap-2 text-[11px]">
+              <button type="button" onclick="window.openPaymentModal ? window.openPaymentModal('kundali_21') : (window.location.href='kundali-remedy.html')" class="py-2 px-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 font-bold cursor-pointer">
+                🔮 ₹21 Remedy Kit
+              </button>
+              <button type="button" onclick="window.openPaymentModal ? window.openPaymentModal('trial') : null" class="py-2 px-2 rounded-xl bg-gold/15 hover:bg-gold/30 border border-gold/50 text-gold font-bold cursor-pointer">
+                ⚡ ₹29 Temple Pass
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
 
     <!-- ── ⚡ HIGH-CONVERTING LIMITED-TIME VIP PASS BANNER (Above The Fold) ── -->
     <div id="hero-vip-conversion-banner" class="rounded-3xl bg-gradient-to-r from-[#1a150b] via-[#211a0c] to-[#120f08] border-2 border-gold/70 p-4 sm:p-6 shadow-2xl shadow-gold/15 relative overflow-hidden">
@@ -4485,7 +4729,7 @@
 
   <script src="flipbook.js?v=143.0"></script>
   <script type="module" src="data.js?v=143.0"></script>
-  <script type="module" src="app-prod.js?v=158.0"></script>
+  <script type="module" src="app-prod.js?v=160.0"></script>
   
   <script>
     document.addEventListener('DOMContentLoaded', () => {
