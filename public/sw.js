@@ -1,9 +1,9 @@
-const CACHE_NAME = 'sanatana360-cache-v162';
+const CACHE_NAME = 'sanatana360-cache-v163';
 
 // Critical versioned static assets for offline fallback
 const CRITICAL_ASSETS = [
   '/styles.css?v=160.0',
-  '/app-prod.js?v=162.0',
+  '/app-prod.js?v=163.0',
   '/ai-sevak-chat.js?v=161.0',
   '/images/hampi.jpg',
   '/images/ganesha.jpg',

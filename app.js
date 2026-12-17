@@ -1025,6 +1025,11 @@ class AppController {
                       </button>
                     ` : ''}
 
+                    <button type="button" onclick="document.getElementById('ram-shalaka-sanctum')?.scrollIntoView({ behavior: 'smooth', block: 'start' })" class="px-4 py-2.5 rounded-full bg-[#19120a]/90 hover:bg-amber-500/20 border border-amber-400/70 text-amber-200 font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-lg hover:scale-105 transition-all cursor-pointer" title="Tap a Sacred Letter in Sri Ram Shalaka Prashnavali (Free)">
+                      <span>🙏</span>
+                      <span>Ram Shalaka (Free)</span>
+                    </button>
+
                     <button class="spotlight-slide-watchlist-btn w-10 h-10 rounded-full border-2 border-white/40 hover:border-white bg-black/40 text-white flex items-center justify-center text-lg hover:scale-110 transition-all cursor-pointer backdrop-blur-md" data-id="${item.id}" title="${isOnWatchlist ? 'Remove from My List' : 'Add to My List'}">
                       ${isOnWatchlist ? '✓' : '＋'}
                     </button>
@@ -6479,18 +6484,24 @@ class AppController {
       });
     });
 
-    // Register Service Worker & auto-refresh stale legacy caches once if upgraded
+    // Force clear any legacy SW caches (like v118) & register fresh versioned Service Worker
+    if ('caches' in window) {
+      caches.keys().then((keys) => {
+        keys.filter((k) => k !== 'sanatana360-cache-v163').forEach((k) => caches.delete(k));
+      }).catch(() => {});
+    }
+
     if ('serviceWorker' in navigator) {
       const registerSW = () => {
         const hadController = Boolean(navigator.serviceWorker.controller);
         navigator.serviceWorker.addEventListener('controllerchange', () => {
-          if (hadController && !sessionStorage.getItem('hs_sw_reloaded_v162')) {
-            sessionStorage.setItem('hs_sw_reloaded_v162', '1');
+          if (hadController && !sessionStorage.getItem('hs_sw_reloaded_v163')) {
+            sessionStorage.setItem('hs_sw_reloaded_v163', '1');
             window.location.reload();
           }
         });
-        navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(reg => {
-          console.log('Sanatana360 ServiceWorker registered:', reg.scope);
+        navigator.serviceWorker.register('/sw.js?v=163.0', { updateViaCache: 'none' }).then(reg => {
+          console.log('Sanatana360 ServiceWorker registered v163:', reg.scope);
           reg.update().catch(() => {});
         }).catch(err => {
           console.log('ServiceWorker registration skipped:', err);
