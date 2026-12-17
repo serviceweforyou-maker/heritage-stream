@@ -726,16 +726,6 @@ class AppController {
       this.contentData = DatabaseService.normalizeData(heritageData || (typeof window !== "undefined" ? window.COURSES_DATA : null));
     }
 
-    // Non-blocking background sync for live db updates
-    setTimeout(async () => {
-      try {
-        const liveData = await DatabaseService.fetchContent();
-        if (liveData && liveData.content && liveData.content.length > (this.contentData?.content?.length || 0)) {
-          this.contentData = liveData;
-        }
-      } catch (e) {}
-    }, 1500);
-
     const safeInit = (name, fn) => {
       try {
         if (typeof fn === 'function') {
@@ -748,39 +738,48 @@ class AppController {
       }
     };
 
+    // Phase 1: Immediate above-the-fold interactive UI (Zero blocking)
     safeInit("renderHeader", this.renderHeader);
-    safeInit("initMapExplorer", this.initMapExplorer);
+    safeInit("initRamShalakaAndDiya", this.initRamShalakaAndDiya);
     safeInit("renderSpotlight", this.renderSpotlight);
-    safeInit("renderContentRows", this.renderContentRows);
-    safeInit("setupSubscriptionUI", this.setupSubscriptionUI);
-    safeInit("setupGameToggles", this.setupGameToggles);
-    safeInit("renderScoresDashboard", this.renderScoresDashboard);
-    safeInit("bindRewardsShop", this.bindRewardsShop);
-    safeInit("setupAmbientMusic", this.setupAmbientMusic);
-    safeInit("setupPersonaFilters", this.setupPersonaFilters);
     safeInit("setupSearch", this.setupSearch);
-    safeInit("initDivyaDarshana", this.initDivyaDarshana);
+    safeInit("setupPersonaFilters", this.setupPersonaFilters);
     safeInit("setupProfileSelector", this.setupProfileSelector);
     safeInit("checkPaymentStatus", this.checkPaymentStatus);
-    setTimeout(() => { if (typeof window.syncUserPayment === 'function') window.syncUserPayment(false); }, 1500);
-    safeInit("initVirtualDarshana", this.initVirtualDarshana);
-    safeInit("initGitaCompass", this.initGitaCompass);
-    safeInit("initDoshaAnalyzer", this.initDoshaAnalyzer);
-    safeInit("initRagaTherapy", this.initRagaTherapy);
-    safeInit("initMudraStudio", this.initMudraStudio);
-    safeInit("initVedicMathCalculator", this.initVedicMathCalculator);
-    safeInit("initGurukulaKits", this.initGurukulaKits);
-    safeInit("initMysteryVault", this.initMysteryVault);
-    safeInit("initAskRishiAI", this.initAskRishiAI);
-    safeInit("initArchetypeCertificate", this.initArchetypeCertificate);
-    safeInit("initViralReferral", this.initViralReferral);
+    safeInit("setupSubscriptionUI", this.setupSubscriptionUI);
     safeInit("initGuidedSadhanaHub", this.initGuidedSadhanaHub);
-    safeInit("initRamShalakaAndDiya", this.initRamShalakaAndDiya);
-    safeInit("initDailyGurukulaEngine", this.initDailyGurukulaEngine);
-    safeInit("initKidsModeToggle", this.initKidsModeToggle);
     safeInit("initPWA", this.initPWA);
-    safeInit("initDynamicSEO", this.initDynamicSEO);
-    safeInit("initGrandGranthalaya", this.initGrandGranthalaya);
+
+    // Phase 2: Yield frame before rendering heavy below-the-fold carousels & studios
+    setTimeout(() => {
+      safeInit("renderContentRows", this.renderContentRows);
+      safeInit("initDivyaDarshana", this.initDivyaDarshana);
+      safeInit("initVirtualDarshana", this.initVirtualDarshana);
+      safeInit("initGitaCompass", this.initGitaCompass);
+      safeInit("initDoshaAnalyzer", this.initDoshaAnalyzer);
+      safeInit("initRagaTherapy", this.initRagaTherapy);
+      safeInit("initMudraStudio", this.initMudraStudio);
+      safeInit("initDailyGurukulaEngine", this.initDailyGurukulaEngine);
+      safeInit("initKidsModeToggle", this.initKidsModeToggle);
+    }, 50);
+
+    // Phase 3: Yield again before games, maps, 3D shelves & background sync
+    setTimeout(() => {
+      safeInit("initMapExplorer", this.initMapExplorer);
+      safeInit("initGrandGranthalaya", this.initGrandGranthalaya);
+      safeInit("setupGameToggles", this.setupGameToggles);
+      safeInit("renderScoresDashboard", this.renderScoresDashboard);
+      safeInit("bindRewardsShop", this.bindRewardsShop);
+      safeInit("setupAmbientMusic", this.setupAmbientMusic);
+      safeInit("initVedicMathCalculator", this.initVedicMathCalculator);
+      safeInit("initGurukulaKits", this.initGurukulaKits);
+      safeInit("initMysteryVault", this.initMysteryVault);
+      safeInit("initAskRishiAI", this.initAskRishiAI);
+      safeInit("initArchetypeCertificate", this.initArchetypeCertificate);
+      safeInit("initViralReferral", this.initViralReferral);
+      safeInit("initDynamicSEO", this.initDynamicSEO);
+      if (typeof window.syncUserPayment === 'function') window.syncUserPayment(false);
+    }, 180);
     
     // Listen to hash changes for catalog navigation explorer
     try {
@@ -1234,7 +1233,15 @@ class AppController {
       const icon = categoryIcons[cat] || '✨';
       const displayTitle = categoryTitles[cat] || cat;
 
-      const cardsHTML = items.map(item => this.createContentCardHTML(item, !item.videoUrl && (item.category === 'Audiobooks & Legends' || item.category === 'Ebook & Audio Series'))).join('');
+      const initialItems = items.slice(0, 10);
+      const hasMore = items.length > 10;
+      const cardsHTML = initialItems.map(item => this.createContentCardHTML(item, !item.videoUrl && (item.category === 'Audiobooks & Legends' || item.category === 'Ebook & Audio Series'))).join('');
+      const expandTileHTML = hasMore ? `
+        <button type="button" class="expand-row-btn w-[140px] flex-shrink-0 rounded-lg bg-white/5 hover:bg-gold/15 border border-gold/30 hover:border-gold flex flex-col items-center justify-center gap-2 p-4 text-center cursor-pointer transition-all" data-cat-idx="${catIdx}" data-row="${rowId}">
+          <span class="w-10 h-10 rounded-full bg-gold/20 border border-gold/50 text-gold flex items-center justify-center text-lg font-black">➔</span>
+          <span class="text-xs font-bold text-gold">View All ${items.length}</span>
+          <span class="text-[10px] text-white/60">Tap to load +${items.length - 10} more</span>
+        </button>` : '';
 
       return `
         <div id="${parentId}" class="netflix-row space-y-3 relative group">
@@ -1260,7 +1267,7 @@ class AppController {
           <div class="relative">
             <button class="netflix-row-handle left row-prev-btn hidden md:flex" data-row="${rowId}" aria-label="Scroll Left">‹</button>
             <div id="${rowId}" class="flex gap-4 sm:gap-5 overflow-x-auto pb-4 pt-1 no-scrollbar scroll-smooth scroll-snap-x">
-              ${cardsHTML}
+              ${cardsHTML}${expandTileHTML}
             </div>
             <button class="netflix-row-handle right row-next-btn hidden md:flex" data-row="${rowId}" aria-label="Scroll Right">›</button>
           </div>
@@ -1269,6 +1276,21 @@ class AppController {
     }).filter(Boolean).join('');
 
     standardContainer.innerHTML = rowsHTML;
+
+    // Lazy-expand row remaining cards cleanly on demand
+    standardContainer.querySelectorAll('.expand-row-btn').forEach(btn => {
+      btn.onclick = () => {
+        const catIdx = parseInt(btn.getAttribute('data-cat-idx') || '0', 10);
+        const rowId = btn.getAttribute('data-row');
+        const cat = categories[catIdx];
+        const scrollRow = document.getElementById(rowId);
+        if (!cat || !scrollRow) return;
+        const items = allContent.filter(x => x.category === cat || (cat === 'Docu-Series' && x.category === 'Video Series'));
+        const restHTML = items.slice(10).map(item => this.createContentCardHTML(item, !item.videoUrl && (item.category === 'Audiobooks & Legends' || item.category === 'Ebook & Audio Series'))).join('');
+        btn.outerHTML = restHTML;
+        this.bindCardInteractions(scrollRow);
+      };
+    });
 
     // Bind scroll buttons & Netflix handles for horizontal carousels
     document.querySelectorAll('.carousel-nav-btn, .netflix-row-handle').forEach(btn => {
@@ -1345,11 +1367,11 @@ class AppController {
         <!-- Top Badges -->
         <div class="absolute top-2 right-2 z-20 flex items-center gap-1.5">
           ${item.isPremium ? `
-            <span class="w-5 h-5 rounded-full ${isLocked ? 'bg-red-600/30 border-red-500/50 text-red-300' : 'bg-gold/30 border-gold/50 text-gold'} border flex items-center justify-center text-[9px] backdrop-blur-md">
+            <span class="w-5 h-5 rounded-full ${isLocked ? 'bg-red-950/90 border-red-500/50 text-red-300' : 'bg-amber-950/90 border-gold/50 text-gold'} border flex items-center justify-center text-[9px]">
               ${isLocked ? '🔒' : '🔑'}
             </span>
           ` : `
-            <span class="text-[8px] font-extrabold text-emerald-300 bg-emerald-600/30 border border-emerald-500/40 px-1.5 py-0.5 rounded backdrop-blur-md font-mono">
+            <span class="text-[8px] font-extrabold text-emerald-300 bg-emerald-950/90 border border-emerald-500/40 px-1.5 py-0.5 rounded font-mono">
               FREE
             </span>
           `}
@@ -4612,10 +4634,24 @@ class AppController {
       });
     };
 
-    window.addEventListener('mousemove', (e) => handlePointer(e.clientX, e.clientY));
+    let rafScheduled = false;
+    let lastX = 0;
+    let lastY = 0;
+    const schedulePointer = (x, y) => {
+      lastX = x;
+      lastY = y;
+      if (rafScheduled) return;
+      rafScheduled = true;
+      window.requestAnimationFrame(() => {
+        rafScheduled = false;
+        handlePointer(lastX, lastY);
+      });
+    };
+
+    window.addEventListener('mousemove', (e) => schedulePointer(e.clientX, e.clientY), { passive: true });
     window.addEventListener('touchmove', (e) => {
       if (e.touches && e.touches[0]) {
-        handlePointer(e.touches[0].clientX, e.touches[0].clientY);
+        schedulePointer(e.touches[0].clientX, e.touches[0].clientY);
       }
     }, { passive: true });
 
@@ -6484,28 +6520,18 @@ class AppController {
       });
     });
 
-    // Force clear any legacy SW caches (like v118) & register fresh versioned Service Worker
+    // Force clear any legacy SW caches & register fresh versioned Service Worker
     if ('caches' in window) {
       caches.keys().then((keys) => {
-        keys.filter((k) => k !== 'sanatana360-cache-v164').forEach((k) => caches.delete(k));
+        keys.filter((k) => k !== 'sanatana360-cache-v165').forEach((k) => caches.delete(k));
       }).catch(() => {});
     }
 
     if ('serviceWorker' in navigator) {
       const registerSW = () => {
-        const hadController = Boolean(navigator.serviceWorker.controller);
-        navigator.serviceWorker.addEventListener('controllerchange', () => {
-          if (hadController && !sessionStorage.getItem('hs_sw_reloaded_v164')) {
-            sessionStorage.setItem('hs_sw_reloaded_v164', '1');
-            window.location.reload();
-          }
-        });
-        navigator.serviceWorker.register('/sw.js?v=164.0', { updateViaCache: 'none' }).then(reg => {
-          console.log('Sanatana360 ServiceWorker registered v164:', reg.scope);
+        navigator.serviceWorker.register('/sw.js?v=165.0', { updateViaCache: 'none' }).then(reg => {
           reg.update().catch(() => {});
-        }).catch(err => {
-          console.log('ServiceWorker registration skipped:', err);
-        });
+        }).catch(() => {});
       };
 
       if (document.readyState === 'complete') {

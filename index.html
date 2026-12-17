@@ -1,29 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- ── ⚡ IMMEDIATE LEGACY SW CACHE PURGER (v164) ── -->
+  <!-- ── ⚡ SILENT LEGACY SW CACHE PURGER (v165) ── -->
   <script>
     (function(){
       try {
         if ('caches' in window) {
           caches.keys().then(function(ks){
-            ks.forEach(function(k){ if (k !== 'sanatana360-cache-v164') caches.delete(k); });
+            ks.forEach(function(k){ if (k !== 'sanatana360-cache-v165') caches.delete(k); });
           });
         }
         if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
           navigator.serviceWorker.getRegistrations().then(function(regs){
-            var upgraded = false;
             regs.forEach(function(r){
               var url = (r.active && r.active.scriptURL) || (r.installing && r.installing.scriptURL) || '';
-              if (url && url.indexOf('v=164.0') === -1) {
-                r.unregister();
-                upgraded = true;
-              }
+              if (url && url.indexOf('v=165.0') === -1) r.unregister();
             });
-            if (upgraded && !sessionStorage.getItem('hs_sw_purged_v164')) {
-              sessionStorage.setItem('hs_sw_purged_v164', '1');
-              window.location.reload();
-            }
           });
         }
       } catch(e) {}
@@ -1797,23 +1789,10 @@
     ]
   }
   </script>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="styles.css?v=164.0">
+  <link rel="stylesheet" href="tailwind-built.css?v=165.0">
+  <link rel="stylesheet" href="styles.css?v=165.0">
   <link rel="stylesheet" href="flipbook.css?v=143.0">
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            gold: '#d4af37',
-            crimson: '#e63946',
-            darkSlate: '#0a0b10',
-          }
-        }
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
   <link rel="manifest" href="/manifest.json">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -4741,7 +4720,7 @@
 
   <script src="flipbook.js?v=143.0"></script>
   <script type="module" src="data.js?v=143.0"></script>
-  <script type="module" src="app-prod.js?v=164.0"></script>
+  <script type="module" src="app-prod.js?v=165.0"></script>
   <script src="ai-sevak-chat.js?v=161.0"></script>
   
   <script>

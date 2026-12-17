@@ -39,10 +39,10 @@ app.use((req, res, next) => {
   next();
 });
 
-// Visitor Tracking Middleware
+// Visitor Tracking Middleware (Non-blocking, cached in memory)
+let lastRenewalScanAt = 0;
 app.use((req, res, next) => {
   const now = Date.now();
-  let changed = false;
   const pathName = req.path.toLowerCase();
   const isPage = req.method === 'GET' && (
     pathName === '/' || 
@@ -67,20 +67,19 @@ app.use((req, res, next) => {
       if (!db.stats.uniqueVisitors.includes(ip)) {
         db.stats.uniqueVisitors.push(ip);
         if (db.stats.uniqueVisitors.length > 1000) {
-          db.stats.uniqueVisitors.shift(); // Cap IP history array size to avoid bloat
+          db.stats.uniqueVisitors.shift();
         }
         db.stats.uniqueVisitorsCount = (db.stats.uniqueVisitorsCount || 0) + 1;
       }
       
-      // 2b. Scan registered users for trial expiry (Day 3 reminder)
-      if (Array.isArray(db.users)) {
+      // Scan registered users for trial expiry at most once every 10 minutes
+      if (now - lastRenewalScanAt > 10 * 60 * 1000 && Array.isArray(db.users)) {
+        lastRenewalScanAt = now;
         db.users.forEach(user => {
           if (!user.renewalReminderSent && user.trialExpiry) {
             const timeLeft = user.trialExpiry - now;
-            // If less than 24 hours left or expired today
             if (timeLeft <= 24 * 60 * 60 * 1000 && timeLeft > -24 * 60 * 60 * 1000) {
               user.renewalReminderSent = true;
-              changed = true;
               if (user.email) {
                 console.log(`✉️ Sending Trial Renewal reminder to ${user.name} (${user.email})...`);
                 sendRenewalReminderEmail(user.email, user.name, user.trialExpiry, '3-Day Free VIP Trial', 1).catch(() => {});
@@ -90,7 +89,8 @@ app.use((req, res, next) => {
         });
       }
 
-        writeDB(db);
+      // Lazy async flush so GET / returns immediately without waiting for 680KB disk write
+      writeDB(db, { lazy: true });
     } catch (err) {
       console.error("Visitor tracking log failed:", err.message);
     }
@@ -769,23 +769,43 @@ function startEmailSchedulers() {
 
 const DB_PATH = path.join(__dirname, 'db.json');
 
-// Helper to read database
+// Helper to read database (In-memory cached for sub-millisecond reads)
+let DB_CACHE = null;
+let DB_LAZY_FLUSH_TIMER = null;
+
 function readDB() {
+  if (DB_CACHE) return DB_CACHE;
   try {
     const data = fs.readFileSync(DB_PATH, 'utf8');
     const parsed = JSON.parse(data);
     if (!parsed.orders) parsed.orders = [];
-    return parsed;
+    DB_CACHE = parsed;
+    return DB_CACHE;
   } catch (err) {
     console.error("Error reading db.json, returning empty structure", err);
-    return { categories: [], content: [], subscribers: [], orders: [], stats: { totalRevenue: 0, totalSubscribers: 0 } };
+    DB_CACHE = { categories: [], content: [], subscribers: [], orders: [], stats: { totalRevenue: 0, totalSubscribers: 0 } };
+    return DB_CACHE;
   }
 }
 
 // Helper to write database
-function writeDB(data) {
+function writeDB(data, options = {}) {
   try {
-    fs.writeFileSync(DB_PATH, JSON.stringify(data, null, 2), 'utf8');
+    DB_CACHE = data;
+    if (options && options.lazy) {
+      if (!DB_LAZY_FLUSH_TIMER) {
+        DB_LAZY_FLUSH_TIMER = setTimeout(() => {
+          DB_LAZY_FLUSH_TIMER = null;
+          fs.promises.writeFile(DB_PATH, JSON.stringify(DB_CACHE), 'utf8').catch(() => {});
+        }, 20000);
+      }
+      return true;
+    }
+    if (DB_LAZY_FLUSH_TIMER) {
+      clearTimeout(DB_LAZY_FLUSH_TIMER);
+      DB_LAZY_FLUSH_TIMER = null;
+    }
+    fs.writeFileSync(DB_PATH, JSON.stringify(data), 'utf8');
     return true;
   } catch (err) {
     console.error("Error writing db.json", err);
