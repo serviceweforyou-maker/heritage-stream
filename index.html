@@ -1,20 +1,22 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- ── ⚡ SILENT LEGACY SW CACHE PURGER (v165) ── -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- ── ⚡ SILENT LEGACY SW CACHE PURGER (v166) ── -->
   <script>
     (function(){
       try {
         if ('caches' in window) {
           caches.keys().then(function(ks){
-            ks.forEach(function(k){ if (k !== 'sanatana360-cache-v165') caches.delete(k); });
+            ks.forEach(function(k){ if (k !== 'sanatana360-cache-v166') caches.delete(k); });
           });
         }
         if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
           navigator.serviceWorker.getRegistrations().then(function(regs){
             regs.forEach(function(r){
               var url = (r.active && r.active.scriptURL) || (r.installing && r.installing.scriptURL) || '';
-              if (url && url.indexOf('v=165.0') === -1) r.unregister();
+              if (url && url.indexOf('v=166.0') === -1) r.unregister();
             });
           });
         }
@@ -34,1533 +36,6 @@
     });
   </script>
 
-  <!-- ── Global Netflix Auth & Pass Helpers (Immediate 0ms execution) ── -->
-  <script>
-    window.selectedRegAvatar = '📜';
-
-    // ── ⚖️ GLOBAL LEGAL MODAL OPENER HELPER ──
-    window.openLegalTab = function(tabName) {
-      try {
-        var modal = document.getElementById('legal-modal');
-        if (!modal) {
-          window.location.href = tabName === 'privacy' ? '/privacy-policy.html' : (tabName === 'refund' ? '/refund-policy.html' : '/terms-conditions.html');
-          return;
-        }
-        if (window.showLegalTab) {
-          window.showLegalTab(tabName);
-        }
-        modal.classList.remove('hidden');
-        modal.classList.add('flex');
-        modal.style.display = 'flex';
-        document.body.classList.add('modal-open');
-      } catch(e) {
-        console.warn('Error opening legal modal:', e);
-      }
-    };
-      
-
-    // ── 👁️ PASSWORD VISIBILITY TOGGLE ENGINE ──
-    window.togglePasswordVisibility = function(inputId, btnEl) {
-      try {
-        var input = typeof inputId === 'string' ? document.getElementById(inputId) : inputId;
-        if (!input) return;
-        
-        var isPwd = input.type === 'password';
-        input.type = isPwd ? 'text' : 'password';
-
-        if (btnEl) {
-          var eyeOpen = btnEl.querySelector('.eye-open-icon');
-          var eyeClosed = btnEl.querySelector('.eye-closed-icon');
-          if (eyeOpen && eyeClosed) {
-            if (isPwd) {
-              eyeOpen.classList.add('hidden');
-              eyeClosed.classList.remove('hidden');
-              btnEl.classList.add('text-gold');
-              btnEl.classList.remove('text-white/50');
-            } else {
-              eyeOpen.classList.remove('hidden');
-              eyeClosed.classList.add('hidden');
-              btnEl.classList.remove('text-gold');
-              btnEl.classList.add('text-white/50');
-            }
-          }
-        }
-      } catch(e) {
-        console.warn('Error toggling password visibility:', e);
-      }
-    };
-
-
-    // ── 🛡️ BULLETPROOF GLOBAL MODAL CLOSING SUITE (Immediate 0ms Unblockable Execution) ──
-    window.closeAllModals = function() {
-      try {
-        var modalSelectors = [
-          '.modal-overlay',
-          '#quick-preview-modal',
-          '#media-modal',
-          '#daily-gurukula-modal',
-          '#payment-modal',
-          '#legal-modal',
-          '#profile-modal',
-          '#netflix-auth-modal',
-          '#trial-expiry-subscribe-modal',
-          '#logout-confirm-modal',
-          '#user-account-modal',
-          '#ask-rishi-modal',
-          '#archetype-modal',
-          '#vedic-math-modal',
-          '#viral-referral-modal',
-          '#virtual-darshana-modal',
-          '#gita-compass-modal',
-          '#dosha-analyzer-modal',
-          '#raga-therapy-modal',
-          '#mudra-studio-modal',
-          '#granth-reader-modal'
-        ];
-        var allModals = document.querySelectorAll(modalSelectors.join(', '));
-        allModals.forEach(function(m) {
-          if (m) {
-            m.classList.add('hidden');
-            m.classList.remove('flex');
-            m.style.display = 'none';
-            m.style.pointerEvents = 'none';
-            m.style.visibility = 'hidden';
-          }
-        });
-
-        // Clear active media viewport to stop video/audio playback immediately
-        var mediaBody = document.getElementById('media-modal-body');
-        if (mediaBody) mediaBody.innerHTML = '';
-
-        // Stop Darshana audio if playing
-        if (window.appInstance && window.appInstance.darshanaAudio) {
-          try {
-            window.appInstance.darshanaAudio.pause();
-            window.appInstance.darshanaAudio = null;
-          } catch(e) {}
-        }
-
-        // Restore body scrolling immediately
-        document.body.style.overflow = '';
-      } catch(err) {
-        console.warn('Error in window.closeAllModals:', err);
-      }
-    };
-
-    window.openQuickPreviewModal = function(itemOrId) {
-      try {
-        if (window.appInstance && typeof window.appInstance.openQuickPreviewModal === 'function') {
-          window.appInstance.openQuickPreviewModal(itemOrId);
-          return;
-        }
-        var all = (window.COURSES_DATA && window.COURSES_DATA.content) || (window.heritageData && window.heritageData.content) || [];
-        var item = typeof itemOrId === 'object' ? itemOrId : all.find(function(x) { return x && String(x.id) === String(itemOrId); });
-        var m = document.getElementById('quick-preview-modal');
-        var b = document.getElementById('quick-preview-modal-body');
-        if (m) {
-          if (item && b) {
-            b.innerHTML = '<div class="p-6 text-white text-center space-y-4"><div class="w-full h-48 rounded-2xl overflow-hidden bg-black mb-3"><img src="' + (item.imageUrl || '/images/hampi.jpg') + '" class="w-full h-full object-cover"></div><h2 class="text-2xl font-bold font-serif text-gold">' + (item.title || 'Course Details') + '</h2><p class="text-xs text-white/70 max-w-lg mx-auto leading-relaxed">' + (item.description || item.tagline || '') + '</p><div class="pt-2 flex items-center justify-center gap-3"><button onclick="window.playContent(\'' + item.id + '\')" class="px-6 py-3 rounded-full bg-gradient-to-r from-gold via-amber-400 to-amber-500 text-black font-extrabold text-xs uppercase tracking-wider shadow-lg hover:scale-105 cursor-pointer">▶ Start Watching</button></div></div>';
-          }
-          m.classList.remove('hidden');
-          m.classList.add('flex');
-          m.style.display = 'flex';
-          m.style.pointerEvents = 'auto';
-          m.style.visibility = 'visible';
-          document.body.style.overflow = 'hidden';
-        }
-      } catch(e) { console.warn('Error opening quick preview modal:', e); }
-    };
-
-    window.openPaymentModal = function(plan) {
-      try {
-        if (window.appInstance && typeof window.appInstance.openPaymentModal === 'function') {
-          window.appInstance.openPaymentModal(plan || 'trial');
-          return;
-        }
-        var m = document.getElementById('payment-modal');
-        if (m) {
-          m.classList.remove('hidden');
-          m.classList.add('flex');
-          m.style.display = 'flex';
-          m.style.pointerEvents = 'auto';
-          m.style.visibility = 'visible';
-          document.body.style.overflow = 'hidden';
-        }
-      } catch(e) { console.warn('openPaymentModal error:', e); }
-    };
-
-    window.playContent = function(itemOrId, isAudio) {
-      try {
-        if (window.appInstance && typeof window.appInstance.playContent === 'function') {
-          window.appInstance.playContent(itemOrId, isAudio);
-          return;
-        }
-        var all = (window.COURSES_DATA && window.COURSES_DATA.content) || (window.heritageData && window.heritageData.content) || [];
-        var item = typeof itemOrId === 'object' ? itemOrId : all.find(function(x) { return x && String(x.id) === String(itemOrId); });
-        var m = document.getElementById('media-modal');
-        var t = document.getElementById('media-modal-title');
-        var b = document.getElementById('media-modal-body');
-        if (m && item) {
-          if (t) t.innerHTML = '<h2 class="text-base font-bold text-white font-serif">' + item.title + '</h2>';
-          if (b) {
-            var vUrl = item.videoUrl || 'https://www.youtube.com/embed/59YYd1rkZRQ';
-            b.innerHTML = '<div class="p-4"><div class="relative w-full aspect-video rounded-2xl overflow-hidden bg-black shadow-2xl"><iframe src="' + vUrl + '?autoplay=1&enablejsapi=1&rel=0" class="w-full h-full border-0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div></div>';
-          }
-          m.classList.remove('hidden');
-          m.classList.add('flex');
-          m.style.display = 'flex';
-          m.style.pointerEvents = 'auto';
-          m.style.visibility = 'visible';
-          document.body.style.overflow = 'hidden';
-        }
-      } catch(e) { console.warn('Error playing content:', e); }
-    };
-
-    window.closeQuickPreviewModal = function() {
-      try {
-        var m = document.getElementById('quick-preview-modal');
-        if (m) {
-          m.classList.add('hidden');
-          m.classList.remove('flex');
-          m.style.display = 'none';
-          m.style.pointerEvents = 'none';
-          m.style.visibility = 'hidden';
-        }
-        document.body.style.overflow = '';
-      } catch(e) { console.warn('Error closing quick preview modal:', e); }
-    };
-
-    window.closeMediaModal = function() {
-      try {
-        var m = document.getElementById('media-modal');
-        if (m) {
-          m.classList.add('hidden');
-          m.classList.remove('flex');
-          m.style.display = 'none';
-          m.style.pointerEvents = 'none';
-          m.style.visibility = 'hidden';
-        }
-        var b = document.getElementById('media-modal-body');
-        if (b) b.innerHTML = '';
-        document.body.style.overflow = '';
-      } catch(e) { console.warn('Error closing media modal:', e); }
-    };
-
-    // Universal backdrop click listener for all modal overlays
-    document.addEventListener('click', function(e) {
-      if (e.target && e.target.classList && e.target.classList.contains('modal-overlay')) {
-        if (e.target.id === 'quick-preview-modal') {
-          window.closeQuickPreviewModal();
-        } else if (e.target.id === 'media-modal') {
-          window.closeMediaModal();
-        } else if (e.target.id === 'granth-reader-modal') {
-          window.closeGranthReader();
-        } else if (e.target.id === 'payment-modal') {
-          if (window.closePaymentModal) window.closePaymentModal();
-          else window.closeAllModals();
-        } else {
-          window.closeAllModals();
-        }
-      }
-    });
-
-    window.closeDailyGurukulaModal = function() {
-      try {
-        var m = document.getElementById('daily-gurukula-modal');
-        if (m) {
-          m.classList.add('hidden');
-          m.classList.remove('flex');
-          m.style.display = 'none';
-        }
-      } catch(e) { console.warn('Error closing daily gurukula modal:', e); }
-    };
-
-    window.closePaymentModal = function() {
-      try {
-        var m = document.getElementById('payment-modal');
-        if (m) {
-          m.classList.add('hidden');
-          m.classList.remove('flex');
-          m.style.display = 'none';
-        }
-      } catch(e) { console.warn('Error closing payment modal:', e); }
-    };
-
-    window.closeLegalModal = function() {
-      try {
-        var m = document.getElementById('legal-modal');
-        if (m) {
-          m.classList.add('hidden');
-          m.classList.remove('flex');
-          m.style.display = 'none';
-        }
-      } catch(e) { console.warn('Error closing legal modal:', e); }
-    };
-
-    window.closeAccountModal = function() {
-      try {
-        var m = document.getElementById('user-account-modal');
-        if (m) {
-          m.classList.add('hidden');
-          m.classList.remove('flex');
-          m.style.display = 'none';
-        }
-      } catch(e) { console.warn('Error closing account modal:', e); }
-    };
-
-    window.closeProfileModal = function() {
-      try {
-        var m = document.getElementById('profile-modal');
-        if (m) {
-          m.classList.add('hidden');
-          m.classList.remove('flex');
-          m.style.display = 'none';
-        }
-      } catch(e) { console.warn('Error closing profile modal:', e); }
-    };
-
-    window.closeLogoutModal = function() {
-      try {
-        var m = document.getElementById('logout-confirm-modal');
-        if (m) {
-          m.classList.add('hidden');
-          m.classList.remove('flex');
-          m.style.display = 'none';
-        }
-      } catch(e) { console.warn('Error closing logout modal:', e); }
-    };
-
-    window.closeTrialModal = function() {
-      try {
-        var m = document.getElementById('trial-expiry-subscribe-modal');
-        if (m) {
-          m.classList.add('hidden');
-          m.classList.remove('flex');
-          m.style.display = 'none';
-        }
-      } catch(e) { console.warn('Error closing trial modal:', e); }
-    };
-
-    window.closeDarshanaModal = function() {
-      try {
-        var m = document.getElementById('virtual-darshana-modal');
-        if (m) {
-          m.classList.add('hidden');
-          m.classList.remove('flex');
-          m.style.display = 'none';
-        }
-        if (window.appInstance && window.appInstance.darshanaAudio) {
-          try {
-            window.appInstance.darshanaAudio.pause();
-            window.appInstance.darshanaAudio = null;
-          } catch(e) {}
-        }
-      } catch(e) { console.warn('Error closing darshana modal:', e); }
-    };
-
-    window.closeGitaModal = function() {
-      try {
-        var m = document.getElementById('gita-compass-modal');
-        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); m.style.display = 'none'; }
-      } catch(e) {}
-    };
-
-    window.closeDoshaModal = function() {
-      try {
-        var m = document.getElementById('dosha-analyzer-modal');
-        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); m.style.display = 'none'; }
-      } catch(e) {}
-    };
-
-    window.closeRagaModal = function() {
-      try {
-        var m = document.getElementById('raga-therapy-modal');
-        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); m.style.display = 'none'; }
-      } catch(e) {}
-    };
-
-    window.closeMudraModal = function() {
-      try {
-        var m = document.getElementById('mudra-studio-modal');
-        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); m.style.display = 'none'; }
-      } catch(e) {}
-    };
-
-    window.closeVedicMathModal = function() {
-      try {
-        var m = document.getElementById('vedic-math-modal');
-        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); m.style.display = 'none'; }
-      } catch(e) {}
-    };
-
-    window.closeRishiModal = function() {
-      try {
-        var m = document.getElementById('ask-rishi-modal');
-        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); m.style.display = 'none'; }
-      } catch(e) {}
-    };
-
-    window.closeArchetypeModal = function() {
-      try {
-        var m = document.getElementById('archetype-modal');
-        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); m.style.display = 'none'; }
-      } catch(e) {}
-    };
-
-    
-    // ════════════════════════════════════════════════════════════════
-    // ── 🎁 VIRAL REFERRAL & MULTI-CHANNEL SHARE ENGINE ──
-    // ════════════════════════════════════════════════════��═══════════
-    
-    // ── 🌟 ROBUST UNIVERSAL MODAL & GURUKULA OPENERS ──
-    
-    // ── 🌟 COMPACT FLOATING WIDGET DISMISS & HIDE LOGIC ──
-    window.hideReferFloating = function() {
-      try {
-        var el = document.getElementById('floating-share-wrapper');
-        if (el) {
-          el.style.transition = 'all 0.3s ease';
-          el.style.opacity = '0';
-          el.style.transform = 'scale(0.8) translateY(10px)';
-          setTimeout(function() { el.style.display = 'none'; }, 300);
-        }
-        sessionStorage.setItem('hs_hide_refer_floating', '1');
-      } catch(e) {}
-    };
-
-    window.hideWhatsAppFloating = function() {
-      try {
-        var el = document.getElementById('floating-whatsapp-wrapper');
-        if (el) {
-          el.style.transition = 'all 0.3s ease';
-          el.style.opacity = '0';
-          el.style.transform = 'scale(0.8) translateY(10px)';
-          setTimeout(function() { el.style.display = 'none'; }, 300);
-        }
-        sessionStorage.setItem('hs_hide_whatsapp_floating', '1');
-      } catch(e) {}
-    };
-
-    // Auto-check on load if user dismissed in current session
-    (function checkFloatingState() {
-      if (typeof window !== 'undefined') {
-        window.addEventListener('DOMContentLoaded', function() {
-          if (sessionStorage.getItem('hs_hide_refer_floating') === '1') {
-            var r = document.getElementById('floating-share-wrapper');
-            if (r) r.style.display = 'none';
-          }
-          if (sessionStorage.getItem('hs_hide_whatsapp_floating') === '1') {
-            var w = document.getElementById('floating-whatsapp-wrapper');
-            if (w) w.style.display = 'none';
-          }
-        });
-      }
-    })();
-
-    window.openDailyGurukulaModal = function() {
-      try {
-        if (window.appInstance && typeof window.appInstance.openDailyGurukulaModal === 'function') {
-          window.appInstance.openDailyGurukulaModal();
-          return;
-        }
-        var m = document.getElementById('daily-gurukula-modal');
-        if (m) {
-          m.classList.remove('hidden');
-          m.classList.add('flex');
-          m.style.display = 'flex';
-          if (window.appInstance && typeof window.appInstance.renderGurukulaStep === 'function') {
-            window.appInstance.renderGurukulaStep(1);
-          }
-        }
-      } catch(e) { console.warn('Error opening daily gurukula modal:', e); }
-    };
-
-    window.openKidsGurukula = window.openKidsModeModal = function() {
-      try {
-        var lib = document.getElementById('library');
-        if (lib) {
-          lib.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-        var kidsPill = document.querySelector('.ott-filter-pill[data-category="kids"]');
-        if (kidsPill) {
-          kidsPill.click();
-        } else {
-          var kidsPersona = document.querySelector('.persona-tab-btn[data-persona="Kids"]');
-          if (kidsPersona) kidsPersona.click();
-        }
-        if (typeof window.showAuthToast === 'function') {
-          window.showAuthToast('🧒 Kids Gurukula Activated', 'Enjoy animated Panchatantra, moral sagas & Vedic math speed drills!');
-        }
-      } catch(e) { console.warn('Error activating kids gurukula:', e); }
-    };
-
-    window.openRishiModal = function() {
-      try {
-        if (window.appInstance && typeof window.appInstance.openRishiModal === 'function') {
-          window.appInstance.openRishiModal();
-          return;
-        }
-        var m = document.getElementById('ask-rishi-modal');
-        if (m) {
-          m.classList.remove('hidden');
-          m.classList.add('flex');
-          m.style.display = 'flex';
-        }
-      } catch(e) { console.warn('Error opening rishi modal:', e); }
-    };
-
-    window.openMudraModal = function() {
-      try {
-        if (window.appInstance && typeof window.appInstance.openMudraModal === 'function') {
-          window.appInstance.openMudraModal();
-          return;
-        }
-        var m = document.getElementById('mudra-studio-modal');
-        if (m) {
-          m.classList.remove('hidden');
-          m.classList.add('flex');
-          m.style.display = 'flex';
-        }
-      } catch(e) { console.warn('Error opening mudra modal:', e); }
-    };
-
-    window.openGitaModal = function() {
-      try {
-        if (window.appInstance && typeof window.appInstance.openGitaModal === 'function') {
-          window.appInstance.openGitaModal();
-          return;
-        }
-        var m = document.getElementById('gita-compass-modal');
-        if (m) {
-          m.classList.remove('hidden');
-          m.classList.add('flex');
-          m.style.display = 'flex';
-        }
-      } catch(e) { console.warn('Error opening gita modal:', e); }
-    };
-
-    window.openDoshaModal = function() {
-      try {
-        if (window.appInstance && typeof window.appInstance.openDoshaModal === 'function') {
-          window.appInstance.openDoshaModal();
-          return;
-        }
-        var m = document.getElementById('dosha-analyzer-modal');
-        if (m) {
-          m.classList.remove('hidden');
-          m.classList.add('flex');
-          m.style.display = 'flex';
-        }
-      } catch(e) { console.warn('Error opening dosha modal:', e); }
-    };
-
-    window.openRagaModal = function() {
-      try {
-        if (window.appInstance && typeof window.appInstance.openRagaModal === 'function') {
-          window.appInstance.openRagaModal();
-          return;
-        }
-        var m = document.getElementById('raga-therapy-modal');
-        if (m) {
-          m.classList.remove('hidden');
-          m.classList.add('flex');
-          m.style.display = 'flex';
-        }
-      } catch(e) { console.warn('Error opening raga modal:', e); }
-    };
-
-    window.openArchetypeModal = function() {
-      try {
-        if (window.appInstance && typeof window.appInstance.openArchetypeModal === 'function') {
-          window.appInstance.openArchetypeModal();
-          return;
-        }
-        var m = document.getElementById('archetype-modal');
-        if (m) {
-          m.classList.remove('hidden');
-          m.classList.add('flex');
-          m.style.display = 'flex';
-        }
-      } catch(e) { console.warn('Error opening archetype modal:', e); }
-    };
-
-    window.openVedicMathModal = function() {
-      try {
-        if (window.appInstance && typeof window.appInstance.openVedicMathModal === 'function') {
-          window.appInstance.openVedicMathModal();
-          return;
-        }
-        var m = document.getElementById('vedic-math-modal');
-        if (m) {
-          m.classList.remove('hidden');
-          m.classList.add('flex');
-          m.style.display = 'flex';
-        }
-      } catch(e) { console.warn('Error opening vedic math modal:', e); }
-    };
-
-    window.SHARE_TEMPLATES = [
-      {
-        id: 'general',
-        title: '🕉️ All Heritage OTT',
-        badge: 'Popular',
-        text: "🕉️ Discover Sanatana360 - India's 1st Sacred Heritage Knowledge OTT Platform! Watch 200+ ancient sagas, 40+ 24/7 Live Temples & Vedic Gurukula. Start your 3-Day Free VIP Access today: https://www.sanatana360.com/?ref=GURUKULA50"
-      },
-      {
-        id: 'kids',
-        title: '🧒 Kids Gurukula',
-        badge: 'Family',
-        text: "✨ Teach your children Vedic wisdom, Panchatantra animated sagas, Vedic math & ancient science on Sanatana360 Kids Gurukula! Explore free today: https://www.sanatana360.com/?ref=GURUKULA50"
-      },
-      {
-        id: 'temples',
-        title: '🛕 24/7 Live Temples',
-        badge: 'Spiritual',
-        text: "🪔 Experience 40+ Sacred Temple Darshanas live 24/7 (Kashi Vishwanath, Kedarnath, Tirupati Balaji, Udupi Krishna & more) on Sanatana360: https://www.sanatana360.com/?ref=GURUKULA50"
-      },
-      {
-        id: 'granthalaya',
-        title: '📖 Granthalaya Epics',
-        badge: 'Books',
-        text: "📖 Read 26 illustrated Indian epics, Ramayana, Mahabharata, Upanishads & Vedic audiobooks on Sanatana360: https://www.sanatana360.com/?ref=GURUKULA50"
-      }
-    ];
-
-    window.currentShareIndex = 0;
-
-    window.openReferralModal = function() {
-      try {
-        var m = document.getElementById('viral-referral-modal');
-        if (m) {
-          m.classList.remove('hidden');
-          m.classList.add('flex');
-          m.style.display = 'flex';
-          window.selectShareTemplate(window.currentShareIndex || 0);
-        }
-      } catch(e) {
-        console.warn('Error opening referral modal:', e);
-      }
-    };
-
-    window.closeReferralModal = function() {
-      try {
-        var m = document.getElementById('viral-referral-modal');
-        if (m) {
-          m.classList.add('hidden');
-          m.classList.remove('flex');
-          m.style.display = 'none';
-        }
-      } catch(e) {
-        console.warn('Error closing referral modal:', e);
-      }
-    };
-
-    window.selectShareTemplate = function(index, btnEl) {
-      try {
-        window.currentShareIndex = index;
-        var tpl = window.SHARE_TEMPLATES[index] || window.SHARE_TEMPLATES[0];
-        var txtArea = document.getElementById('share-message-preview');
-        if (txtArea) txtArea.value = tpl.text;
-
-        var allPills = document.querySelectorAll('.share-template-pill');
-        allPills.forEach(function(p, i) {
-          if (i === index) {
-            p.className = 'share-template-pill p-2 rounded-xl bg-gold text-black border border-gold text-xs font-bold text-left transition-all flex items-center justify-between cursor-pointer shadow-sm';
-          } else {
-            p.className = 'share-template-pill p-2 rounded-xl bg-[#141826] text-white/80 border border-white/10 hover:border-gold text-xs font-bold text-left transition-all flex items-center justify-between cursor-pointer';
-          }
-        });
-      } catch(e) {
-        console.warn('Error selecting share template:', e);
-      }
-    };
-
-    window.getShareMessage = function() {
-      var txtArea = document.getElementById('share-message-preview');
-      if (txtArea && txtArea.value) return txtArea.value;
-      var tpl = window.SHARE_TEMPLATES[window.currentShareIndex] || window.SHARE_TEMPLATES[0];
-      return tpl.text;
-    };
-
-    window.shareTo = function(platform) {
-      try {
-        var msg = window.getShareMessage();
-        var url = 'https://www.sanatana360.com/?ref=GURUKULA50';
-        var encodedMsg = encodeURIComponent(msg);
-        var encodedUrl = encodeURIComponent(url);
-
-        if (platform === 'whatsapp') {
-          window.open('https://api.whatsapp.com/send?text=' + encodedMsg, '_blank');
-        } else if (platform === 'telegram') {
-          window.open('https://t.me/share/url?url=' + encodedUrl + '&text=' + encodedMsg, '_blank');
-        } else if (platform === 'email') {
-          window.open('mailto:?subject=' + encodeURIComponent('Experience Sanatana360 - India\'s Heritage OTT') + '&body=' + encodedMsg, '_blank');
-        } else if (platform === 'facebook') {
-          window.open('https://www.facebook.com/sharer/sharer.php?u=' + encodedUrl + '&quote=' + encodedMsg, '_blank');
-        } else if (platform === 'twitter' || platform === 'x') {
-          window.open('https://twitter.com/intent/tweet?text=' + encodedMsg, '_blank');
-        } else if (platform === 'native') {
-          if (navigator.share) {
-            navigator.share({
-              title: 'Sanatana360 | Indian Heritage Knowledge OTT',
-              text: msg,
-              url: url
-            }).catch(function() {});
-          } else {
-            window.copyShareText(msg, 'Message copied! Paste it into your preferred app.');
-          }
-        } else if (platform === 'instagram') {
-          window.copyShareText(msg, '📸 Caption copied! Paste it into your Instagram Story, Bio or DM.');
-        } else if (platform === 'copy') {
-          window.copyShareText(msg, '📋 Share message copied to clipboard!');
-        } else if (platform === 'copy_link') {
-          window.copyShareText(url, '🔗 Referral link copied to clipboard!');
-        }
-      } catch(e) {
-        console.warn('Share error:', e);
-      }
-    };
-
-    window.copyShareText = function(text, toastMsg) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(function() {
-          if (typeof window.showAuthToast === 'function') {
-            window.showAuthToast(toastMsg || 'Copied to clipboard! 📋', 'Share Ready', '✨');
-          }
-        }).catch(function() {
-          window.fallbackCopyText(text, toastMsg);
-        });
-      } else {
-        window.fallbackCopyText(text, toastMsg);
-      }
-    };
-
-    window.fallbackCopyText = function(text, toastMsg) {
-      try {
-        var input = document.createElement('textarea');
-        input.value = text;
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand('copy');
-        document.body.removeChild(input);
-        if (typeof window.showAuthToast === 'function') {
-          window.showAuthToast(toastMsg || 'Copied to clipboard! 📋', 'Share Ready', '✨');
-        }
-      } catch(e) {
-        if (typeof window.showAuthToast === 'function') {
-          window.showAuthToast('Please copy text from the box.', 'Notice', '📋');
-        }
-      }
-    };
-
-    window.closeReferralModal = function() {
-      try {
-        var m = document.getElementById('viral-referral-modal');
-        if (m) { m.classList.add('hidden'); m.classList.remove('flex'); m.style.display = 'none'; }
-      } catch(e) {}
-    };
-
-    window.closeGranthReader = function() {
-      try {
-        var m = document.getElementById('granth-reader-modal');
-        if (m) {
-          m.classList.add('hidden');
-          m.classList.remove('flex');
-          m.style.display = 'none';
-          m.style.pointerEvents = 'none';
-          m.style.visibility = 'hidden';
-        }
-        var videoIframe = document.getElementById('reader-video-iframe');
-        if (videoIframe) videoIframe.src = '';
-        document.body.style.overflow = '';
-      } catch(e) {}
-    };
-
-    // Attach universal backdrop click listener & ESC key listener
-    document.addEventListener('click', function(e) {
-      if (e.target && e.target.classList && e.target.classList.contains('modal-overlay')) {
-        window.closeAllModals();
-      }
-    });
-
-    document.addEventListener('keydown', function(e) {
-      if (e.key === 'Escape' || e.keyCode === 27) {
-        window.closeAllModals();
-      }
-    });
-
-
-    window.updateHeaderAuthState = function() {
-      try {
-        var isLoggedIn = localStorage.getItem('hs_auth_logged_in') === 'true';
-        var authBtn = document.getElementById('header-auth-btn');
-        var profDropdown = document.getElementById('header-profile-dropdown');
-        var nameEl = document.getElementById('active-profile-name');
-        var avatarEl = document.getElementById('active-profile-avatar');
-        var mobNameEl = document.getElementById('mobile-profile-name');
-        var mobAvatarEl = document.getElementById('mobile-avatar-icon');
-        var mobBadgeEl = document.getElementById('mobile-sub-badge');
-        var mobileProfBtn = document.getElementById('mobile-profile-btn');
-
-        var savedName = localStorage.getItem('hs_user_name') || 'Scholar';
-        var savedAvatar = localStorage.getItem('hs_avatar') || '📜';
-        var isSub = localStorage.getItem('hs_subscribed') === 'true';
-
-        if (isLoggedIn) {
-          if (authBtn) {
-            authBtn.classList.add('hidden');
-            authBtn.style.display = 'none';
-          }
-          if (profDropdown) {
-            profDropdown.classList.remove('hidden');
-            profDropdown.style.display = 'block';
-          }
-          if (nameEl) nameEl.textContent = savedName;
-          if (avatarEl) {
-            if (savedAvatar && (savedAvatar.startsWith('http://') || savedAvatar.startsWith('https://') || savedAvatar.startsWith('data:image'))) {
-              avatarEl.innerHTML = '<img src="' + savedAvatar + '" alt="Avatar" class="w-6 h-6 rounded-full object-cover inline-block border border-gold/40 shadow-sm" referrerpolicy="no-referrer">';
-            } else {
-              avatarEl.textContent = savedAvatar;
-            }
-          }
-          if (mobNameEl) mobNameEl.textContent = savedName;
-          if (mobAvatarEl) {
-            if (savedAvatar && (savedAvatar.startsWith('http://') || savedAvatar.startsWith('https://') || savedAvatar.startsWith('data:image'))) {
-              mobAvatarEl.innerHTML = '<img src="' + savedAvatar + '" alt="Avatar" class="w-6 h-6 rounded-full object-cover inline-block border border-gold/40" referrerpolicy="no-referrer">';
-            } else {
-              mobAvatarEl.textContent = savedAvatar;
-            }
-          }
-          if (mobBadgeEl) mobBadgeEl.textContent = isSub ? '👑 PRO Active' : '✨ 3-Day Free VIP Pass';
-          if (mobileProfBtn) mobileProfBtn.innerHTML = '<span>👤</span> Manage';
-        } else {
-          if (authBtn) {
-            authBtn.classList.remove('hidden');
-            authBtn.style.display = 'inline-flex';
-          }
-          if (profDropdown) {
-            profDropdown.classList.add('hidden');
-            profDropdown.style.display = 'none';
-          }
-          if (mobNameEl) mobNameEl.textContent = 'Guest Explorer';
-          if (mobAvatarEl) mobAvatarEl.textContent = '👤';
-          if (mobBadgeEl) mobBadgeEl.textContent = 'Guest (Sign In)';
-          if (mobileProfBtn) mobileProfBtn.innerHTML = '<span>🔑</span> Sign In';
-        }
-      } catch(e) {
-        console.warn('Error updating header auth state:', e);
-      }
-    };
-
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', window.updateHeaderAuthState);
-    } else {
-      window.updateHeaderAuthState();
-    }
-
-    window.switchAuthTab = function(tab) {
-      try {
-        var tabSignIn = document.getElementById('auth-tab-signin');
-        var tabRegister = document.getElementById('auth-tab-register');
-        var panelSignIn = document.getElementById('auth-panel-signin');
-        var panelRegister = document.getElementById('auth-panel-register');
-
-        if (tab === 'register') {
-          if (tabRegister) {
-            tabRegister.className = "auth-tab-btn py-2.5 rounded-xl bg-gold text-black transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer font-extrabold";
-          }
-          if (tabSignIn) {
-            tabSignIn.className = "auth-tab-btn py-2.5 rounded-xl text-white/70 hover:text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer font-bold";
-          }
-          if (panelSignIn) {
-            panelSignIn.classList.add('hidden');
-            panelSignIn.style.display = 'none';
-          }
-          if (panelRegister) {
-            panelRegister.classList.remove('hidden');
-            panelRegister.style.display = 'block';
-          }
-        } else {
-          if (tabSignIn) {
-            tabSignIn.className = "auth-tab-btn py-2.5 rounded-xl bg-gold text-black transition-all shadow-md flex items-center justify-center gap-1.5 cursor-pointer font-extrabold";
-          }
-          if (tabRegister) {
-            tabRegister.className = "auth-tab-btn py-2.5 rounded-xl text-white/70 hover:text-white transition-all flex items-center justify-center gap-1.5 cursor-pointer font-bold";
-          }
-          if (panelRegister) {
-            panelRegister.classList.add('hidden');
-            panelRegister.style.display = 'none';
-          }
-          if (panelSignIn) {
-            panelSignIn.classList.remove('hidden');
-            panelSignIn.style.display = 'block';
-          }
-        }
-      } catch(e) {
-        console.warn('Error in switchAuthTab:', e);
-      }
-    };
-
-    window.selectRegAvatar = function(avatar, el) {
-      try {
-        window.selectedRegAvatar = avatar || '📜';
-        var allOpts = document.querySelectorAll('.auth-reg-avatar-opt');
-        for (var i = 0; i < allOpts.length; i++) {
-          allOpts[i].className = "auth-reg-avatar-opt p-2 rounded-xl bg-[#141826] border border-white/10 hover:border-gold text-xl text-center cursor-pointer";
-        }
-        if (el) {
-          el.className = "auth-reg-avatar-opt p-2 rounded-xl bg-[#141826] border border-gold text-xl text-center cursor-pointer shadow-sm active ring-1 ring-gold";
-        }
-      } catch(e) {
-        console.warn('Error in selectRegAvatar:', e);
-      }
-    };
-
-    window.openAuthModal = function(tab) {
-      try {
-        var modalEl = document.getElementById('netflix-auth-modal');
-        if (modalEl) {
-          modalEl.classList.remove('hidden');
-          modalEl.classList.add('flex');
-          modalEl.style.display = 'flex';
-        }
-        window.switchAuthTab(tab || 'signin');
-        if (typeof window.initGoogleSignIn === 'function') {
-          setTimeout(window.initGoogleSignIn, 50);
-        }
-      } catch(e) {
-        console.warn('Error opening auth modal:', e);
-      }
-    };
-
-    window.closeAuthModal = function() {
-      try {
-        var modalEl = document.getElementById('netflix-auth-modal');
-        if (modalEl) {
-          modalEl.classList.add('hidden');
-          modalEl.classList.remove('flex');
-          modalEl.style.display = 'none';
-        }
-      } catch(e) {
-        console.warn('Error closing auth modal:', e);
-      }
-    };
-
-    // ── Global Luxury Toast Engine ──
-    window.showAuthToast = function(msg, title, icon) {
-      try {
-        var toast = document.getElementById('global-auth-toast');
-        var titleEl = document.getElementById('global-toast-title');
-        var msgEl = document.getElementById('global-toast-msg');
-        var iconEl = document.getElementById('global-toast-icon');
-        if (!toast) return;
-
-        if (titleEl) titleEl.textContent = title || 'Sanatana360';
-        if (msgEl) msgEl.textContent = msg || '';
-        if (iconEl) iconEl.textContent = icon || '✨';
-
-        toast.classList.remove('hidden');
-        void toast.offsetWidth; // Force DOM reflow
-        toast.classList.remove('-translate-y-4', 'opacity-0');
-        toast.classList.add('translate-y-0', 'opacity-100');
-
-        if (window._toastTimeout) clearTimeout(window._toastTimeout);
-        window._toastTimeout = setTimeout(function() {
-          window.hideAuthToast();
-        }, 3800);
-      } catch(e) {
-        console.warn('Toast error:', e);
-      }
-    };
-
-    window.hideAuthToast = function() {
-      try {
-        var toast = document.getElementById('global-auth-toast');
-        if (!toast) return;
-        toast.classList.remove('translate-y-0', 'opacity-100');
-        toast.classList.add('-translate-y-4', 'opacity-0');
-        setTimeout(function() {
-          toast.classList.add('hidden');
-        }, 300);
-      } catch(e) {}
-    };
-
-    // ── Interactive Sign Out Request & Confirmation Flow ──
-    window.requestLogout = function() {
-      try {
-        var confirmModal = document.getElementById('logout-confirm-modal');
-        if (confirmModal) {
-          confirmModal.classList.remove('hidden');
-          confirmModal.classList.add('flex');
-          confirmModal.style.display = 'flex';
-        } else {
-          window.confirmSignOut();
-        }
-      } catch(e) {
-        console.warn('Error opening logout confirm modal:', e);
-        window.confirmSignOut();
-      }
-    };
-
-    window.cancelSignOut = function() {
-      try {
-        var confirmModal = document.getElementById('logout-confirm-modal');
-        if (confirmModal) {
-          confirmModal.classList.add('hidden');
-          confirmModal.classList.remove('flex');
-          confirmModal.style.display = 'none';
-        }
-      } catch(e) {
-        console.warn('Error closing logout confirm modal:', e);
-      }
-    };
-
-    window.confirmSignOut = function() {
-      try {
-        // Clear all stored authentication & session values
-        localStorage.setItem('hs_auth_logged_in', 'false');
-        localStorage.removeItem('hs_user_name');
-        localStorage.removeItem('hs_user_email');
-        localStorage.removeItem('hs_user_pwd');
-        localStorage.removeItem('hs_subscribed');
-        localStorage.removeItem('hs_subscribed_name');
-        localStorage.removeItem('hs_order_id');
-        localStorage.removeItem('hs_sub_timestamp');
-        localStorage.removeItem('hs_sub_date');
-        localStorage.removeItem('hs_sub_expired');
-        localStorage.removeItem('hs_profile');
-        localStorage.removeItem('hs_avatar');
-        localStorage.removeItem('hs_account_created_timestamp');
-        localStorage.removeItem('hs_free_trial_start');
-        sessionStorage.removeItem('hs_trial_popup_shown_session');
-
-        // Close logout confirm modal
-        window.cancelSignOut();
-
-        // Close account modal if open
-        var accModal = document.getElementById('user-account-modal');
-        if (accModal) {
-          accModal.classList.add('hidden');
-          accModal.classList.remove('flex');
-          accModal.style.display = 'none';
-        }
-
-        // Close profile modal if open
-        var profModal = document.getElementById('profile-modal');
-        if (profModal) {
-          profModal.classList.add('hidden');
-          profModal.classList.remove('flex');
-          profModal.style.display = 'none';
-        }
-
-        // Immediate 0ms Header DOM Sync to Sign In state
-        window.updateHeaderAuthState();
-
-        // Synchronize appInstance if active
-        if (window.appInstance) {
-          window.appInstance.isLoggedIn = false;
-          window.appInstance.isSubscribed = false;
-          window.appInstance.currentProfile = 'Guest';
-          window.appInstance.currentProfileAvatar = '👤';
-          if (typeof window.appInstance.renderHeaderProfile === 'function') window.appInstance.renderHeaderProfile();
-          if (typeof window.appInstance.renderSpotlight === 'function') window.appInstance.renderSpotlight();
-          if (typeof window.appInstance.renderContentRows === 'function') window.appInstance.renderContentRows();
-          if (typeof window.appInstance.setupSubscriptionUI === 'function') window.appInstance.setupSubscriptionUI();
-        }
-
-        window.showAuthToast('You have been signed out. Visit again soon! 🙏', 'Signed Out', '🚪');
-      } catch(err) {
-        console.error('Error during sign out:', err);
-        window.updateHeaderAuthState();
-        window.showAuthToast('Signed out successfully.', 'Signed Out', '🚪');
-      }
-    };
-
-    // ── Instant Sign In Submit Handler ──
-    window.handleSignInSubmit = function(e) {
-      if (e) e.preventDefault();
-      try {
-        var emailInput = document.getElementById('auth-signin-email');
-        var pwdInput = document.getElementById('auth-signin-pwd');
-        var email = (emailInput ? emailInput.value : '').trim();
-        var pwd = (pwdInput ? pwdInput.value : '').trim();
-
-        if (!email) {
-          window.showAuthToast('Please enter your email or mobile number.', 'Input Required', '⚠️');
-          if (emailInput) emailInput.focus();
-          return;
-        }
-
-        var nameFromEmail = email.split('@')[0];
-        var formattedName = nameFromEmail.charAt(0).toUpperCase() + nameFromEmail.slice(1);
-        if (/^\d+$/.test(formattedName)) {
-          formattedName = 'Explorer ' + formattedName.slice(-4);
-        }
-
-        var avatar = localStorage.getItem('hs_avatar') || '📜';
-        var now = Date.now();
-
-        localStorage.setItem('hs_auth_logged_in', 'true');
-        localStorage.setItem('hs_user_name', formattedName || 'Scholar');
-        localStorage.setItem('hs_user_email', email);
-        if (pwd) localStorage.setItem('hs_user_pwd', pwd);
-        if (!localStorage.getItem('hs_avatar')) localStorage.setItem('hs_avatar', avatar);
-        if (!localStorage.getItem('hs_account_created_timestamp')) {
-          localStorage.setItem('hs_account_created_timestamp', String(now));
-          localStorage.setItem('hs_free_trial_start', String(now));
-        }
-
-        // Immediate 0ms Header Sync
-        window.updateHeaderAuthState();
-
-        if (window.appInstance) {
-          window.appInstance.isLoggedIn = true;
-          window.appInstance.currentProfile = formattedName || 'Scholar';
-          window.appInstance.currentProfileAvatar = avatar;
-          if (typeof window.appInstance.renderHeaderProfile === 'function') window.appInstance.renderHeaderProfile();
-          if (typeof window.appInstance.renderSpotlight === 'function') window.appInstance.renderSpotlight();
-          if (typeof window.appInstance.renderContentRows === 'function') window.appInstance.renderContentRows();
-          if (typeof window.appInstance.setupSubscriptionUI === 'function') window.appInstance.setupSubscriptionUI();
-          if (typeof window.appInstance.setupProfileSelector === 'function') window.appInstance.setupProfileSelector();
-        }
-
-        window.closeAuthModal();
-        window.showAuthToast('Welcome back, ' + formattedName + '! Your Vedic library is ready.', 'Login Successful', '✨');
-      } catch(err) {
-        console.error('Error during sign in:', err);
-        window.updateHeaderAuthState();
-        window.closeAuthModal();
-        window.showAuthToast('Welcome to Sanatana360!', 'Login Successful', '✨');
-      }
-    };
-
-    // ── Fast 1-Click Persona Sign In Helper ──
-    
-    // ════════════════════════════════════════════════════════════════
-    // ── Google OAuth 2.0 & One-Tap Integration System (Multi-Layer) ──
-    // ════════════════════════════════════════════════════════════════
-    window.GOOGLE_CLIENT_ID = '731558169906-pkjbd30iji723bt23qkh2soch1s0iil0.apps.googleusercontent.com';
-
-    // 1. JWT Payload Decoder
-    window.decodeJwtPayload = function(token) {
-      try {
-        if (!token || typeof token !== 'string') return null;
-        var parts = token.split('.');
-        if (parts.length < 2) return null;
-        var base64Url = parts[1];
-        var base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
-        var jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
-          return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
-        }).join(''));
-        return JSON.parse(jsonPayload);
-      } catch (e) {
-        console.warn('JWT Decode error:', e);
-        return null;
-      }
-    };
-
-    // 2. Main Login Completion & Profile / Account Sync Engine
-    window.completeGoogleLogin = function(profile) {
-      try {
-        if (!profile || !profile.email) {
-          throw new Error('No valid Google email found');
-        }
-
-        var rawEmail = profile.email.trim().toLowerCase();
-        var rawName = profile.name || profile.given_name || rawEmail.split('@')[0];
-        var formattedName = rawName.charAt(0).toUpperCase() + rawName.slice(1);
-        var avatar = profile.picture || '🕉️';
-        var now = Date.now();
-
-        console.log('Completing Google Sign-in for:', formattedName, rawEmail);
-
-        // 1. Store credentials & profile in localStorage
-        localStorage.setItem('hs_auth_logged_in', 'true');
-        localStorage.setItem('hs_user_name', formattedName);
-        localStorage.setItem('hs_user_email', rawEmail);
-        if (profile.picture) {
-          localStorage.setItem('hs_google_avatar', profile.picture);
-          localStorage.setItem('hs_user_avatar', profile.picture);
-        }
-        localStorage.setItem('hs_avatar', avatar);
-        localStorage.setItem('hs_auth_provider', 'google');
-
-        // Automatic 3-Day Free VIP Pass grant for new accounts
-        if (!localStorage.getItem('hs_account_created_timestamp')) {
-          localStorage.setItem('hs_account_created_timestamp', String(now));
-          localStorage.setItem('hs_free_trial_start', String(now));
-        }
-
-        // 2. Synchronize App Instance immediately
-        if (window.appInstance) {
-          window.appInstance.isLoggedIn = true;
-          window.appInstance.currentProfile = formattedName;
-          window.appInstance.currentProfileAvatar = avatar;
-          if (typeof window.appInstance.renderHeaderProfile === 'function') window.appInstance.renderHeaderProfile();
-          if (typeof window.appInstance.renderSpotlight === 'function') window.appInstance.renderSpotlight();
-          if (typeof window.appInstance.renderContentRows === 'function') window.appInstance.renderContentRows();
-          if (typeof window.appInstance.setupSubscriptionUI === 'function') window.appInstance.setupSubscriptionUI();
-          if (typeof window.appInstance.setupProfileSelector === 'function') window.appInstance.setupProfileSelector();
-        }
-
-        // 3. Update header auth state & close modal immediately (0ms delay)
-        window.updateHeaderAuthState();
-        window.closeAuthModal();
-        window.showAuthToast('Welcome ' + formattedName + '! Signed in via Google.', 'Login Successful', '🕉️');
-
-        // 4. Server-side registration & subscription status check (async)
-        fetch('/api/auth/google-login', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            name: formattedName,
-            email: rawEmail,
-            picture: profile.picture || '',
-            sub: profile.sub || ''
-          })
-        })
-        
-        .then(function(res) { return res.json(); })
-        .then(function(data) {
-          if (data && data.isSubscribed) {
-            localStorage.setItem('hs_subscribed', 'true');
-            localStorage.setItem('hs_subscription_active', 'true');
-            if (data.plan) localStorage.setItem('hs_sub_plan', data.plan);
-            if (data.orderId) localStorage.setItem('hs_order_id', data.orderId);
-            localStorage.setItem('hs_sub_timestamp', String(Date.now()));
-            localStorage.removeItem('hs_sub_expired');
-            if (window.appInstance) {
-              window.appInstance.isSubscribed = true;
-              if (data.plan) window.appInstance.subscriptionTier = data.plan;
-              if (typeof window.appInstance.renderHeaderProfile === 'function') window.appInstance.renderHeaderProfile();
-              if (typeof window.appInstance.renderSpotlight === 'function') window.appInstance.renderSpotlight();
-              if (typeof window.appInstance.renderContentRows === 'function') window.appInstance.renderContentRows();
-              if (typeof window.appInstance.setupSubscriptionUI === 'function') window.appInstance.setupSubscriptionUI();
-            }
-            window.updateHeaderAuthState();
-            window.showAuthToast('🎉 Welcome ' + formattedName + '! Your ' + (data.plan || 'PRO Pass') + ' is active.', 'PRO Active', '👑');
-          }
-        })
-        .catch(function(err) {
-          console.warn('Backend google sync error (client session is active):', err);
-        });
-
-      } catch (err) {
-        console.error('completeGoogleLogin error:', err);
-        window.showAuthToast('Google sign-in error: ' + (err.message || 'Please try again'), 'Sign In Error', '⚠️');
-      }
-    };
-
-    // 3. Callback for Google Identity Services (GSI) credential (JWT)
-    window.handleGoogleCredentialResponse = function(response) {
-      try {
-        console.log('handleGoogleCredentialResponse triggered:', response);
-        if (!response || !response.credential) {
-          console.warn('No credential received in Google response');
-          window.showAuthToast('No credential returned from Google. Please try again.', 'Auth Error', '⚠️');
-          return;
-        }
-        var decoded = window.decodeJwtPayload(response.credential);
-        console.log('Decoded Google ID Token:', decoded);
-        if (!decoded || !decoded.email) {
-          throw new Error('Invalid JWT payload from Google token');
-        }
-        window.completeGoogleLogin({
-          name: decoded.name || decoded.given_name,
-          email: decoded.email,
-          picture: decoded.picture,
-          sub: decoded.sub
-        });
-      } catch (e) {
-        console.error('Google credential handler error:', e);
-        window.showAuthToast('Failed to parse Google account. Please try again.', 'Auth Error', '⚠️');
-      }
-    };
-    var handleGoogleCredentialResponse = window.handleGoogleCredentialResponse;
-
-    // 4. Custom Button Click Handler (Multi-Tier Strategy)
-    window.triggerGoogleOAuthLogin = function() {
-      try {
-        window.showAuthToast('Connecting with Google...', 'Google Authentication', '⏳');
-
-        // Strategy A: If Google Identity Services ID prompt is available, prompt One-Tap
-        if (window.google && window.google.accounts && window.google.accounts.id) {
-          google.accounts.id.prompt(function(notification) {
-            if (notification.isNotDisplayed() || notification.isSkippedMoment()) {
-              console.log('One-Tap not displayed, attempting token client popup...');
-              window.launchGoogleTokenPopup();
-            }
-          });
-          return;
-        }
-
-        // Strategy B: Token Client Popup
-        window.launchGoogleTokenPopup();
-
-      } catch (err) {
-        console.error('triggerGoogleOAuthLogin error:', err);
-        window.launchGoogleTokenPopup();
-      }
-    };
-
-    // 5. Google OAuth 2.0 Token Client Popup
-    window.launchGoogleTokenPopup = function() {
-      try {
-        if (window.google && window.google.accounts && window.google.accounts.oauth2) {
-          var tokenClient = google.accounts.oauth2.initTokenClient({
-            client_id: window.GOOGLE_CLIENT_ID,
-            scope: 'openid email profile',
-            callback: function(tokenResponse) {
-              if (tokenResponse && tokenResponse.access_token) {
-                window.showAuthToast('Access granted! Fetching profile...', 'Signing In', '✨');
-                window.fetchGoogleUserInfo(tokenResponse.access_token);
-              } else if (tokenResponse && tokenResponse.error) {
-                console.warn('Google OAuth token error:', tokenResponse);
-                if (tokenResponse.error === 'origin_mismatch') {
-                  window.showAuthToast('Google Cloud Console origin mismatch. Please add https://www.sanatana360.com to Authorized JavaScript Origins.', 'Google Cloud Setup', '⚠️');
-                } else if (tokenResponse.error !== 'popup_closed_by_user') {
-                  window.showAuthToast('Google sign-in error: ' + (tokenResponse.error_description || tokenResponse.error), 'Auth Notice', '⚠️');
-                }
-              }
-            },
-            error_callback: function(err) {
-              console.warn('Google popup error callback:', err);
-              window.showAuthToast('Google popup was closed or blocked. You can also sign in with email.', 'Popup Closed', '⚠️');
-            }
-          });
-          tokenClient.requestAccessToken({ prompt: 'select_account' });
-        } else {
-          window.showAuthToast('Google services not responding. Please sign in with email or reload page.', 'Notice', '⚠️');
-        }
-      } catch (e) {
-        console.warn('launchGoogleTokenPopup error:', e);
-        window.showAuthToast('Google popup failed. Please sign in with email.', 'Error', '⚠️');
-      }
-    };
-
-    // 6. UserInfo Fetcher from Google OAuth Access Token
-    window.fetchGoogleUserInfo = function(accessToken) {
-      fetch('https://www.googleapis.com/oauth2/v3/userinfo', {
-        headers: { 'Authorization': 'Bearer ' + accessToken }
-      })
-      .then(function(res) {
-        if (!res.ok) throw new Error('HTTP ' + res.status);
-        return res.json();
-      })
-      .then(function(profile) {
-        if (profile && (profile.email || profile.sub)) {
-          window.completeGoogleLogin({
-            name: profile.name || profile.given_name || (profile.email ? profile.email.split('@')[0] : 'Scholar'),
-            email: profile.email,
-            picture: profile.picture,
-            sub: profile.sub
-          });
-        } else {
-          throw new Error('Email not found in Google user profile');
-        }
-      })
-      .catch(function(err) {
-        console.error('Failed to fetch Google user info:', err);
-        window.showAuthToast('Could not fetch Google profile. Please try email sign in.', 'Auth Error', '⚠️');
-      });
-    };
-
-    // 7. Full Web Redirect Fallback
-    window.redirectToGoogleOAuth = function() {
-      try {
-        var origin = window.location.origin;
-        var pathname = window.location.pathname;
-        var redirectUri = origin + (pathname.endsWith('/') ? pathname : pathname + '/');
-        if (!redirectUri.startsWith('http')) {
-          redirectUri = 'https://www.sanatana360.com/';
-        }
-        var authUrl = 'https://accounts.google.com/o/oauth2/v2/auth' +
-          '?client_id=' + encodeURIComponent(window.GOOGLE_CLIENT_ID) +
-          '&redirect_uri=' + encodeURIComponent(redirectUri) +
-          '&response_type=token%20id_token' +
-          '&scope=openid%20email%20profile' +
-          '&nonce=' + Math.random().toString(36).substring(2) +
-          '&prompt=select_account';
-        window.location.href = authUrl;
-      } catch(e) {
-        console.error('Redirect to Google OAuth failed:', e);
-      }
-    };
-
-    // 8. Check URL Hash on Page Load for OAuth Redirect Returns
-    (function checkOAuthHashRedirect() {
-      try {
-        var hash = window.location.hash;
-        if (hash && (hash.indexOf('access_token=') !== -1 || hash.indexOf('id_token=') !== -1)) {
-          var hashParams = new URLSearchParams(hash.substring(1));
-          var idToken = hashParams.get('id_token');
-          var accessToken = hashParams.get('access_token');
-
-          if (window.history && window.history.replaceState) {
-            window.history.replaceState(null, document.title, window.location.pathname + window.location.search);
-          }
-
-          if (idToken) {
-            window.handleGoogleCredentialResponse({ credential: idToken });
-          } else if (accessToken) {
-            window.fetchGoogleUserInfo(accessToken);
-          }
-        }
-      } catch (e) {
-        console.warn('OAuth hash parse error:', e);
-      }
-    })();
-
-    // 9. Initialize Google One Tap / GIS on load & when modal opens
-    window.initGoogleSignIn = function() {
-      try {
-        if (!window.google || !window.google.accounts || !window.google.accounts.id) {
-          setTimeout(window.initGoogleSignIn, 400);
-          return;
-        }
-
-        google.accounts.id.initialize({
-          client_id: window.GOOGLE_CLIENT_ID,
-          callback: window.handleGoogleCredentialResponse,
-          auto_select: false,
-          cancel_on_tap_outside: true,
-          itp_support: true
-        });
-
-        var signinTarget = document.getElementById('google-signin-target');
-        if (signinTarget) {
-          signinTarget.innerHTML = '';
-          google.accounts.id.renderButton(signinTarget, {
-            theme: 'outline',
-            size: 'large',
-            type: 'standard',
-            shape: 'rectangular',
-            text: 'continue_with',
-            logo_alignment: 'left',
-            width: 320
-          });
-        }
-
-        var signupTarget = document.getElementById('google-signup-target');
-        if (signupTarget) {
-          signupTarget.innerHTML = '';
-          google.accounts.id.renderButton(signupTarget, {
-            theme: 'outline',
-            size: 'large',
-            type: 'standard',
-            shape: 'rectangular',
-            text: 'signup_with',
-            logo_alignment: 'left',
-            width: 320
-          });
-        }
-      } catch (e) {
-        console.warn('Google GSI init warning:', e);
-      }
-    };
-
-    window.addEventListener('load', function() {
-      setTimeout(window.initGoogleSignIn, 300);
-    });
-
-    window.fastSignIn = function(btn) {
-      try {
-        var name = (btn && btn.getAttribute('data-name')) ? btn.getAttribute('data-name') : 'Scholar';
-        var avatar = (btn && btn.getAttribute('data-avatar')) ? btn.getAttribute('data-avatar') : '📜';
-        var email = name.toLowerCase().replace(/[^a-z0-9]/g, '') + '@explorer.sanatana360.com';
-        var now = Date.now();
-
-        localStorage.setItem('hs_auth_logged_in', 'true');
-        localStorage.setItem('hs_user_name', name);
-        localStorage.setItem('hs_user_email', email);
-        localStorage.setItem('hs_avatar', avatar);
-        if (!localStorage.getItem('hs_account_created_timestamp')) {
-          localStorage.setItem('hs_account_created_timestamp', String(now));
-          localStorage.setItem('hs_free_trial_start', String(now));
-        }
-
-        // Immediate 0ms Header Sync
-        window.updateHeaderAuthState();
-
-        if (window.appInstance) {
-          window.appInstance.isLoggedIn = true;
-          window.appInstance.currentProfile = name;
-          window.appInstance.currentProfileAvatar = avatar;
-          if (typeof window.appInstance.renderHeaderProfile === 'function') window.appInstance.renderHeaderProfile();
-          if (typeof window.appInstance.renderSpotlight === 'function') window.appInstance.renderSpotlight();
-          if (typeof window.appInstance.renderContentRows === 'function') window.appInstance.renderContentRows();
-          if (typeof window.appInstance.setupSubscriptionUI === 'function') window.appInstance.setupSubscriptionUI();
-          if (typeof window.appInstance.setupProfileSelector === 'function') window.appInstance.setupProfileSelector();
-        }
-
-        window.closeAuthModal();
-        window.showAuthToast('Welcome back, ' + name + '! Switched persona successfully.', 'Login Successful', '✨');
-      } catch(err) {
-        console.error('Error fast signing in:', err);
-        window.updateHeaderAuthState();
-        window.closeAuthModal();
-      }
-    };
-
-    window.handleRegisterSubmit = function(e) {
-      if (e) e.preventDefault();
-      try {
-        var rawName = (document.getElementById('auth-reg-name') ? document.getElementById('auth-reg-name').value : '').trim();
-        var rawEmail = (document.getElementById('auth-reg-email') ? document.getElementById('auth-reg-email').value : '').trim();
-        var pwd = (document.getElementById('auth-reg-pwd') ? document.getElementById('auth-reg-pwd').value : '').trim();
-
-        var name = rawName || (rawEmail ? rawEmail.split('@')[0] : 'Scholar');
-        var email = rawEmail || (name.toLowerCase().replace(/\s+/g, '') + '@explorer.sanatana360.com');
-        var avatar = window.selectedRegAvatar || '📜';
-        var now = Date.now();
-
-        localStorage.setItem('hs_auth_logged_in', 'true');
-        localStorage.setItem('hs_user_name', name);
-        localStorage.setItem('hs_user_email', email);
-        localStorage.setItem('hs_avatar', avatar);
-        localStorage.setItem('hs_account_created_timestamp', String(now));
-        localStorage.setItem('hs_free_trial_start', String(now));
-        if (pwd) localStorage.setItem('hs_user_pwd', pwd);
-
-        // Asynchronously dispatch Royal Welcome Email in background (non-blocking)
-        try {
-          fetch('/api/auth/register-user', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              name: name,
-              email: email,
-              avatar: avatar,
-              planType: '3-Day Free VIP Access Pass',
-              trialDays: 3
-            })
-          }).catch(function() {});
-        } catch(mailErr) {}
-
-        // Immediate 0ms Header Sync
-        window.updateHeaderAuthState();
-
-        if (window.appInstance) {
-          window.appInstance.isLoggedIn = true;
-          window.appInstance.currentProfile = name;
-          window.appInstance.currentProfileAvatar = avatar;
-          if (typeof window.appInstance.renderHeader === 'function') window.appInstance.renderHeader();
-          if (typeof window.appInstance.renderSpotlight === 'function') window.appInstance.renderSpotlight();
-          if (typeof window.appInstance.renderContentRows === 'function') window.appInstance.renderContentRows();
-          if (typeof window.appInstance.setupSubscriptionUI === 'function') window.appInstance.setupSubscriptionUI();
-          if (typeof window.appInstance.setupProfileSelector === 'function') window.appInstance.setupProfileSelector();
-        }
-
-        window.closeAuthModal();
-        window.showAuthToast('Welcome, ' + name + '! Your 3-Day Free VIP Access is now active.', 'Account Created', '🎉');
-      } catch(err) {
-        console.error('Error during registration:', err);
-        window.updateHeaderAuthState();
-        window.closeAuthModal();
-        window.showAuthToast('Welcome to Sanatana360!', 'Account Created', '🎉');
-      }
-    };
-  </script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZKHEWYB53Q"></script>
   <script>
@@ -1570,8 +45,6 @@
 
     gtag('config', 'G-ZKHEWYB53Q');
   </script>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script>
     const API_BASE = '';
     window.onerror = function(message, source, lineno, colno, error) {
@@ -1627,10 +100,6 @@
   <link rel="dns-prefetch" href="https://sdk.cashfree.com">
   <link rel="dns-prefetch" href="https://www.googletagmanager.com">
   <link rel="preload" as="image" href="/images/hampi.jpg" fetchpriority="high">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://i.ytimg.com">
-  <link rel="preload" as="image" href="/images/hampi.jpg">
 
   <!-- Open Graph / WhatsApp / Facebook Preview Tags -->
   <meta property="og:type" content="website">
@@ -1789,10 +258,11 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="tailwind-built.css?v=165.0">
-  <link rel="stylesheet" href="styles.css?v=165.0">
-  <link rel="stylesheet" href="flipbook.css?v=143.0">
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tailwind-built.css?v=166.0">
+  <link rel="stylesheet" href="styles.css?v=166.0">
+  <link rel="stylesheet" href="flipbook.css?v=143.0" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300..800&display=swap" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300..800&display=swap"></noscript>
   <link rel="manifest" href="/manifest.json">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2199,231 +669,6 @@
   </div>
 
 
-  <!-- ── 🙏 TOP ABOVE-THE-FOLD SRI RAM SHALAKA ORACLE & AI SEVAK HUB ── -->
-  <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-3 pb-4">
-    <!-- ── 🙏 SRI RAM SHALAKA PRASHNAVALI & 1-TAP AKHAND DIYA SHRINE (80%+ Visitor Engagement Hub) ── -->
-    <section id="ram-shalaka-sanctum" class="scroll-mt-24 rounded-3xl bg-gradient-to-br from-[#14100b] via-[#0c0e17] to-[#120d18] border-2 border-gold/50 p-4 sm:p-7 shadow-2xl shadow-gold/10 relative overflow-hidden">
-      <div class="absolute -top-24 -left-24 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-24 -right-24 w-72 h-72 bg-orange-500/10 rounded-full blur-3xl pointer-events-none"></div>
-
-      <!-- Top Header Strip -->
-      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-gold/20 pb-4 mb-6 relative z-10">
-        <div class="space-y-1">
-          <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[10px] font-mono font-bold uppercase tracking-widest">
-            <span>🕉️ Goswami Tulsidas Ramcharitmanas</span>
-            <span>&bull;</span>
-            <span class="text-emerald-300">100% Free &bull; Instant Answer</span>
-          </div>
-          <h2 class="text-xl sm:text-2xl md:text-3xl font-black font-serif text-white leading-tight">
-            Sri Ram Shalaka Prashnavali &amp; <span class="text-gradient-gold">Akhand Diya Shrine</span>
-          </h2>
-          <p class="text-xs sm:text-sm text-white/75 font-sans">
-            No birth time or signup needed. Hold your silent wish in your heart and tap any sacred letter below.
-          </p>
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
-          <button type="button" onclick="window.openAiSevakChat?.()" class="px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-black text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 shadow-lg shadow-emerald-500/30 hover:scale-105">
-            <span>🤖</span> <span>Ask AI Sevak (All Questions 24/7)</span>
-          </button>
-          <a href="kundali-remedy.html#ai-pandit-section" class="px-3.5 py-2 rounded-xl bg-purple-500/25 hover:bg-purple-500/40 border border-purple-400/50 text-xs font-bold text-amber-200 transition-all flex items-center gap-1.5">
-            <span>🔮</span> <span>AI Pandit</span>
-          </a>
-          <button type="button" id="ram-shalaka-reset-btn" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-white/80 hover:text-gold transition-all cursor-pointer flex items-center gap-1.5">
-            <span>🔄</span> <span>Reset</span>
-          </button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start relative z-10">
-
-        <!-- LEFT: 9x9 SRI RAM SHALAKA ORACLE MATRIX (7/12 Cols) -->
-        <div class="lg:col-span-7 space-y-4">
-          <!-- Optional 1-Tap Wish Focus Selector (Zero Typing) -->
-          <div class="space-y-1.5">
-            <span class="text-[10px] font-mono font-bold uppercase tracking-wider text-gold/80 block">Step 1 (Optional) &bull; Tap What Your Heart Is Asking About:</span>
-            <div id="shalaka-wish-pills" class="flex flex-wrap gap-1.5 text-[11px]">
-              <button type="button" data-wish="Job, Promotion or Business Growth" class="shalaka-wish-btn active px-2.5 py-1.5 rounded-xl bg-amber-500 text-black font-extrabold border border-amber-300 transition-all cursor-pointer">💼 Job / Business</button>
-              <button type="button" data-wish="Marriage, Love or Family Harmony" class="shalaka-wish-btn px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/85 font-semibold border border-white/15 transition-all cursor-pointer">💍 Marriage / Love</button>
-              <button type="button" data-wish="Money Recovery, Debt Relief & Prosperity" class="shalaka-wish-btn px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/85 font-semibold border border-white/15 transition-all cursor-pointer">💰 Money / Debt</button>
-              <button type="button" data-wish="Health, Mental Peace & Protection from Nazar" class="shalaka-wish-btn px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/85 font-semibold border border-white/15 transition-all cursor-pointer">🌿 Health / Peace</button>
-              <button type="button" data-wish="A Secret Personal Wish in My Heart" class="shalaka-wish-btn px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/85 font-semibold border border-white/15 transition-all cursor-pointer">✨ Secret Wish</button>
-            </div>
-          </div>
-
-          <!-- Step 2: 9x9 Sacred Grid -->
-          <div class="p-3 sm:p-4 rounded-2xl bg-[#070910] border border-gold/30 shadow-inner space-y-2.5">
-            <div class="flex items-center justify-between text-[11px]">
-              <span class="font-mono font-bold text-amber-300 uppercase tracking-wider">Step 2 &bull; Close Eyes 3s &amp; Tap Any Akshara:</span>
-              <span class="text-white/50 font-mono hidden sm:inline">9&times;9 Sacred Yantra (81 Syllables)</span>
-            </div>
-
-            <div id="ram-shalaka-grid" class="grid grid-cols-9 gap-1 sm:gap-1.5 select-none">
-              <!-- 81 Devanagari tiles injected by app.js -->
-            </div>
-          </div>
-
-          <!-- Step 3: Divine Verdict Reveal Box (Initially Hidden until Tap) -->
-          <div id="ram-shalaka-verdict-card" class="hidden rounded-2xl bg-gradient-to-br from-[#19130a] via-[#12101a] to-[#0b0d16] border-2 border-amber-400/70 p-4 sm:p-5 space-y-4 shadow-2xl shadow-amber-500/20">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/25 pb-3">
-              <div class="flex items-center gap-2">
-                <span class="text-xl">📜</span>
-                <span id="shalaka-status-badge" class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-extrabold tracking-wide">✨ 100% शुभ फल</span>
-              </div>
-              <span id="shalaka-wish-echo" class="text-[10.5px] font-mono text-amber-300/90 bg-black/50 px-2.5 py-1 rounded-lg border border-white/10">Focus: Job / Business</span>
-            </div>
-
-            <!-- Sacred Chaupai Verse -->
-            <div class="p-3.5 rounded-xl bg-black/60 border border-gold/25 text-center space-y-1.5">
-              <span class="text-[9.5px] font-mono uppercase text-gold/80 tracking-widest block">Sri Ramcharitmanas Divine Chaupai</span>
-              <p id="shalaka-chaupai-sanskrit" class="text-base sm:text-lg font-bold text-amber-200 leading-relaxed"></p>
-              <p id="shalaka-chaupai-translit" class="text-[11px] font-mono text-white/60 italic"></p>
-            </div>
-
-            <!-- Clear Meaning + Free Immediate Upay -->
-            <div class="space-y-2 text-xs sm:text-sm">
-              <p id="shalaka-verdict-meaning" class="text-white/90 leading-relaxed font-sans"></p>
-              <div class="p-3 rounded-xl bg-emerald-950/35 border border-emerald-500/30 text-emerald-200 text-xs flex items-start gap-2">
-                <span class="text-base flex-shrink-0">🕉️</span>
-                <div>
-                  <strong class="text-emerald-300 block font-mono uppercase text-[10px]">Free Immediate Mantra &amp; Upay:</strong>
-                  <span id="shalaka-free-remedy"></span>
-                </div>
-              </div>
-            </div>
-
-            <!-- High-Converting Order Bridge (From Free Joy -> ₹21 Consecrated Remedy Kit) -->
-            <div class="p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-amber-500/15 via-purple-900/25 to-amber-500/10 border border-amber-400/60 space-y-3">
-              <div class="flex items-start gap-2.5">
-                <span class="text-2xl flex-shrink-0">🔮</span>
-                <div>
-                  <h4 class="text-xs sm:text-sm font-black text-amber-200">Want to Clear Planetary Obstacles Blocking This Wish?</h4>
-                  <p class="text-[11px] text-white/75 leading-snug mt-0.5">
-                    Unlock your customized <strong>21-Day Consecrated Beej Mantra, Rudraksha Guide &amp; Yantra Blueprint PDF</strong> for a token Shubh Dakshina of just <strong class="text-amber-300 font-mono">₹21</strong>.
-                  </p>
-                </div>
-              </div>
-
-              <div class="flex flex-col sm:flex-row gap-2">
-                <button type="button" id="shalaka-unlock-21-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-gradient-to-r from-gold via-amber-400 to-yellow-500 hover:from-amber-400 hover:to-amber-500 text-black font-black text-xs uppercase tracking-wide shadow-lg shadow-amber-500/30 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
-                  <span>⚡ Unlock 21-Day Remedy Kit (₹21 UPI) ➔</span>
-                </button>
-                <a id="shalaka-ask-pandit-link" href="kundali-remedy.html#ai-pandit-section" class="py-2.5 px-3.5 rounded-xl bg-purple-600/25 hover:bg-purple-600/40 border border-purple-400/50 text-amber-200 font-bold text-xs text-center transition-all flex items-center justify-center gap-1.5 whitespace-nowrap">
-                  <span>🕉️ Ask AI Pandit Free</span>
-                </a>
-                <a id="shalaka-whatsapp-share" href="#" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3.5 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366]/35 border border-[#25D366]/50 text-emerald-300 font-bold text-xs text-center transition-all flex items-center justify-center gap-1.5 whitespace-nowrap">
-                  <span>📲 Share Verdict</span>
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- RIGHT: 1-TAP VIRTUAL AKHAND DIYA & TEMPLE BELL SHRINE (5/12 Cols) -->
-        <div id="akhand-diya-card" class="lg:col-span-5 rounded-2xl bg-gradient-to-b from-[#1a120a] via-[#100d15] to-[#080a12] border border-orange-500/40 p-4 sm:p-5 space-y-4 shadow-xl relative overflow-hidden">
-          <div class="flex items-center justify-between gap-2 border-b border-orange-500/20 pb-3">
-            <div>
-              <h3 class="text-sm sm:text-base font-black font-serif text-white flex items-center gap-1.5">
-                <span>🔔</span> <span>Virtual Temple Bell &amp; Diya</span>
-              </h3>
-              <p class="text-[10.5px] text-white/65">Offer light &amp; invoke divine protection for your home</p>
-            </div>
-            <div class="px-2.5 py-1 rounded-full bg-orange-500/15 border border-orange-400/40 text-orange-300 text-[10px] font-mono font-bold whitespace-nowrap">
-              🪔 <span id="diya-live-count" class="diya-live-count-sync">14,890</span> Lit
-            </div>
-          </div>
-
-          <!-- Visual Interactive Altar (Bell + Akhand Brass Diya SVG) -->
-          <div id="diya-altar-stage" class="relative rounded-2xl bg-[#07080e] border border-gold/25 py-5 px-4 flex flex-col items-center justify-center text-center overflow-hidden min-h-[215px]">
-            <!-- Ambient Halo behind Diya (brightens on light) -->
-            <div id="diya-ambient-halo" class="absolute w-44 h-44 rounded-full bg-orange-500/5 blur-2xl transition-all duration-700 pointer-events-none"></div>
-
-            <!-- Swinging Hanging Brass Bell (Ghanta) -->
-            <button type="button" id="temple-bell-trigger" class="group cursor-pointer mb-2 focus:outline-none" title="Tap to Ring Brass Temple Bell">
-              <svg id="brass-temple-bell-svg" class="w-14 h-16 mx-auto drop-shadow-[0_4px_12px_rgba(212,175,55,0.4)] transition-transform group-hover:scale-105" viewBox="0 0 64 72">
-                <defs>
-                  <linearGradient id="bellGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#fde68a" />
-                    <stop offset="50%" stop-color="#d4af37" />
-                    <stop offset="100%" stop-color="#78350f" />
-                  </linearGradient>
-                </defs>
-                <line x1="32" y1="0" x2="32" y2="14" stroke="#d4af37" stroke-width="3" />
-                <circle cx="32" cy="15" r="4" fill="#fbbf24" />
-                <path d="M 16 50 C 18 26, 23 18, 32 18 C 41 18, 46 26, 48 50 L 54 56 L 10 56 Z" fill="url(#bellGoldGrad)" stroke="#fef3c7" stroke-width="1.2" />
-                <circle cx="32" cy="58" r="4.5" fill="#d97706" />
-              </svg>
-              <span class="text-[9.5px] font-mono text-gold/70 group-hover:text-gold block -mt-1">Tap Bell ➔ 🔔</span>
-            </button>
-
-            <!-- Glowing Akhand Brass Diya SVG -->
-            <div class="relative mt-1">
-              <svg id="akhand-diya-svg" class="w-32 h-24 mx-auto overflow-visible" viewBox="0 0 120 90">
-                <defs>
-                  <linearGradient id="outerFlameGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-                    <stop offset="0%" stop-color="#fde047" />
-                    <stop offset="60%" stop-color="#f97316" />
-                    <stop offset="100%" stop-color="#dc2626" />
-                  </linearGradient>
-                  <linearGradient id="brassBowlGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                    <stop offset="0%" stop-color="#92400e" />
-                    <stop offset="45%" stop-color="#f59e0b" />
-                    <stop offset="100%" stop-color="#78350f" />
-                  </linearGradient>
-                </defs>
-                <!-- Animated Flame Group (hidden or dim until lit) -->
-                <g id="diya-flame-group" class="opacity-20 transition-opacity duration-500">
-                  <path d="M 60 8 C 68 22, 72 34, 60 44 C 48 34, 52 22, 60 8 Z" fill="url(#outerFlameGrad)" />
-                  <path d="M 60 18 C 64 27, 66 35, 60 42 C 54 35, 56 27, 60 18 Z" fill="#fef9c3" />
-                </g>
-                <!-- Diya Cotton Wick -->
-                <line x1="60" y1="42" x2="60" y2="50" stroke="#fef3c7" stroke-width="2.5" stroke-linecap="round" />
-                <!-- Brass Oil Bowl -->
-                <ellipse cx="60" cy="54" rx="34" ry="8" fill="#78350f" stroke="#fbbf24" stroke-width="1.5" />
-                <path d="M 26 54 C 30 74, 90 74, 94 54 Z" fill="url(#brassBowlGrad)" stroke="#d4af37" stroke-width="1.5" />
-                <!-- Brass Base Stand -->
-                <path d="M 46 72 L 74 72 L 80 82 L 40 82 Z" fill="#b45309" stroke="#fbbf24" stroke-width="1.2" />
-              </svg>
-            </div>
-
-            <p id="diya-status-message" class="text-xs text-amber-200/80 font-sans mt-1">
-              Tap below to sound the sacred temple bell &amp; ignite your family Akhand Diya.
-            </p>
-          </div>
-
-          <!-- 1-Tap Sankalpa Choice -->
-          <div class="flex flex-wrap gap-1.5 justify-center text-[10.5px]">
-            <button type="button" data-sankalpa="Peace & Protection for My Family" class="diya-sankalpa-btn active px-2.5 py-1 rounded-full bg-orange-500/25 border border-orange-400 text-orange-200 font-bold cursor-pointer">🙏 Family Peace</button>
-            <button type="button" data-sankalpa="Career & Financial Breakthrough" class="diya-sankalpa-btn px-2.5 py-1 rounded-full bg-white/5 border border-white/15 text-white/75 hover:text-white cursor-pointer">💰 Career Rise</button>
-            <button type="button" data-sankalpa="Good Health & Long Life" class="diya-sankalpa-btn px-2.5 py-1 rounded-full bg-white/5 border border-white/15 text-white/75 hover:text-white cursor-pointer">🌿 Good Health</button>
-          </div>
-
-          <!-- Giant 1-Tap Trigger Button -->
-          <button type="button" id="light-diya-bell-btn" class="w-full py-3.5 px-4 rounded-2xl bg-gradient-to-r from-orange-500 via-amber-400 to-yellow-500 hover:from-orange-400 hover:to-amber-500 text-black font-black text-xs sm:text-sm uppercase tracking-wider shadow-xl shadow-orange-500/30 hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer">
-            <span>🪔</span>
-            <span id="light-diya-btn-label">Light Free Akhand Diya &amp; Ring Bell</span>
-          </button>
-
-          <!-- Post-Light Share & Upgrade Box -->
-          <div id="diya-blessing-actions" class="hidden space-y-2.5 pt-2 border-t border-orange-500/20">
-            <a id="diya-whatsapp-share" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-3 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366]/35 border border-[#25D366]/50 text-emerald-300 font-bold text-xs flex items-center justify-center gap-2 transition-all">
-              <span>📲</span> <span>Send Diya Blessing to Family on WhatsApp</span>
-            </a>
-            <div class="grid grid-cols-2 gap-2 text-[11px]">
-              <button type="button" onclick="window.openPaymentModal ? window.openPaymentModal('kundali_21') : (window.location.href='kundali-remedy.html')" class="py-2 px-2 rounded-xl bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 font-bold cursor-pointer">
-                🔮 ₹21 Remedy Kit
-              </button>
-              <button type="button" onclick="window.openPaymentModal ? window.openPaymentModal('trial') : null" class="py-2 px-2 rounded-xl bg-gold/15 hover:bg-gold/30 border border-gold/50 text-gold font-bold cursor-pointer">
-                ⚡ ₹29 Temple Pass
-              </button>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-  </div>
-
   <section id="hero-spotlight" class="relative border-b border-white/5 overflow-hidden w-full">
     <!-- Content injected dynamically via app.js -->
   </section>
@@ -2480,6 +725,221 @@
     </div>
   </section>
 
+  <!-- ── 🙏 COMPACT ABOVE-THE-FOLD SANCTUM BENTO: SRI RAM SHALAKA + AKHAND DIYA + AI DESK ── -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-2.5 pb-3">
+    <section id="ram-shalaka-sanctum" class="scroll-mt-24 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#14100b] via-[#0c0e17] to-[#120d18] border border-gold/45 p-3 sm:p-4 shadow-2xl shadow-gold/10 relative overflow-hidden">
+      <!-- Compact Header Strip -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-gold/20 pb-2.5 mb-3 relative z-10">
+        <div class="flex flex-wrap items-center gap-2 min-w-0">
+          <span class="px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-[10px] font-mono font-bold uppercase tracking-wider whitespace-nowrap">🕉️ Free Oracle</span>
+          <h2 class="text-base sm:text-xl font-black font-serif text-white leading-tight truncate">
+            Sri Ram Shalaka Prashnavali &amp; <span class="text-gradient-gold">Akhand Diya</span>
+          </h2>
+          <span class="hidden md:inline text-[11px] text-white/60">Tap any letter or light the Diya</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 flex-shrink-0">
+          <button type="button" onclick="window.openAiSevakChat?.()" class="px-2.5 py-1.5 rounded-lg bg-[#25D366] hover:bg-[#20bd5a] text-black text-[11px] font-black transition-all cursor-pointer flex items-center gap-1 shadow-md">
+            <span>🤖</span> <span>Ask AI Sevak 24/7</span>
+          </button>
+          <a href="kundali-remedy.html#ai-pandit-section" class="px-2.5 py-1.5 rounded-lg bg-purple-500/25 hover:bg-purple-500/40 border border-purple-400/50 text-[11px] font-bold text-amber-200 transition-all flex items-center gap-1">
+            <span>🔮</span> <span>AI Pandit</span>
+          </a>
+          <button type="button" id="ram-shalaka-reset-btn" class="px-2.5 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/15 text-[11px] font-bold text-white/80 hover:text-gold transition-all cursor-pointer flex items-center gap-1">
+            <span>🔄</span> <span>Reset</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Aligned 3-Column Sanctum Bento -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3.5 items-stretch relative z-10">
+
+        <!-- COL 1 (5/12): COMPACT 9x9 SRI RAM SHALAKA ORACLE MATRIX -->
+        <div class="lg:col-span-5 flex flex-col justify-between p-2.5 sm:p-3 rounded-2xl bg-[#070910] border border-gold/30 space-y-2">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between text-[10px] font-mono">
+              <span class="font-bold text-amber-300 uppercase tracking-wider">Step 1: Choose Focus &bull; Step 2: Tap Akshara</span>
+              <span class="text-white/45 hidden sm:inline">81 Yantra</span>
+            </div>
+            <div id="shalaka-wish-pills" class="flex flex-wrap gap-1 text-[10.5px]">
+              <button type="button" data-wish="Job, Promotion or Business Growth" class="shalaka-wish-btn active px-2 py-1 rounded-lg bg-amber-500 text-black font-extrabold border border-amber-300 transition-all cursor-pointer">💼 Job</button>
+              <button type="button" data-wish="Marriage, Love or Family Harmony" class="shalaka-wish-btn px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-white/85 font-semibold border border-white/15 transition-all cursor-pointer">💍 Love</button>
+              <button type="button" data-wish="Money Recovery, Debt Relief & Prosperity" class="shalaka-wish-btn px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-white/85 font-semibold border border-white/15 transition-all cursor-pointer">💰 Money</button>
+              <button type="button" data-wish="Health, Mental Peace & Protection from Nazar" class="shalaka-wish-btn px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-white/85 font-semibold border border-white/15 transition-all cursor-pointer">🌿 Health</button>
+              <button type="button" data-wish="A Secret Personal Wish in My Heart" class="shalaka-wish-btn px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-white/85 font-semibold border border-white/15 transition-all cursor-pointer">✨ Secret</button>
+            </div>
+          </div>
+
+          <div id="ram-shalaka-grid" class="grid grid-cols-9 gap-1 select-none">
+            <!-- 81 Compact Devanagari tiles injected by app.js -->
+          </div>
+        </div>
+
+        <!-- COL 2 (4/12): COMPACT 1-TAP AKHAND DIYA & TEMPLE BELL SHRINE -->
+        <div id="akhand-diya-card" class="lg:col-span-4 rounded-2xl bg-gradient-to-b from-[#1a120a] via-[#100d15] to-[#080a12] border border-orange-500/40 p-3 sm:p-3.5 flex flex-col justify-between space-y-2.5 shadow-xl relative overflow-hidden">
+          <div class="flex items-center justify-between gap-2 border-b border-orange-500/20 pb-2">
+            <div>
+              <h3 class="text-xs sm:text-sm font-black font-serif text-white flex items-center gap-1.5">
+                <span>🔔</span> <span>Akhand Diya &amp; Bell</span>
+              </h3>
+              <p class="text-[10px] text-white/60">Offer sacred light for your home</p>
+            </div>
+            <div class="px-2 py-0.5 rounded-full bg-orange-500/15 border border-orange-400/40 text-orange-300 text-[10px] font-mono font-bold whitespace-nowrap">
+              🪔 <span id="diya-live-count" class="diya-live-count-sync">14,890</span> Lit
+            </div>
+          </div>
+
+          <!-- Compact Side-by-Side Altar -->
+          <div id="diya-altar-stage" class="relative rounded-xl bg-[#07080e] border border-gold/25 py-2.5 px-3 flex flex-col items-center justify-center text-center overflow-hidden flex-1 min-h-[120px]">
+            <div id="diya-ambient-halo" class="absolute w-32 h-32 rounded-full bg-orange-500/5 blur-2xl transition-all duration-700 pointer-events-none"></div>
+            <div class="flex items-center justify-center gap-5 relative z-10">
+              <button type="button" id="temple-bell-trigger" class="group cursor-pointer focus:outline-none flex flex-col items-center" title="Tap to Ring Brass Temple Bell">
+                <svg id="brass-temple-bell-svg" class="w-10 h-11 drop-shadow-[0_4px_10px_rgba(212,175,55,0.4)] transition-transform group-hover:scale-105" viewBox="0 0 64 72">
+                  <defs>
+                    <linearGradient id="bellGoldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#fde68a" />
+                      <stop offset="50%" stop-color="#d4af37" />
+                      <stop offset="100%" stop-color="#78350f" />
+                    </linearGradient>
+                  </defs>
+                  <line x1="32" y1="0" x2="32" y2="14" stroke="#d4af37" stroke-width="3" />
+                  <circle cx="32" cy="15" r="4" fill="#fbbf24" />
+                  <path d="M 16 50 C 18 26, 23 18, 32 18 C 41 18, 46 26, 48 50 L 54 56 L 10 56 Z" fill="url(#bellGoldGrad)" stroke="#fef3c7" stroke-width="1.2" />
+                  <circle cx="32" cy="58" r="4.5" fill="#d97706" />
+                </svg>
+                <span class="text-[9px] font-mono text-gold/75 group-hover:text-gold">Ring Bell 🔔</span>
+              </button>
+
+              <svg id="akhand-diya-svg" class="w-20 h-16 overflow-visible" viewBox="0 0 120 90">
+                <defs>
+                  <linearGradient id="outerFlameGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#fde047" />
+                    <stop offset="60%" stop-color="#f97316" />
+                    <stop offset="100%" stop-color="#dc2626" />
+                  </linearGradient>
+                  <linearGradient id="brassBowlGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#92400e" />
+                    <stop offset="45%" stop-color="#f59e0b" />
+                    <stop offset="100%" stop-color="#78350f" />
+                  </linearGradient>
+                </defs>
+                <g id="diya-flame-group" class="opacity-20 transition-opacity duration-500">
+                  <path d="M 60 8 C 68 22, 72 34, 60 44 C 48 34, 52 22, 60 8 Z" fill="url(#outerFlameGrad)" />
+                  <path d="M 60 18 C 64 27, 66 35, 60 42 C 54 35, 56 27, 60 18 Z" fill="#fef9c3" />
+                </g>
+                <line x1="60" y1="42" x2="60" y2="50" stroke="#fef3c7" stroke-width="2.5" stroke-linecap="round" />
+                <ellipse cx="60" cy="54" rx="34" ry="8" fill="#78350f" stroke="#fbbf24" stroke-width="1.5" />
+                <path d="M 26 54 C 30 74, 90 74, 94 54 Z" fill="url(#brassBowlGrad)" stroke="#d4af37" stroke-width="1.5" />
+                <path d="M 46 72 L 74 72 L 80 82 L 40 82 Z" fill="#b45309" stroke="#fbbf24" stroke-width="1.2" />
+              </svg>
+            </div>
+            <p id="diya-status-message" class="text-[11px] text-amber-200/80 font-sans mt-1.5 line-clamp-2">
+              Sound bell &amp; ignite your family Akhand Diya.
+            </p>
+          </div>
+
+          <!-- Compact Sankalpa Pills -->
+          <div class="flex flex-wrap gap-1 justify-center text-[10px]">
+            <button type="button" data-sankalpa="Peace & Protection for My Family" class="diya-sankalpa-btn active px-2 py-0.5 rounded-full bg-orange-500/25 border border-orange-400 text-orange-200 font-bold cursor-pointer">🙏 Family</button>
+            <button type="button" data-sankalpa="Career & Financial Breakthrough" class="diya-sankalpa-btn px-2 py-0.5 rounded-full bg-white/5 border border-white/15 text-white/75 hover:text-white cursor-pointer">💰 Career</button>
+            <button type="button" data-sankalpa="Good Health & Long Life" class="diya-sankalpa-btn px-2 py-0.5 rounded-full bg-white/5 border border-white/15 text-white/75 hover:text-white cursor-pointer">🌿 Health</button>
+          </div>
+
+          <button type="button" id="light-diya-bell-btn" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-orange-500 via-amber-400 to-yellow-500 hover:from-orange-400 hover:to-amber-500 text-black font-black text-xs uppercase tracking-wide shadow-lg shadow-orange-500/25 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+            <span>🪔</span>
+            <span id="light-diya-btn-label">Light Free Diya &amp; Ring Bell</span>
+          </button>
+
+          <div id="diya-blessing-actions" class="hidden space-y-2 pt-1.5 border-t border-orange-500/20">
+            <a id="diya-whatsapp-share" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366]/35 border border-[#25D366]/50 text-emerald-300 font-bold text-[11px] flex items-center justify-center gap-1.5 transition-all">
+              <span>📲</span> <span>Send Diya Blessing on WhatsApp</span>
+            </a>
+            <div class="grid grid-cols-2 gap-1.5 text-[10.5px]">
+              <button type="button" onclick="window.openPaymentModal ? window.openPaymentModal('kundali_21') : (window.location.href='kundali-remedy.html')" class="py-1.5 px-2 rounded-lg bg-amber-500/15 hover:bg-amber-500/30 border border-amber-400/50 text-amber-200 font-bold cursor-pointer">🔮 ₹21 Remedy</button>
+              <button type="button" onclick="window.openPaymentModal ? window.openPaymentModal('trial') : null" class="py-1.5 px-2 rounded-lg bg-gold/15 hover:bg-gold/30 border border-gold/50 text-gold font-bold cursor-pointer">⚡ ₹29 Pass</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- COL 3 (3/12): HIGH-CONVERTING SPIRITUAL ACTION & MICRO-PASS DESK -->
+        <div class="lg:col-span-3 rounded-2xl bg-gradient-to-b from-[#171225] via-[#0e101c] to-[#080a12] border border-purple-500/40 p-3 sm:p-3.5 flex flex-col justify-between space-y-2 shadow-xl">
+          <div class="flex items-center justify-between border-b border-purple-500/20 pb-2">
+            <div>
+              <h3 class="text-xs sm:text-sm font-black font-serif text-white flex items-center gap-1.5">
+                <span>⚡</span> <span>Devotee Instant Desk</span>
+              </h3>
+              <p class="text-[10px] text-amber-300/80 font-mono">Chosen by 800+ of 1,000 visitors</p>
+            </div>
+          </div>
+
+          <div class="space-y-2 flex-1 flex flex-col justify-center">
+            <button type="button" onclick="window.openPaymentModal ? window.openPaymentModal('kundali_21') : (window.location.href='kundali-remedy.html')" class="w-full text-left p-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/60 transition-all cursor-pointer group flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="text-[11px] font-black text-amber-200 block truncate">🔮 Personal Graha Remedy Kit</span>
+                <span class="text-[9.5px] text-white/65 block truncate">21-Day Mantra &amp; Yantra PDF</span>
+              </div>
+              <span class="px-2 py-1 rounded-lg bg-amber-400 text-black font-black text-[11px] font-mono flex-shrink-0 group-hover:scale-105 transition-transform">₹21 ➔</span>
+            </button>
+
+            <button type="button" onclick="window.openPaymentModal ? window.openPaymentModal('trial') : null" class="w-full text-left p-2.5 rounded-xl bg-gold/15 hover:bg-gold/25 border border-gold/50 transition-all cursor-pointer group flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="text-[11px] font-black text-gold block truncate">🎬 7-Day Full Heritage OTT</span>
+                <span class="text-[9.5px] text-white/65 block truncate">260+ Epics &amp; 40+ Live Temples</span>
+              </div>
+              <span class="px-2 py-1 rounded-lg bg-gold text-black font-black text-[11px] font-mono flex-shrink-0 group-hover:scale-105 transition-transform">₹29 ➔</span>
+            </button>
+
+            <button type="button" onclick="window.openAiSevakChat?.()" class="w-full text-left p-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/50 transition-all cursor-pointer group flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="text-[11px] font-black text-emerald-300 block truncate">🤖 AI Sevak (All Questions)</span>
+                <span class="text-[9.5px] text-white/65 block truncate">Instant Life, Gita &amp; Order Help</span>
+              </div>
+              <span class="px-2 py-1 rounded-lg bg-[#25D366] text-black font-black text-[10px] font-mono flex-shrink-0">FREE</span>
+            </button>
+          </div>
+
+          <div class="pt-1.5 border-t border-white/10 flex items-center justify-between text-[9.5px] font-mono text-white/55">
+            <span>🛡️ RBI Cashfree UPI</span>
+            <a href="divya-darshana.html" class="text-amber-300 hover:underline font-bold">🛕 40 Temples Live ➔</a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Full-Width Divine Verdict Reveal Box (Initially Hidden until Tap) -->
+      <div id="ram-shalaka-verdict-card" class="hidden mt-3 rounded-2xl bg-gradient-to-br from-[#19130a] via-[#12101a] to-[#0b0d16] border-2 border-amber-400/70 p-4 space-y-3 shadow-2xl shadow-amber-500/20 relative z-10">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-amber-500/25 pb-2.5">
+          <div class="flex items-center gap-2">
+            <span class="text-lg">📜</span>
+            <span id="shalaka-status-badge" class="px-3 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-extrabold tracking-wide">✨ 100% शुभ फल</span>
+          </div>
+          <span id="shalaka-wish-echo" class="text-[10.5px] font-mono text-amber-300/90 bg-black/50 px-2.5 py-0.5 rounded-lg border border-white/10">Focus: Job / Business</span>
+        </div>
+        <div class="p-3 rounded-xl bg-black/60 border border-gold/25 text-center space-y-1">
+          <span class="text-[9.5px] font-mono uppercase text-gold/80 tracking-widest block">Sri Ramcharitmanas Divine Chaupai</span>
+          <p id="shalaka-chaupai-sanskrit" class="text-sm sm:text-base font-bold text-amber-200 leading-relaxed"></p>
+          <p id="shalaka-chaupai-translit" class="text-[11px] font-mono text-white/60 italic"></p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+          <p id="shalaka-verdict-meaning" class="text-white/90 leading-relaxed font-sans"></p>
+          <div class="p-2.5 rounded-xl bg-emerald-950/35 border border-emerald-500/30 text-emerald-200 flex items-start gap-2">
+            <span class="text-sm flex-shrink-0">🕉️</span>
+            <div>
+              <strong class="text-emerald-300 block font-mono uppercase text-[9.5px]">Free Immediate Mantra &amp; Upay:</strong>
+              <span id="shalaka-free-remedy"></span>
+            </div>
+          </div>
+        </div>
+        <div class="p-3 rounded-xl bg-gradient-to-r from-amber-500/15 via-purple-900/25 to-amber-500/10 border border-amber-400/60 flex flex-col sm:flex-row items-center justify-between gap-2.5">
+          <div class="text-xs text-white/85"><strong class="text-amber-200">Clear Planetary Obstacles:</strong> Unlock custom 21-Day Beej Mantra &amp; Yantra PDF for <strong class="text-amber-300 font-mono">₹21</strong>.</div>
+          <div class="flex flex-wrap gap-2 flex-shrink-0">
+            <button type="button" id="shalaka-unlock-21-btn" class="py-2 px-3.5 rounded-xl bg-gradient-to-r from-gold via-amber-400 to-yellow-500 text-black font-black text-xs uppercase cursor-pointer">⚡ Unlock Kit (₹21) ➔</button>
+            <a id="shalaka-ask-pandit-link" href="kundali-remedy.html#ai-pandit-section" class="py-2 px-3 rounded-xl bg-purple-600/30 border border-purple-400/50 text-amber-200 font-bold text-xs">🕉️ Ask AI Pandit</a>
+            <a id="shalaka-whatsapp-share" href="#" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-xl bg-[#25D366]/20 border border-[#25D366]/50 text-emerald-300 font-bold text-xs">📲 Share</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
   <!-- ── 🌐 5-PILLAR WORLD SWITCHER (Segmented Focus Hub) ── -->
   <section id="pillar-world-switcher" class="sticky top-14 sm:top-16 z-30 bg-[#07090f]/95 backdrop-blur-xl border-y border-gold/20 py-2 px-3 sm:px-6 shadow-2xl">
     <div class="max-w-7xl mx-auto flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2.5 overflow-x-auto no-scrollbar">
@@ -2512,6 +972,47 @@
   <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-16 space-y-12 md:space-y-24 w-full">
 
 
+
+    <!-- Library Section -->
+    <section id="library" class="space-y-10 scroll-mt-24">
+      <!-- Persona Filter Bar -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 px-1">
+        <button class="persona-tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border border-gold bg-gold text-black shadow-lg shadow-gold/15 whitespace-nowrap" data-persona="all">✨ All (260+)</button>
+        <button class="persona-tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border border-white/10 hover:border-gold/30 text-white/70 whitespace-nowrap" data-persona="Kids">👶 Kids &amp; Gurukula</button>
+        <button class="persona-tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border border-white/10 hover:border-gold/30 text-white/70 whitespace-nowrap" data-persona="Adults">🧑 Adults &amp; Working Pros</button>
+        <button class="persona-tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border border-white/10 hover:border-gold/30 text-white/70 whitespace-nowrap" data-persona="Seniors">🧓 Elders &amp; Seniors</button>
+        <button class="persona-tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border border-white/10 hover:border-gold/30 text-white/70 whitespace-nowrap" data-persona="Spiritual Seekers">🕉️ Spiritual Seekers</button>
+        <button class="persona-tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border border-white/10 hover:border-gold/30 text-white/70 whitespace-nowrap" data-persona="History Buffs">⚔️ Ancient Science &amp; History</button>
+      </div>
+
+      <!-- Persona Filtered Grid (hidden by default) -->
+      <div id="persona-filtered-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 pt-4">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+
+      <!-- ── 🏷️ PRIME VIDEO / NETFLIX OTT CATEGORY FILTER RIBBON ── -->
+      <div class="ott-genre-ribbon flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 pt-1 scroll-smooth">
+        <button class="ott-filter-pill active px-4 py-2 rounded-full text-xs font-bold transition-all border border-gold bg-gradient-to-r from-gold to-amber-500 text-black shadow-md shadow-gold/20 flex-shrink-0 cursor-pointer" data-category="all">✨ All Sagas</button>
+        <button class="ott-filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all border border-white/10 hover:border-gold/40 text-white/80 bg-white/5 hover:bg-white/10 flex-shrink-0 cursor-pointer" data-category="top10">🏆 Top 10 in India</button>
+        <button class="ott-filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all border border-white/10 hover:border-gold/40 text-white/80 bg-white/5 hover:bg-white/10 flex-shrink-0 cursor-pointer" data-category="docu">🎬 4K Docu-Series</button>
+        <button class="ott-filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all border border-white/10 hover:border-gold/40 text-white/80 bg-white/5 hover:bg-white/10 flex-shrink-0 cursor-pointer" data-category="granthalaya">📖 26 Granthalaya Epics</button>
+        <button class="ott-filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all border border-white/10 hover:border-gold/40 text-white/80 bg-white/5 hover:bg-white/10 flex-shrink-0 cursor-pointer" data-category="audio">🎧 Panchatantra Audio</button>
+        <button class="ott-filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all border border-white/10 hover:border-gold/40 text-white/80 bg-white/5 hover:bg-white/10 flex-shrink-0 cursor-pointer" data-category="kids">🧒 Kids Gurukula</button>
+        <button class="ott-filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all border border-white/10 hover:border-gold/40 text-white/80 bg-white/5 hover:bg-white/10 flex-shrink-0 cursor-pointer" data-category="god">🔱 Divine God Series</button>
+        <button class="ott-filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all border border-white/10 hover:border-gold/40 text-white/80 bg-white/5 hover:bg-white/10 flex-shrink-0 cursor-pointer" data-category="unknown">🔒 Secret Vaults</button>
+      </div>
+
+      <!-- ── 🏆 TOP 10 IN INDIA TODAY (NETFLIX SIGNATURE 3D RANKED ROW) ── -->
+      <div id="top10-library-row" class="space-y-4"></div>
+
+      <!-- Dynamic Rows (Continue Watching, My List) -->
+      <div id="dynamic-library-rows" class="space-y-14"></div>
+
+      <!-- Standard Categorized Library rows -->
+      <div id="standard-library-rows" class="space-y-14">
+        <!-- Injected dynamically by app.js -->
+      </div>
+    </section>
 
     <!-- ── ⚡ HIGH-CONVERTING LIMITED-TIME VIP PASS BANNER (Above The Fold) ── -->
     <div id="hero-vip-conversion-banner" class="rounded-3xl bg-gradient-to-r from-[#1a150b] via-[#211a0c] to-[#120f08] border-2 border-gold/70 p-4 sm:p-6 shadow-2xl shadow-gold/15 relative overflow-hidden">
@@ -2874,47 +1375,6 @@
     </section>
 
     
-    <!-- Library Section -->
-    <section id="library" class="space-y-10 scroll-mt-24">
-      <!-- Persona Filter Bar -->
-      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 px-1">
-        <button class="persona-tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border border-gold bg-gold text-black shadow-lg shadow-gold/15 whitespace-nowrap" data-persona="all">✨ All (260+)</button>
-        <button class="persona-tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border border-white/10 hover:border-gold/30 text-white/70 whitespace-nowrap" data-persona="Kids">👶 Kids &amp; Gurukula</button>
-        <button class="persona-tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border border-white/10 hover:border-gold/30 text-white/70 whitespace-nowrap" data-persona="Adults">🧑 Adults &amp; Working Pros</button>
-        <button class="persona-tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border border-white/10 hover:border-gold/30 text-white/70 whitespace-nowrap" data-persona="Seniors">🧓 Elders &amp; Seniors</button>
-        <button class="persona-tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border border-white/10 hover:border-gold/30 text-white/70 whitespace-nowrap" data-persona="Spiritual Seekers">🕉️ Spiritual Seekers</button>
-        <button class="persona-tab-btn flex-shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold transition-all border border-white/10 hover:border-gold/30 text-white/70 whitespace-nowrap" data-persona="History Buffs">⚔️ Ancient Science &amp; History</button>
-      </div>
-
-      <!-- Persona Filtered Grid (hidden by default) -->
-      <div id="persona-filtered-grid" class="hidden grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 pt-4">
-        <!-- Rendered dynamically by app.js -->
-      </div>
-
-      <!-- ── 🏷️ PRIME VIDEO / NETFLIX OTT CATEGORY FILTER RIBBON ── -->
-      <div class="ott-genre-ribbon flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 pt-1 scroll-smooth">
-        <button class="ott-filter-pill active px-4 py-2 rounded-full text-xs font-bold transition-all border border-gold bg-gradient-to-r from-gold to-amber-500 text-black shadow-md shadow-gold/20 flex-shrink-0 cursor-pointer" data-category="all">✨ All Sagas</button>
-        <button class="ott-filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all border border-white/10 hover:border-gold/40 text-white/80 bg-white/5 hover:bg-white/10 flex-shrink-0 cursor-pointer" data-category="top10">🏆 Top 10 in India</button>
-        <button class="ott-filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all border border-white/10 hover:border-gold/40 text-white/80 bg-white/5 hover:bg-white/10 flex-shrink-0 cursor-pointer" data-category="docu">🎬 4K Docu-Series</button>
-        <button class="ott-filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all border border-white/10 hover:border-gold/40 text-white/80 bg-white/5 hover:bg-white/10 flex-shrink-0 cursor-pointer" data-category="granthalaya">📖 26 Granthalaya Epics</button>
-        <button class="ott-filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all border border-white/10 hover:border-gold/40 text-white/80 bg-white/5 hover:bg-white/10 flex-shrink-0 cursor-pointer" data-category="audio">🎧 Panchatantra Audio</button>
-        <button class="ott-filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all border border-white/10 hover:border-gold/40 text-white/80 bg-white/5 hover:bg-white/10 flex-shrink-0 cursor-pointer" data-category="kids">🧒 Kids Gurukula</button>
-        <button class="ott-filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all border border-white/10 hover:border-gold/40 text-white/80 bg-white/5 hover:bg-white/10 flex-shrink-0 cursor-pointer" data-category="god">🔱 Divine God Series</button>
-        <button class="ott-filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all border border-white/10 hover:border-gold/40 text-white/80 bg-white/5 hover:bg-white/10 flex-shrink-0 cursor-pointer" data-category="unknown">🔒 Secret Vaults</button>
-      </div>
-
-      <!-- ── 🏆 TOP 10 IN INDIA TODAY (NETFLIX SIGNATURE 3D RANKED ROW) ── -->
-      <div id="top10-library-row" class="space-y-4"></div>
-
-      <!-- Dynamic Rows (Continue Watching, My List) -->
-      <div id="dynamic-library-rows" class="space-y-14"></div>
-
-      <!-- Standard Categorized Library rows -->
-      <div id="standard-library-rows" class="space-y-14">
-        <!-- Injected dynamically by app.js -->
-      </div>
-    </section>
-
     <!-- Map Explorer -->
     <section id="explorer" class="scroll-mt-24">
       <div class="text-center max-w-2xl mx-auto mb-8">
@@ -4609,6 +3069,10 @@
             <li><button class="open-legal-btn footer-link" data-tab="privacy">Privacy Policy</button></li>
             <li><button class="open-legal-btn footer-link" data-tab="disclaimer">AI Artistry Notice</button></li>
             <li><button class="open-legal-btn footer-link" data-tab="contact">Merchant Contact</button></li>
+            <li><a href="/press-release.html" class="footer-link text-gold font-bold">Official Press Release</a></li>
+            <li><a href="/japa-mala.html" class="footer-link">108 Japa Mala</a></li>
+            <li><a href="/geeta-ai.html" class="footer-link">Krishna Vani: Gita AI</a></li>
+            <li><a href="/llms.txt" target="_blank" class="footer-link font-mono text-[10px]">LLMs.txt &bull; Sitemap</a></li>
           </ul>
         </div>
 
@@ -4718,407 +3182,6 @@
     </div>
   </div>
 
-  <script src="flipbook.js?v=143.0"></script>
-  <script type="module" src="data.js?v=143.0"></script>
-  <script type="module" src="app-prod.js?v=165.0"></script>
-  <script src="ai-sevak-chat.js?v=161.0"></script>
-  
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      // Legal Modal Interaction Code
-      const legalModal = document.getElementById('legal-modal');
-      
-      if (legalModal) {
-        // Close legal modal
-        const closeBtn = legalModal.querySelector('.modal-close');
-        if (closeBtn) {
-          closeBtn.addEventListener('click', () => {
-            legalModal.classList.add('hidden');
-            legalModal.classList.remove('flex');
-          });
-        }
-      }
-
-    const legalDocs = {
-      terms: `
-        <div class="space-y-4">
-          <h4 class="text-base font-bold text-white font-serif">Terms & Conditions</h4>
-          <p class="text-[10px] text-white/40">Last updated: August 2026</p>
-          <p>Welcome to HeritageStream. These Terms & Conditions govern your subscription and use of our digital streaming portal, operated by <strong>MANJUNATH ENTERPRISE</strong> (managed by <strong>MANJUNATHA PRASANNA</strong>).</p>
-          <p>By subscribing to our Premium Pass (priced at ₹399/year), you agree to these Terms, including billing rules and content guidelines.</p>
-          <h5 class="font-bold text-white mt-3">1. Subscriptions & Billing</h5>
-          <p>Subscription plans are billed annually in Indian Rupees (INR). Access is granted immediately upon successful authorization. Billed fees include taxes where applicable.</p>
-          <h5 class="font-bold text-white mt-3">2. Content Use & Limitations</h5>
-          <p>All documentary video materials, historical page-flip textbooks, and trivia scores are provided solely for educational, non-commercial purposes. Copying or redistribution is prohibited.</p>
-          <h5 class="font-bold text-white mt-3">3. Merchant Identity</h5>
-          <p>HeritageStream is a product of MANJUNATH ENTERPRISE. Contact: service.weforyou@gmail.com | 24/7 AI Sevak Support.</p>
-        </div>
-      `,
-      refund: `
-        <div class="space-y-4">
-          <h4 class="text-base font-bold text-white font-serif">Refund & Cancellation Policy</h4>
-          <p class="text-[10px] text-white/40">Last updated: August 2026</p>
-          <p>We want you to be fully satisfied with your learning experience on HeritageStream. Our Refund Policy details are as follows:</p>
-          <h5 class="font-bold text-white mt-3">1. 7-Day Money-Back Guarantee</h5>
-          <p>If you wish to cancel your Premium Pass subscription, you are entitled to a full refund within 7 days of your initial purchase date. No questions asked.</p>
-          <h5 class="font-bold text-white mt-3">2. How to Request a Refund</h5>
-          <p>To request a refund, please send an email from your registered account to <strong>service.weforyou@gmail.com</strong> or message our <strong>24/7 AI Sevak Chat</strong>. Refund transactions are processed back to the original payment mode (UPI/Card) within 5-7 working days.</p>
-          <h5 class="font-bold text-white mt-3">3. Cancellation</h5>
-          <p>You can cancel your annual membership at any time, and you will retain access until the end of your billing cycle.</p>
-        </div>
-      `,
-      privacy: `
-        <div class="space-y-4">
-          <h4 class="text-base font-bold text-white font-serif">Privacy Policy</h4>
-          <p class="text-[10px] text-white/40">Last updated: August 2026</p>
-          <p>HeritageStream respects your personal data. We collect your cardholder name, email address, and transaction logs solely to authenticate and activate subscription benefits.</p>
-          <p>We do not store raw card numbers, PINs, or UPI credentials. Payments are handled securely via authorized gateway services. For deletion requests, contact service.weforyou@gmail.com.</p>
-        </div>
-      `,
-      disclaimer: `
-        <div class="space-y-4">
-          <h4 class="text-base font-bold text-white font-serif">Content Originality & AI Artistry Disclaimer</h4>
-          <p class="text-[10px] text-white/40">Last updated: September 2026</p>
-          
-          <h5 class="font-bold text-white mt-3">1. Public-Domain General Knowledge</h5>
-          <p>All historical narratives, archaeological facts, scriptural stories, and educational chronicles presented on HeritageStream are compiled from ancient historical records, public-domain general knowledge, and cultural archives. We do not copy, extract, or utilize proprietary third-party written materials.</p>
-          
-          <h5 class="font-bold text-white mt-3">2. AI-Generated & Copyright-Free Visual Art</h5>
-          <p>All visual cover art, thematic banners, and character illustrations on this platform are digitally generated using Generative Artificial Intelligence (AI). They are synthetic, original artistic interpretations created exclusively for HeritageStream and are free of external third-party copyright claims.</p>
-          
-          <h5 class="font-bold text-white mt-3">3. Educational Cultural Preservation</h5>
-          <p>HeritageStream is dedicated to cultural education and historical preservation. All content is intended strictly for non-commercial educational enrichment and cultural appreciation.</p>
-        </div>
-      `,
-      contact: `
-        <div class="space-y-4">
-          <h4 class="text-base font-bold text-white font-serif">Contact Information</h4>
-          <p>For support, billing inquiries, or refunds, please reach out to us:</p>
-          <div class="bg-white/5 border border-white/5 p-4 rounded-2xl space-y-3 font-mono text-[11px]">
-            <div>
-              <span class="text-white/40 block">LEGAL BUSINESS NAME:</span>
-              <span class="text-gold font-bold">MANJUNATH ENTERPRISE</span>
-            </div>
-            <div>
-              <span class="text-white/40 block">PROPRIETOR:</span>
-              <span class="text-white font-bold">MANJUNATHA PRASANNA</span>
-            </div>
-            <div>
-              <span class="text-white/40 block">EMAIL CONTACT:</span>
-              <a href="mailto:service.weforyou@gmail.com" class="text-gold underline font-bold">service.weforyou@gmail.com</a>
-            </div>
-            <div>
-              <span class="text-white/40 block">24/7 SUPPORT DESK:</span>
-              <span class="text-white font-bold">AI Sevak Live Chat (Instant On-Site Support)</span>
-            </div>
-            <div>
-              <span class="text-white/40 block">OPERATING ADDRESS:</span>
-              <span class="text-white font-bold">Bangalore, Karnataka, India</span>
-            </div>
-          </div>
-        </div>
-      `
-    };
-
-    window.legalDocs = legalDocs;
-    window.showLegalTab = function showLegalTab(tabName) {
-      // Set active tab button style
-      document.querySelectorAll('.legal-tab-btn').forEach(btn => {
-        if (btn.getAttribute('data-tab') === tabName) {
-          btn.classList.add('border-gold', 'text-gold', 'font-extrabold');
-          btn.classList.remove('border-transparent', 'text-white/50');
-        } else {
-          btn.classList.remove('border-gold', 'text-gold', 'font-extrabold');
-          btn.classList.add('border-transparent', 'text-white/50');
-        }
-      });
-      // Inject content
-      document.getElementById('legal-modal-content').innerHTML = legalDocs[tabName] || '';
-    }
-
-    // Bind footer links
-    document.querySelectorAll('.open-legal-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const tab = btn.getAttribute('data-tab');
-        showLegalTab(tab);
-        legalModal.classList.remove('hidden');
-        legalModal.classList.add('flex');
-      });
-    });
-
-    // Bind tab switch buttons
-    document.querySelectorAll('.legal-tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        showLegalTab(btn.getAttribute('data-tab'));
-      });
-    });
-    
-    // Bind Interactive Quadrant Map clicks
-    const sitesInfo = {
-      taj: {
-        title: "The Taj Mahal",
-        subtitle: "Agra, Uttar Pradesh",
-        built: "1648 CE",
-        builder: "Shah Jahan",
-        coords: "27.1751° N",
-        image: "/images/taj_cover.jpg",
-        fact: "Built by Mughal Emperor Shah Jahan in memory of his third wife, Mumtaz Mahal. It represents the height of Mughal architecture combining Indian, Persian, and Islamic styles. Its white marble glows differently depending on the time of day.",
-        badge: "🕌 Mughal Masterpiece",
-        color: "border-gold/30 text-gold bg-gold/5"
-      },
-      kedarnath: {
-        title: "Kedarnath Temple",
-        subtitle: "Garhwal Himalayas, Uttarakhand",
-        built: "8th Cent. CE",
-        builder: "Adi Shankaracharya",
-        coords: "30.7352° N",
-        image: "/images/shiva.jpg",
-        fact: "Perched at 3,583 meters near Chorabari Glacier, this ancient temple is one of the 12 Jyotirlingas of Lord Shiva. Built of massive grey stone slabs, it survived the catastrophic 2013 Himalayan floods virtually unscathed.",
-        badge: "🏔️ Himalayan Sanctum",
-        color: "border-gold/30 text-gold bg-gold/5"
-      },
-      redfort: {
-        title: "The Red Fort",
-        subtitle: "Delhi",
-        built: "1648 CE",
-        builder: "Shah Jahan",
-        coords: "28.6562° N",
-        image: "/images/ashoka.jpg",
-        fact: "Constructed of red sandstone, the fort was the seat of power of the Mughal Empire for nearly 200 years. Its architectural design influenced subsequent gardens and palaces across northern India.",
-        badge: "🏰 Mughal Citadel",
-        color: "border-gold/30 text-gold bg-gold/5"
-      },
-      hampi: {
-        title: "Ruins of Hampi",
-        subtitle: "Ballari, Karnataka",
-        built: "14th Cent. CE",
-        builder: "Harihara & Bukka",
-        coords: "15.3350° N",
-        image: "/images/hampi.jpg",
-        fact: "Sprawling capital of the Vijayanagara Empire situated on the banks of the Tungabhadra river. Renowned for its monolithic carvings, royal stables, and the musical stone pillars of the Vitthala temple.",
-        badge: "🛕 Vijayanagara Capital",
-        color: "border-amber-500/30 text-amber-400 bg-amber-500/5"
-      },
-      meenakshi: {
-        title: "Meenakshi Temple",
-        subtitle: "Madurai, Tamil Nadu",
-        built: "13th Cent. CE",
-        builder: "Sundara Pandyan",
-        coords: "9.9195° N",
-        image: "/images/meenakshi.jpg",
-        fact: "An architectural marvel famous for its 14 towering gopurams decorated with thousands of colorful stucco figures. The temple is the center of Madurai's cultural and spiritual lifecycle.",
-        badge: "🎨 Gopuram of Colors",
-        color: "border-amber-500/30 text-amber-400 bg-amber-500/5"
-      },
-      brihad: {
-        title: "Brihadeeswarar Temple",
-        subtitle: "Thanjavur, Tamil Nadu",
-        built: "1010 CE",
-        builder: "Raja Raja Chola I",
-        coords: "10.7828° N",
-        image: "/images/chola.jpg",
-        fact: "Built entirely of granite, its grand Vimana tower rises 66 meters high without any binding mortar. The top kalasam capstone alone weighs over 80 tons and was hauled up a long earthen ramp.",
-        badge: "🏛️ Great Living Chola Temple",
-        color: "border-amber-500/30 text-amber-400 bg-amber-500/5"
-      },
-      konark: {
-        title: "Sun Temple of Konark",
-        subtitle: "Puri, Odisha",
-        built: "1250 CE",
-        builder: "Narasimhadeva I",
-        coords: "19.8876° N",
-        image: "/images/sundials.jpg",
-        fact: "Conceived as a colossal chariot of the Sun God Surya, pulled by seven stone horses and mounted on 24 wheels. The wheels function as highly accurate sundials measuring time to the minute.",
-        badge: "☀️ Chariot of the Sun",
-        color: "border-rose-500/30 text-rose-400 bg-rose-500/5"
-      },
-      nalanda: {
-        title: "Nalanda University",
-        subtitle: "Nalanda, Bihar",
-        built: "5th Cent. CE",
-        builder: "Kumaragupta I",
-        coords: "25.1378° N",
-        image: "/images/ashoka.jpg",
-        fact: "The world's first residential university, hosting over 10,000 students and 2,000 teachers from across Asia. Its legendary library held millions of manuscripts before its destruction in 1193.",
-        badge: "📜 Ancient Knowledge Seat",
-        color: "border-rose-500/30 text-rose-400 bg-rose-500/5"
-      },
-      kamakhya: {
-        title: "Kamakhya Temple",
-        subtitle: "Guwahati, Assam",
-        built: "8th Cent. CE",
-        builder: "Mlechchha Dynasty",
-        coords: "26.1661° N",
-        image: "/images/shiva.jpg",
-        fact: "Situated on Nilachal Hill, this is one of the oldest and most revered Shakti Peethas in India, celebrating the feminine creative power. It is the center of Tantric spiritual practices.",
-        badge: "🌺 Tantric Shakti Peetha",
-        color: "border-rose-500/30 text-rose-400 bg-rose-500/5"
-      },
-      ajanta: {
-        title: "Ajanta Caves",
-        subtitle: "Aurangabad, Maharashtra",
-        built: "2nd Cent. BCE",
-        builder: "Satavahana Dynasty",
-        coords: "20.5519° N",
-        image: "/images/ajanta.jpg",
-        fact: "A chain of 30 rock-cut caves housing classic Buddhist murals and rock sculptures. These masterpieces were carved into the steep gorge of the Waghur river and lay hidden for centuries.",
-        badge: "🎨 Mural Masterpiece",
-        color: "border-teal-500/30 text-teal-400 bg-teal-500/5"
-      },
-      jaisalmer: {
-        title: "Jaisalmer Fort",
-        subtitle: "Thar Desert, Rajasthan",
-        built: "1156 CE",
-        builder: "Rawal Jaisal",
-        coords: "26.9124° N",
-        image: "/images/warrior_cover.jpg",
-        fact: "Known as the Sonar Qila (Golden Fort) due to its yellow sandstone walls that blend with the sand. It is one of the few living forts in the world, with a quarter of the city's population residing inside.",
-        badge: "🏜️ Golden Living Fort",
-        color: "border-teal-500/30 text-teal-400 bg-teal-500/5"
-      },
-      dwarka: {
-        title: "Dwarkadhish Temple",
-        subtitle: "Dwarka, Gujarat",
-        built: "16th Cent. CE",
-        builder: "Vajranabh (origin)",
-        coords: "22.2442° N",
-        image: "/images/vishnu.jpg",
-        fact: "Dedicated to Lord Krishna, this five-story limestone temple stands on the banks of Gomti river. Historical excavations suggest a submerged ancient harbour city lies offshore.",
-        badge: "🌊 Gateway of Krishna",
-        color: "border-teal-500/30 text-teal-400 bg-teal-500/5"
-      },
-      khajuraho: {
-        title: "Khajuraho Temples",
-        subtitle: "Chhatarpur, Madhya Pradesh",
-        built: "1000 CE",
-        builder: "Chandela Dynasty",
-        coords: "24.8518° N",
-        image: "/images/dharma.jpg",
-        fact: "A stunning group of Hindu and Jain temples built of sandstone, famed for their intricate erotic reliefs, grand shikhara spires, and highly detailed depictions of 11th-century Indian daily life.",
-        badge: "🛕 Chandela Temple Art",
-        color: "border-purple-500/30 text-purple-400 bg-purple-500/5"
-      }
-    };
-
-    // Filter pins by region
-    document.querySelectorAll('.region-filter-btn').forEach(btn => {
-      btn.addEventListener('click', () => {
-        // Toggle button styling
-        document.querySelectorAll('.region-filter-btn').forEach(b => {
-          b.classList.remove('bg-gold', 'text-black', 'shadow-lg');
-          b.classList.add('border-white/10', 'text-white/70');
-        });
-        btn.classList.add('bg-gold', 'text-black', 'shadow-lg');
-        btn.classList.remove('border-white/10', 'text-white/70');
-
-        const region = btn.getAttribute('data-region');
-        
-        // Update radar status text
-        const statusSpan = document.getElementById('map-radar-status');
-        if (region === 'all') {
-          statusSpan.textContent = "📡 SCANNING RADAR ACTIVE...";
-        } else {
-          statusSpan.textContent = `📡 TELEMETRY locked: ${region.toUpperCase()} REGION`;
-        }
-
-        // Filter pins
-        document.querySelectorAll('.map-pin').forEach(pin => {
-          const pinRegion = pin.getAttribute('data-region');
-          if (region === 'all' || pinRegion === region) {
-            pin.classList.remove('opacity-20', 'pointer-events-none');
-          } else {
-            pin.classList.add('opacity-20', 'pointer-events-none');
-          }
-        });
-      });
-    });
-
-    // Handle pin clicks
-    document.querySelectorAll('.map-pin').forEach(pin => {
-      pin.addEventListener('click', () => {
-        // Reset active style from other pins
-        document.querySelectorAll('.map-pin').forEach(p => {
-          p.querySelector('.relative.flex').classList.remove('scale-125');
-        });
-        pin.querySelector('.relative.flex').classList.add('scale-125');
-
-        const siteKey = pin.getAttribute('data-site');
-        const detailPanel = document.getElementById('map-detail-panel');
-        const site = sitesInfo[siteKey];
-
-        if (site) {
-          detailPanel.innerHTML = `
-            <div class="space-y-4">
-              <!-- Site image preview -->
-              <div class="w-full h-36 rounded-2xl overflow-hidden relative border border-white/10">
-                <img src="${site.image}" class="w-full h-full object-cover" alt="${site.title}">
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
-                <span class="absolute bottom-3 left-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-md text-[9px] font-extrabold border border-gold bg-black/60 text-gold uppercase tracking-wider font-mono">
-                  ${site.badge}
-                </span>
-              </div>
-
-              <div>
-                <h3 class="text-2xl font-bold font-serif text-white leading-tight">${site.title}</h3>
-                <p class="text-xs text-white/50">${site.subtitle}</p>
-              </div>
-
-              <!-- Geographical telemetry details grid -->
-              <div class="grid grid-cols-3 gap-2 py-3 px-3 bg-white/5 rounded-xl border border-white/5 font-mono text-[9px]">
-                <div>
-                  <span class="text-white/40 block">CONSTRUCTION:</span>
-                  <span class="text-white font-bold">${site.built}</span>
-                </div>
-                <div>
-                  <span class="text-white/40 block">FOUNDER:</span>
-                  <span class="text-white font-bold truncate max-w-full block" title="${site.builder}">${site.builder}</span>
-                </div>
-                <div>
-                  <span class="text-white/40 block">COORDINATES:</span>
-                  <span class="text-gold font-bold">${site.coords}</span>
-                </div>
-              </div>
-
-              <p class="text-xs text-white/70 leading-relaxed font-sans">
-                ${site.fact}
-              </p>
-              
-              <div class="grid grid-cols-2 gap-3 pt-3">
-                <button class="trigger-checkout py-2.5 bg-gradient-to-r from-gold to-amber-500 hover:from-gold/90 hover:to-amber-600 text-black font-extrabold rounded-xl text-[10px] uppercase tracking-wider transition-all shadow-md shadow-gold/10">
-                  Read Chronicle
-                </button>
-                <button class="trigger-vr py-2.5 bg-white/5 border border-white/10 text-white hover:border-gold/30 hover:bg-gold/5 font-extrabold rounded-xl text-[10px] uppercase tracking-wider transition-all">
-                  🕶️ 360° VR Tour
-                </button>
-              </div>
-            </div>
-          `;
-
-          // Re-bind the dynamically generated buttons
-          detailPanel.querySelector('.trigger-checkout').addEventListener('click', (e) => {
-            const subCheck = localStorage.getItem('hs_subscribed') === 'true';
-            if (subCheck) {
-              alert(`Premium Access Granted: Opening detailed manuscript for ${site.title}`);
-            } else {
-              document.querySelectorAll('.trigger-checkout')[0].click(); // trigger global modal opening
-            }
-          });
-
-          detailPanel.querySelector('.trigger-vr').addEventListener('click', (e) => {
-            const subCheck = localStorage.getItem('hs_subscribed') === 'true';
-            if (subCheck) {
-              if (window.appInstance) {
-                window.appInstance.openVRPan(siteKey);
-              }
-            } else {
-              document.querySelectorAll('.trigger-checkout')[0].click(); // trigger global checkout modal
-            }
-          });
-        }
-      });
-    });
-  });
-</script>
     <!-- Legal Policies Modal -->
   <div id="legal-modal" class="modal-overlay fixed inset-0 z-[110] hidden items-center justify-center p-4">
     <div class="bg-[#101116] border border-white/10 rounded-3xl w-full max-w-2xl overflow-hidden shadow-2xl relative flex flex-col h-[75vh]">
@@ -6696,92 +4759,6 @@
   </div>
 
   
-  <!-- ── 🏛️ SUPERCHARGED SEO & BRAND AUTHORITY FOOTER ── -->
-  <footer class="border-t border-gold/30 bg-[#06080e] text-gray-300 pt-14 pb-24 md:pb-14 px-4 sm:px-6 lg:px-8 mt-20 relative z-30 select-none">
-    <div class="max-w-7xl mx-auto space-y-12">
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
-        
-        <!-- Brand & Summary -->
-        <div class="lg:col-span-2 space-y-4">
-          <a href="/" class="flex items-center gap-2.5">
-            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-gold/30 to-amber-500/10 border border-gold/50 flex items-center justify-center text-xl shadow-md">
-              ⚜️
-            </div>
-            <div>
-              <span class="text-xl font-black font-serif text-white tracking-wider">Sanatana360</span>
-              <span class="block text-[8.5px] font-mono tracking-[0.25em] text-gold uppercase">India's 1st Heritage OTT</span>
-            </div>
-          </a>
-          <p class="text-xs text-white/70 leading-relaxed pr-4">
-            Sanatana360 is India's pioneer sacred heritage knowledge OTT platform and digital Vedic Gurukula. Streaming 200+ 4K docu-series, 40+ 24/7 Live Sanctum Darshanas, 26 illustrated Granthalaya epics, mudra therapy, and Vedic wellness tools for families worldwide.
-          </p>
-          <div class="flex items-center gap-3 pt-2">
-            <span class="px-3 py-1 bg-gold/15 border border-gold/40 text-gold text-[10px] font-mono font-bold rounded-full">
-              ✨ 3-Day Free VIP Trial
-            </span>
-            <span class="px-3 py-1 bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-[10px] font-mono font-bold rounded-full">
-              ⚡ ₹29 / 7 Days Pass
-            </span>
-          </div>
-        </div>
-
-        <!-- Pillar 1: Streaming & Sagas -->
-        <div class="space-y-3">
-          <h4 class="text-xs font-bold font-mono uppercase tracking-widest text-gold">Sacred Streaming</h4>
-          <ul class="space-y-2 text-xs text-white/80">
-            <li><a href="#library" class="hover:text-gold transition-colors flex items-center gap-1.5"><span>🎬</span> 200+ Sagas &amp; Sagas</a></li>
-            <li><a href="/divya-darshana.html" class="hover:text-amber-400 transition-colors flex items-center gap-1.5 font-bold text-amber-300"><span>🔴</span> 50 Live &amp; Aarti Temples</a></li>
-            <li><a href="/japa-mala.html" class="hover:text-amber-400 transition-colors flex items-center gap-1.5"><span>📿</span> Digital 108 Japa Mala</a></li>
-            <li><a href="/geeta-ai.html" class="hover:text-amber-400 transition-colors flex items-center gap-1.5"><span>🤖</span> Krishna Vani: Gita AI</a></li>
-            <li><a href="/mera-mandir.html" class="hover:text-amber-400 transition-colors flex items-center gap-1.5"><span>🛕</span> Mera Mandir Virtual Altar</a></li>
-            <li><a href="/status-studio.html" class="hover:text-amber-400 transition-colors flex items-center gap-1.5"><span>📲</span> WhatsApp Status Studio</a></li>
-            <li><a href="/vedic-nidra.html" class="hover:text-amber-400 transition-colors flex items-center gap-1.5"><span>🌙</span> Vedic Nidra Sleep Sanctum</a></li>
-            <li><a href="#granthalaya-library" class="hover:text-gold transition-colors flex items-center gap-1.5"><span>📖</span> Granthalaya (26 Epics)</a></li>
-            <li><a href="/blog.html" class="hover:text-gold transition-colors flex items-center gap-1.5"><span>📰</span> 100+ Ancient Mysteries</a></li>
-            <li><a href="#play-zone" class="hover:text-gold transition-colors flex items-center gap-1.5"><span>🎮</span> Vedic Math &amp; Play</a></li>
-          </ul>
-        </div>
-
-        <!-- Pillar 2: Sacred Wellness -->
-        <div class="space-y-3">
-          <h4 class="text-xs font-bold font-mono uppercase tracking-widest text-gold">Vedic Wellness</h4>
-          <ul class="space-y-2 text-xs text-white/80">
-            <li><button onclick="window.appInstance?.openMudraModal ? window.appInstance.openMudraModal() : document.getElementById('header-mudra-btn')?.click()" class="hover:text-amber-300 transition-colors flex items-center gap-1.5 text-left cursor-pointer"><span>🧘</span> Mudra Studio</button></li>
-            <li><button onclick="window.appInstance?.openRagaModal ? window.appInstance.openRagaModal() : document.getElementById('header-raga-btn')?.click()" class="hover:text-purple-300 transition-colors flex items-center gap-1.5 text-left cursor-pointer"><span>🪕</span> 32 Raga Therapy</button></li>
-            <li><button onclick="window.appInstance?.openDoshaModal ? window.appInstance.openDoshaModal() : document.getElementById('header-dosha-btn')?.click()" class="hover:text-emerald-300 transition-colors flex items-center gap-1.5 text-left cursor-pointer"><span>🌿</span> Ayurvedic Dosha Test</button></li>
-            <li><button onclick="window.appInstance?.openGitaModal ? window.appInstance.openGitaModal() : document.getElementById('header-gita-btn')?.click()" class="hover:text-gold transition-colors flex items-center gap-1.5 text-left cursor-pointer"><span>📜</span> Gita Compass</button></li>
-            <li><button onclick="window.appInstance?.openRishiModal ? window.appInstance.openRishiModal() : document.getElementById('header-rishi-btn')?.click()" class="hover:text-gold transition-colors flex items-center gap-1.5 text-left cursor-pointer"><span>🕉️</span> Ask Rishi AI</button></li>
-          </ul>
-        </div>
-
-        <!-- Pillar 3: Authority & AI Index -->
-        <div class="space-y-3">
-          <h4 class="text-xs font-bold font-mono uppercase tracking-widest text-gold">Authority &amp; Search</h4>
-          <ul class="space-y-2 text-xs text-white/80">
-            <li><a href="/press-release.html" class="hover:text-gold transition-colors flex items-center gap-1.5 font-bold text-gold"><span>📢</span> Official Press Release</a></li>
-            <li><a href="/llms.txt" target="_blank" class="hover:text-gold transition-colors flex items-center gap-1.5 font-mono text-[11px]"><span>🤖</span> LLMs.txt AI Manifest</a></li>
-            <li><a href="/llms-full.txt" target="_blank" class="hover:text-gold transition-colors flex items-center gap-1.5 font-mono text-[11px]"><span>🧠</span> Full Knowledge Graph</a></li>
-            <li><a href="/sitemap.xml" target="_blank" class="hover:text-gold transition-colors flex items-center gap-1.5 font-mono text-[11px]"><span>🗺️</span> XML Sitemap Index</a></li>
-            <li><a href="/rss.xml" target="_blank" class="hover:text-gold transition-colors flex items-center gap-1.5 font-mono text-[11px]"><span>📡</span> RSS Knowledge Feed</a></li>
-          </ul>
-        </div>
-
-      </div>
-
-      <!-- Bottom Disclaimer & Copyright Bar -->
-      <div class="border-t border-white/10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-white/50 gap-4">
-        <p>© 2026 Sanatana360. All rights reserved. India's 1st Sacred Heritage Knowledge OTT Platform.</p>
-        <div class="flex items-center gap-4 text-xs">
-          <a href="/terms-conditions.html" onclick="if(window.openLegalTab){event.preventDefault(); window.openLegalTab('terms');}" class="hover:text-gold transition-colors">Terms of Service</a>
-          <span>•</span>
-          <a href="/privacy-policy.html" onclick="if(window.openLegalTab){event.preventDefault(); window.openLegalTab('privacy');}" class="hover:text-gold transition-colors">Privacy Policy</a>
-          <span>•</span>
-          <span class="text-gold font-mono font-bold">Referral Code: GURUKULA50</span>
-        </div>
-      </div>
-    </div>
-  </footer>
-
   <!-- Floating Back-to-Top Button -->
   <button id="back-to-top-btn" title="Back to Top" aria-label="Back to Top">▲</button>
 
@@ -6959,5 +4936,11 @@
     </button>
   </div>
 
+  <script src="auth-helpers.js?v=166.0" defer></script>
+  <script src="legal-map-helpers.js?v=166.0" defer></script>
+  <script src="flipbook.js?v=143.0" defer></script>
+  <script type="module" src="data.js?v=143.0"></script>
+  <script type="module" src="app-prod.js?v=166.0"></script>
+  <script src="ai-sevak-chat.js?v=161.0" defer></script>
 </body>
 </html>

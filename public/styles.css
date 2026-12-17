@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Outfit:wght@100..900&display=swap');
+/* Google Fonts loaded asynchronously in HTML for instant non-blocking First Contentful Paint */
 
 /* CSS Variables for design system */
 :root {
@@ -137,23 +137,23 @@ header#main-header {
 #hero-spotlight {
   position: relative;
   width: 100%;
-  height: clamp(540px, 76vh, 800px);
-  min-height: 520px;
+  height: clamp(370px, 50vh, 470px);
+  min-height: 360px;
   background: #07090f;
   overflow: hidden;
 }
 
 @media (max-width: 768px) {
   #hero-spotlight {
-    height: clamp(480px, 68vh, 560px);
-    min-height: 460px;
+    height: clamp(330px, 46vh, 400px);
+    min-height: 320px;
   }
 }
 
 @media (max-width: 480px) {
   #hero-spotlight {
-    height: clamp(430px, 62vh, 500px);
-    min-height: 420px;
+    height: clamp(300px, 44vh, 350px);
+    min-height: 295px;
   }
 }
 
@@ -1489,8 +1489,21 @@ header#main-header nav {
 }
 
 .shalaka-cell {
-  aspect-ratio: 1 / 1;
+  height: 28px;
+  min-height: 28px;
+  padding: 0;
+  border-radius: 0.45rem;
+  font-size: 0.78rem;
+  line-height: 1;
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+@media (min-width: 640px) {
+  .shalaka-cell {
+    height: 30px;
+    min-height: 30px;
+    font-size: 0.85rem;
+  }
 }
 
 .shalaka-cell:hover {

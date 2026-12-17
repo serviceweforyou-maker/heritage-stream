@@ -958,17 +958,17 @@ class AppController {
               <div class="spotlight-slide absolute inset-0 w-full h-full transition-all duration-700 ease-in-out ${isActive ? 'opacity-100 z-10 scale-100' : 'opacity-0 z-0 pointer-events-none scale-105'}" data-slide-idx="${idx}">
                 
                 <!-- Cinema Backdrop Image -->
-                <img src="${item.imageUrl || '/images/hampi.jpg'}" class="spotlight-hero-img absolute inset-0 w-full h-full object-cover object-center filter brightness-[0.75] contrast-[1.08]" alt="${item.title}">
+                <img src="${item.imageUrl || '/images/hampi.jpg'}" ${idx === 0 ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"'} class="spotlight-hero-img absolute inset-0 w-full h-full object-cover object-center filter brightness-[0.75] contrast-[1.08]" alt="${item.title}">
                 
                 <!-- Netflix Multi-Layer Vignettes -->
                 <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/50 to-transparent pointer-events-none"></div>
                 <div class="absolute inset-0 bg-gradient-to-r from-[#141414]/95 via-[#141414]/60 to-transparent max-w-4xl pointer-events-none"></div>
-                <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-black/60 to-transparent pointer-events-none"></div>
+                <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/60 to-transparent pointer-events-none"></div>
 
                 <!-- Top-Right Dual-Action Floating Kundali Hook (Desktop) -->
-                <div class="hidden xl:flex absolute top-6 right-8 z-30 max-w-xs pointer-events-auto">
-                  <a href="kundali-remedy.html" class="p-3.5 rounded-2xl bg-[#0c0e18]/85 border border-purple-500/50 hover:border-amber-400 backdrop-blur-md shadow-2xl flex items-center gap-3 transition-all hover:scale-105 group">
-                    <div class="w-10 h-10 rounded-xl bg-purple-600/20 border border-purple-400 flex items-center justify-center text-xl flex-shrink-0 animate-pulse">
+                <div class="hidden xl:flex absolute top-5 right-8 z-30 max-w-xs pointer-events-auto">
+                  <a href="kundali-remedy.html" class="p-3 rounded-2xl bg-[#0c0e18]/90 border border-purple-500/50 hover:border-amber-400 shadow-2xl flex items-center gap-3 transition-all hover:scale-105 group">
+                    <div class="w-9 h-9 rounded-xl bg-purple-600/20 border border-purple-400 flex items-center justify-center text-lg flex-shrink-0">
                       🔮
                     </div>
                     <div class="min-w-0">
@@ -983,30 +983,30 @@ class AppController {
                 </div>
 
                 <!-- Netflix Billboard Content Block -->
-                <div class="absolute bottom-10 sm:bottom-16 left-4 sm:left-12 md:left-16 z-20 max-w-2xl space-y-3 sm:space-y-4 font-sans">
+                <div class="absolute bottom-6 sm:bottom-9 left-4 sm:left-10 md:left-14 z-20 max-w-2xl space-y-2 sm:space-y-3 font-sans">
                   
                   <!-- Billboard Badges -->
-                  <div class="flex items-center gap-2.5 flex-wrap">
-                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-red-600/90 text-white text-[10px] sm:text-xs font-mono font-black uppercase tracking-wider">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-red-600/90 text-white text-[10px] font-mono font-black uppercase tracking-wider">
                       🔥 TOP 10 TODAY
                     </span>
-                    <span class="text-xs sm:text-sm font-bold text-emerald-400 font-mono">${matchScore}% Match</span>
-                    <span class="text-xs font-mono text-white/70 bg-black/60 px-2 py-0.5 rounded border border-white/20">4K Ultra HD</span>
-                    <span class="text-xs font-mono text-white/70 bg-black/60 px-2 py-0.5 rounded border border-white/20">5.1 Audio</span>
+                    <span class="text-xs font-bold text-emerald-400 font-mono">${matchScore}% Match</span>
+                    <span class="text-[11px] font-mono text-white/75 bg-black/60 px-2 py-0.5 rounded border border-white/20">4K Ultra HD</span>
+                    <span class="hidden sm:inline text-[11px] font-mono text-white/75 bg-black/60 px-2 py-0.5 rounded border border-white/20">5.1 Audio</span>
                   </div>
 
                   <!-- Billboard Title -->
-                  <h1 class="text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-black font-serif text-white leading-tight drop-shadow-2xl line-clamp-2">
+                  <h1 class="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-black font-serif text-white leading-tight drop-shadow-2xl line-clamp-2">
                     ${item.title}
                   </h1>
 
                   <!-- Synopsis -->
-                  <p class="text-xs sm:text-sm md:text-base text-white/80 leading-relaxed font-sans line-clamp-2 sm:line-clamp-3 max-w-xl drop-shadow">
+                  <p class="text-xs sm:text-sm text-white/80 leading-relaxed font-sans line-clamp-2 max-w-xl drop-shadow">
                     ${item.description || item.tagline || 'Experience timeless Indian wisdom, profound sacred chronicles, and transformative spiritual insight.'}
                   </p>
 
                   <!-- Netflix Primary CTA Buttons -->
-                  <div class="flex items-center gap-3 pt-2 flex-wrap">
+                  <div class="flex items-center gap-2 sm:gap-2.5 pt-1 flex-wrap">
                     <button class="spotlight-slide-play-btn netflix-billboard-btn-play" data-id="${item.id}" title="Stream Now">
                       <span>▶</span>
                       <span>${isLocked ? 'Unlock Pass' : 'Play'}</span>
@@ -1018,15 +1018,15 @@ class AppController {
                     </button>
 
                     ${!this.isSubscribed ? `
-                      <button class="spotlight-slide-vip-btn px-4 sm:px-5 py-2.5 rounded-full bg-gradient-to-r from-gold via-amber-400 to-yellow-500 hover:from-gold/90 hover:to-amber-500 text-black font-black text-xs sm:text-sm uppercase tracking-wider flex items-center gap-1.5 shadow-xl shadow-gold/25 hover:scale-105 active:scale-95 transition-all cursor-pointer animate-pulse" onclick="window.openPaymentModal ? window.openPaymentModal('trial') : (window.appInstance && window.appInstance.openPaymentModal('trial'))" title="Get Sanatana360 7-Day All-Access Pass for ₹29">
+                      <button class="spotlight-slide-vip-btn px-3.5 sm:px-4 py-2 rounded-full bg-gradient-to-r from-gold via-amber-400 to-yellow-500 hover:from-gold/90 hover:to-amber-500 text-black font-black text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-xl shadow-gold/25 hover:scale-105 active:scale-95 transition-all cursor-pointer" onclick="window.openPaymentModal ? window.openPaymentModal('trial') : (window.appInstance && window.appInstance.openPaymentModal('trial'))" title="Get Sanatana360 7-Day All-Access Pass for ₹29">
                         <span>⚡</span>
-                        <span>Unlock VIP (₹29)</span>
+                        <span>VIP Pass (₹29)</span>
                       </button>
                     ` : ''}
 
-                    <button type="button" onclick="document.getElementById('ram-shalaka-sanctum')?.scrollIntoView({ behavior: 'smooth', block: 'start' })" class="px-4 py-2.5 rounded-full bg-[#19120a]/90 hover:bg-amber-500/20 border border-amber-400/70 text-amber-200 font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-lg hover:scale-105 transition-all cursor-pointer" title="Tap a Sacred Letter in Sri Ram Shalaka Prashnavali (Free)">
+                    <button type="button" onclick="document.getElementById('ram-shalaka-sanctum')?.scrollIntoView({ behavior: 'smooth', block: 'start' })" class="px-3.5 py-2 rounded-full bg-[#19120a]/90 hover:bg-amber-500/20 border border-amber-400/70 text-amber-200 font-bold text-xs flex items-center gap-1.5 shadow-lg hover:scale-105 transition-all cursor-pointer" title="Tap a Sacred Letter in Sri Ram Shalaka Prashnavali (Free)">
                       <span>🙏</span>
-                      <span>Ram Shalaka (Free)</span>
+                      <span>Ram Shalaka</span>
                     </button>
 
                     <button class="spotlight-slide-watchlist-btn w-10 h-10 rounded-full border-2 border-white/40 hover:border-white bg-black/40 text-white flex items-center justify-center text-lg hover:scale-110 transition-all cursor-pointer backdrop-blur-md" data-id="${item.id}" title="${isOnWatchlist ? 'Remove from My List' : 'Add to My List'}">
@@ -6523,13 +6523,13 @@ class AppController {
     // Force clear any legacy SW caches & register fresh versioned Service Worker
     if ('caches' in window) {
       caches.keys().then((keys) => {
-        keys.filter((k) => k !== 'sanatana360-cache-v165').forEach((k) => caches.delete(k));
+        keys.filter((k) => k !== 'sanatana360-cache-v166').forEach((k) => caches.delete(k));
       }).catch(() => {});
     }
 
     if ('serviceWorker' in navigator) {
       const registerSW = () => {
-        navigator.serviceWorker.register('/sw.js?v=165.0', { updateViaCache: 'none' }).then(reg => {
+        navigator.serviceWorker.register('/sw.js?v=166.0', { updateViaCache: 'none' }).then(reg => {
           reg.update().catch(() => {});
         }).catch(() => {});
       };
@@ -9308,10 +9308,10 @@ class AppController {
 
     const updateWishButtons = (activeBtn) => {
       wishButtons.forEach(b => {
-        b.className = 'shalaka-wish-btn px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-white/85 font-semibold border border-white/15 transition-all cursor-pointer';
+        b.className = 'shalaka-wish-btn px-2 py-1 rounded-lg bg-white/5 hover:bg-white/10 text-white/85 font-semibold border border-white/15 transition-all cursor-pointer';
       });
       if (activeBtn) {
-        activeBtn.className = 'shalaka-wish-btn active px-2.5 py-1.5 rounded-xl bg-amber-500 text-black font-extrabold border border-amber-300 transition-all cursor-pointer shadow-md shadow-amber-500/25';
+        activeBtn.className = 'shalaka-wish-btn active px-2 py-1 rounded-lg bg-amber-500 text-black font-extrabold border border-amber-300 transition-all cursor-pointer shadow-sm shadow-amber-500/25';
       }
     };
 
