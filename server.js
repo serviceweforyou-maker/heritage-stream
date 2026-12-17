@@ -295,7 +295,9 @@ app.use(express.static(path.join(__dirname, 'public'), {
   etag: true,
   lastModified: true,
   setHeaders: (res, pathUrl) => {
-    if (pathUrl.endsWith('.html')) {
+    if (pathUrl.endsWith('sw.js')) {
+      res.setHeader('Cache-Control', 'no-cache, no-store, must-revalidate');
+    } else if (pathUrl.endsWith('.html')) {
       res.setHeader('Cache-Control', 'public, max-age=0, must-revalidate');
     } else if (pathUrl.match(/\.(jpg|jpeg|png|webp|svg|gif|ico|woff2|woff|ttf)$/)) {
       res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');

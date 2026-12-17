@@ -6479,15 +6479,29 @@ class AppController {
       });
     });
 
-    // Register Service Worker
+    // Register Service Worker & auto-refresh stale legacy caches once if upgraded
     if ('serviceWorker' in navigator) {
-      window.addEventListener('load', () => {
-        navigator.serviceWorker.register('/sw.js').then(reg => {
+      const registerSW = () => {
+        const hadController = Boolean(navigator.serviceWorker.controller);
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (hadController && !sessionStorage.getItem('hs_sw_reloaded_v162')) {
+            sessionStorage.setItem('hs_sw_reloaded_v162', '1');
+            window.location.reload();
+          }
+        });
+        navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(reg => {
           console.log('Sanatana360 ServiceWorker registered:', reg.scope);
+          reg.update().catch(() => {});
         }).catch(err => {
           console.log('ServiceWorker registration skipped:', err);
         });
-      });
+      };
+
+      if (document.readyState === 'complete') {
+        registerSW();
+      } else {
+        window.addEventListener('load', registerSW);
+      }
     }
   }
 
