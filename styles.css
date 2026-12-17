@@ -1506,6 +1506,17 @@ header#main-header nav {
   }
 }
 
+.shalaka-cell.shalaka-lang-en {
+  font-size: 0.62rem;
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 640px) {
+  .shalaka-cell.shalaka-lang-en {
+    font-size: 0.74rem;
+  }
+}
+
 .shalaka-cell:hover {
   transform: scale(1.12);
   z-index: 5;

@@ -6523,13 +6523,13 @@ class AppController {
     // Force clear any legacy SW caches & register fresh versioned Service Worker
     if ('caches' in window) {
       caches.keys().then((keys) => {
-        keys.filter((k) => k !== 'sanatana360-cache-v166').forEach((k) => caches.delete(k));
+        keys.filter((k) => k !== 'sanatana360-cache-v166-1').forEach((k) => caches.delete(k));
       }).catch(() => {});
     }
 
     if ('serviceWorker' in navigator) {
       const registerSW = () => {
-        navigator.serviceWorker.register('/sw.js?v=166.0', { updateViaCache: 'none' }).then(reg => {
+        navigator.serviceWorker.register('/sw.js?v=166.1', { updateViaCache: 'none' }).then(reg => {
           reg.update().catch(() => {});
         }).catch(() => {});
       };
@@ -9213,7 +9213,10 @@ class AppController {
     const RAM_SHALAKA_CHAUPAIS = [
       {
         chars: ['प्र', 'वि', 'सि', 'न', 'ग', 'र', 'की', 'जै', 'का'],
+        charsKn: ['ಪ್ರ', 'ವಿ', 'ಸಿ', 'ನ', 'ಗ', 'ರ', 'ಕೀ', 'ಜೈ', 'ಕಾ'],
+        charsEn: ['Pra', 'vi', 'si', 'Na', 'ga', 'ra', 'Ki', 'jai', 'Ka'],
         chaupai: 'प्रविसि नगर कीजै सब काजा। हृदयँ राखि कोसलपुर राजा॥',
+        chaupaiKn: 'ಪ್ರವಿಸಿ ನಗರ ಕೀಜೈ ಸಬ ಕಾಜಾ। ಹೃದಯँ ರಾಖಿ ಕೋಸಲಪುರ ರಾಜಾ॥',
         translit: 'Pravisi nagar kijai sab kaja | Hridaya rakhi Kosalpur raja ||',
         badge: '✨ 100% शुभ फल • Definite Success',
         badgeClass: 'bg-emerald-500/20 border-emerald-400/60 text-emerald-300',
@@ -9223,7 +9226,10 @@ class AppController {
       },
       {
         chars: ['क', 'व', 'न', 'सो', 'का', 'ज', 'क', 'ठि', 'न'],
+        charsKn: ['ಕ', 'ವ', 'ನ', 'ಸೋ', 'ಕಾ', 'ಜ', 'ಕ', 'ಠಿ', 'ನ'],
+        charsEn: ['Ka', 'va', 'na', 'So', 'Ka', 'ja', 'Ka', 'thi', 'na'],
         chaupai: 'कवन सो काज कठिन जग माहीं। जो नहिं होइ तात तुम्ह पाहीं॥',
+        chaupaiKn: 'ಕವನ ಸೋ ಕಾಜ ಕಠಿನ ಜಗ ಮಾಹೀಂ। ಜೋ ನಹಿಂ ಹೋಇ ತಾತ ತುಮ್ಹ ಪಾಹೀಂ॥',
         translit: 'Kavan so kaj kathin jag mahi | Jo nahin hoi tat tumh pahin ||',
         badge: '🔥 महासिद्धि • Impossible Becomes Possible',
         badgeClass: 'bg-emerald-500/20 border-emerald-400/60 text-emerald-300',
@@ -9233,7 +9239,10 @@ class AppController {
       },
       {
         chars: ['सु', 'न', 'हु', 'भ', 'र', 'त', 'भा', 'बी', 'प्र'],
+        charsKn: ['ಸು', 'ನ', 'ಹು', 'ಭ', 'ರ', 'ತ', 'ಭಾ', 'ಬೀ', 'ಪ್ರ'],
+        charsEn: ['Su', 'na', 'hu', 'Bha', 'ra', 'ta', 'Bha', 'bi', 'Pra'],
         chaupai: 'सुनहु भरत भाबी प्रबल बिलखि कहेउ मुनिनाथ। हानि लाभु जीवनु मरनु जसु अपजसु बिधि हाथ॥',
+        chaupaiKn: 'ಸುನಹು ಭರತ ಭಾಬೀ ಪ್ರಬಲ ಬಿಲಖಿ ಕಹೇಉ ಮುನಿನಾಥ। ಹಾನಿ ಲಾಭು ಜೀವನು ಮರನು ಜಸು ಅಪಜಸು ಬಿಧಿ ಹಾಥ॥',
         translit: 'Sunahu Bharat bhabi prabal bilakhi kaheu muninath...',
         badge: '⏳ धैर्य एवं उपाय • Patience & Planetary Remedy Needed',
         badgeClass: 'bg-amber-500/20 border-amber-400/60 text-amber-300',
@@ -9243,7 +9252,10 @@ class AppController {
       },
       {
         chars: ['सु', 'फ', 'ल', 'म', 'नो', 'र', 'थ', 'हो', 'हु'],
+        charsKn: ['ಸು', 'ಫ', 'ಲ', 'ಮ', 'ನೋ', 'ರ', 'ಥ', 'ಹೋ', 'ಹು'],
+        charsEn: ['Su', 'pha', 'la', 'Ma', 'no', 'ra', 'tha', 'Ho', 'hu'],
         chaupai: 'सुफल मनोरथ होहुँ तुम्हारे। रामु लखनु सुनि भए सुखारे॥',
+        chaupaiKn: 'ಸುಫಲ ಮನೋರಥ ಹೋಹುँ ತುಮ್ಹಾರೇ। ರಾಮು ಲಖನು ಸುನಿ ಭಏ ಸುಖಾರೇ॥',
         translit: 'Sufal manorath hohun tumhare | Ramu Lakhanu suni bhae sukhare ||',
         badge: '🌟 मनोरथ सिद्धि • Heart’s Desire Fulfilled',
         badgeClass: 'bg-emerald-500/20 border-emerald-400/60 text-emerald-300',
@@ -9253,7 +9265,10 @@ class AppController {
       },
       {
         chars: ['ब', 'र', 'न', 'उ', 'र', 'घु', 'ब', 'र', 'ज'],
+        charsKn: ['ಬ', 'ರ', 'ನ', 'ಉ', 'ರ', 'ಘು', 'ಬ', 'ರ', 'ಜ'],
+        charsEn: ['Ba', 'ra', 'na', 'u', 'Ra', 'ghu', 'ba', 'ra', 'Ja'],
         chaupai: 'बरनउँ रघुबर बिमल जसु जो दायकु फल चारि॥',
+        chaupaiKn: 'ಬರನಉँ ರಘುಬರ ಬಿಮಲ ಜಸು ಜೋ ದಾಯಕು ಫಲ ಚಾರಿ॥',
         translit: 'Baranau Raghubar bimal jasu jo dayaku phal chari ||',
         badge: '💫 चतुर्वर्ग फल • Fourfold Blessing (Artha & Peace)',
         badgeClass: 'bg-sky-500/20 border-sky-400/60 text-sky-300',
@@ -9263,7 +9278,10 @@ class AppController {
       },
       {
         chars: ['हो', 'इ', 'हि', 'सो', 'इ', 'जो', 'रा', 'म', 'र'],
+        charsKn: ['ಹೋ', 'ಇ', 'ಹಿ', 'ಸೋ', 'ಇ', 'ಜೋ', 'ರಾ', 'ಮ', 'ರ'],
+        charsEn: ['Ho', 'i', 'hi', 'So', 'i', 'Jo', 'Ra', 'ma', 'Ra'],
         chaupai: 'होइहि सोइ जो राम रचि राखा। को करि तर्क बढ़ावै साखा॥',
+        chaupaiKn: 'ಹೋಇಹಿ ಸೋಇ ಜೋ ರಾಮ ರಚಿ ರಾಖಾ। ಕೋ ಕರಿ ತರ್ಕ ಬಢಾವೈ ಸಾಖಾ॥',
         translit: 'Hoihi soi jo Ram rachi rakha | Ko kari tarka badhavai sakha ||',
         badge: '🛡️ दैव इच्छा • Divine Timing Is Protecting You',
         badgeClass: 'bg-amber-500/20 border-amber-400/60 text-amber-300',
@@ -9273,7 +9291,10 @@ class AppController {
       },
       {
         chars: ['म', 'म', 'अ', 'भि', 'र', 'क्ष', 'र', 'घु', 'ना'],
+        charsKn: ['ಮ', 'ಮ', 'ಅ', 'ಭಿ', 'ರ', 'ಕ್ಷ', 'ರ', 'ಘು', 'ನಾ'],
+        charsEn: ['Ma', 'ma', 'A', 'bhi', 'ra', 'ksha', 'Ra', 'ghu', 'Na'],
         chaupai: 'मामभिरक्षय रघुकुल नायक। धृत बर चाप रुचिर कर सायक॥',
+        chaupaiKn: 'ಮಾಮಭಿರಕ್ಷಯ ರಘುಕುಲ ನಾಯಕ। ಧೃತ ಬರ ಚಾಪ ರುಚಿರ ಕರ ಸಾಯಕ॥',
         translit: 'Mam abhirakshaya Raghukul nayak | Dhrit bar chap ruchir kar sayak ||',
         badge: '⚔️ संकट मोचन • Protection From Obstacles & Nazar',
         badgeClass: 'bg-emerald-500/20 border-emerald-400/60 text-emerald-300',
@@ -9283,7 +9304,10 @@ class AppController {
       },
       {
         chars: ['मं', 'ग', 'ल', 'भ', 'व', 'न', 'अ', 'मं', 'ग'],
+        charsKn: ['ಮಂ', 'ಗ', 'ಲ', 'ಭ', 'ವ', 'ನ', 'ಅ', 'ಮಂ', 'ಗ'],
+        charsEn: ['Man', 'ga', 'la', 'Bha', 'va', 'na', 'A', 'man', 'ga'],
         chaupai: 'मंगल भवन अमंगल हारी। द्रवहु सुदसरथ अजर बिहारी॥',
+        chaupaiKn: 'ಮಂಗಲ ಭವನ ಅಮಂಗಲ ಹಾರೀ। ದ್ರವಹು ಸುದಸರಥ ಅಜರ ಬಿಹಾರೀ॥',
         translit: 'Mangal bhavan amangal hari | Dravahu Sudasarath ajar bihari ||',
         badge: '🎉 मंगलमय • Auspicious Turning Point',
         badgeClass: 'bg-emerald-500/20 border-emerald-400/60 text-emerald-300',
@@ -9293,7 +9317,10 @@ class AppController {
       },
       {
         chars: ['बि', 'नु', 'स', 'त', 'सं', 'ग', 'बि', 'बे', 'क'],
+        charsKn: ['ಬಿ', 'ನು', 'ಸ', 'ತ', 'ಸಂ', 'ಗ', 'ಬಿ', 'ಬೇ', 'ಕ'],
+        charsEn: ['Bi', 'nu', 'Sa', 'ta', 'san', 'ga', 'Bi', 'be', 'ka'],
         chaupai: 'बिनु सतसंग बिबेक न होई। राम कृपा बिनु सुलभ न सोई॥',
+        chaupaiKn: 'ಬಿನು ಸತಸಂಗ ಬಿಬೇಕ ನ ಹೋಈ। ರಾಮ ಕೃಪಾ ಬಿನು ಸುಲಭ ನ ಸೋಈ॥',
         translit: 'Binu satsang bibek na hoi | Ram kripa binu sulabh na soi ||',
         badge: '🙏 सद्बुद्धि एवं मार्गदर्शन • Seek Wise Counsel First',
         badgeClass: 'bg-amber-500/20 border-amber-400/60 text-amber-300',
@@ -9345,21 +9372,75 @@ class AppController {
       });
     };
 
+    let selectedScript = localStorage.getItem('hs_shalaka_script') || 'hi';
+    if (!['hi', 'kn', 'en'].includes(selectedScript)) selectedScript = 'hi';
+    let lastSelectedVerdictIdx = null;
+    const scriptButtons = document.querySelectorAll('#shalaka-script-tabs .shalaka-script-btn');
+
+    const getSyllableForScript = (entry, rowIdx) => {
+      if (selectedScript === 'kn') return (entry.charsKn || entry.chars)[rowIdx];
+      if (selectedScript === 'en') return (entry.charsEn || entry.chars)[rowIdx];
+      return entry.chars[rowIdx];
+    };
+
+    const getChaupaiDisplay = (entry) => {
+      if (selectedScript === 'kn') return `${entry.chaupaiKn} (${entry.chaupai})`;
+      return entry.chaupai;
+    };
+
+    const updateScriptTabs = () => {
+      scriptButtons.forEach(btn => {
+        const s = btn.getAttribute('data-script');
+        if (s === selectedScript) {
+          btn.className = 'shalaka-script-btn active px-2 py-0.5 rounded-md bg-amber-500 text-black font-extrabold border border-amber-300 text-[9.5px] cursor-pointer transition-all';
+        } else {
+          btn.className = 'shalaka-script-btn px-2 py-0.5 rounded-md bg-white/5 hover:bg-white/15 text-white/85 border border-white/15 font-bold text-[9.5px] cursor-pointer transition-all';
+        }
+      });
+    };
+
+    const syncGridSyllables = () => {
+      gridEl.querySelectorAll('.shalaka-cell').forEach(cell => {
+        const vIdx = Number(cell.getAttribute('data-verdict'));
+        const rIdx = Number(cell.getAttribute('data-row'));
+        const sym = getSyllableForScript(RAM_SHALAKA_CHAUPAIS[vIdx], rIdx);
+        cell.textContent = sym;
+        cell.setAttribute('aria-label', `Sacred Akshara ${sym}`);
+        cell.classList.toggle('shalaka-lang-en', selectedScript === 'en');
+      });
+      if (lastSelectedVerdictIdx !== null && sanskritEl) {
+        sanskritEl.textContent = getChaupaiDisplay(RAM_SHALAKA_CHAUPAIS[lastSelectedVerdictIdx]);
+      }
+    };
+
+    updateScriptTabs();
+    scriptButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        selectedScript = btn.getAttribute('data-script') || 'hi';
+        localStorage.setItem('hs_shalaka_script', selectedScript);
+        SoundEffects.playClick();
+        updateScriptTabs();
+        syncGridSyllables();
+      });
+    });
+
     // Build 9x9 (81 squares) staggered constellation matrix
     gridEl.innerHTML = '';
     for (let r = 0; r < 9; r++) {
       for (let c = 0; c < 9; c++) {
         const verdictIdx = (c + r * 2) % 9;
-        const syllable = RAM_SHALAKA_CHAUPAIS[verdictIdx].chars[r];
+        const syllable = getSyllableForScript(RAM_SHALAKA_CHAUPAIS[verdictIdx], r);
         const cell = document.createElement('button');
         cell.type = 'button';
-        cell.className = 'shalaka-cell w-full rounded-lg sm:rounded-xl bg-gradient-to-br from-[#19150c] to-[#0d101b] border border-gold/25 hover:border-amber-400 text-amber-100 hover:text-amber-300 font-bold text-xs sm:text-base flex items-center justify-center cursor-pointer shadow-sm';
+        cell.className = `shalaka-cell w-full rounded-lg sm:rounded-xl bg-gradient-to-br from-[#19150c] to-[#0d101b] border border-gold/25 hover:border-amber-400 text-amber-100 hover:text-amber-300 font-bold text-xs sm:text-base flex items-center justify-center cursor-pointer shadow-sm${selectedScript === 'en' ? ' shalaka-lang-en' : ''}`;
         cell.textContent = syllable;
         cell.setAttribute('data-verdict', String(verdictIdx));
+        cell.setAttribute('data-row', String(r));
         cell.setAttribute('aria-label', `Sacred Akshara ${syllable}`);
 
         cell.addEventListener('click', () => {
           clearHighlights();
+          lastSelectedVerdictIdx = verdictIdx;
           SoundEffects.playTempleBell();
           if (navigator.vibrate) {
             try { navigator.vibrate([40, 25, 70]); } catch (e) {}
@@ -9382,7 +9463,7 @@ class AppController {
             statusBadge.className = `px-3 py-1 rounded-full border text-xs font-extrabold tracking-wide ${data.badgeClass}`;
           }
           if (wishEcho) wishEcho.textContent = `Wish: ${selectedWish}`;
-          if (sanskritEl) sanskritEl.textContent = data.chaupai;
+          if (sanskritEl) sanskritEl.textContent = getChaupaiDisplay(data);
           if (translitEl) translitEl.textContent = data.translit;
           if (meaningEl) meaningEl.textContent = data.meaning;
           if (remedyEl) remedyEl.textContent = data.remedy;
@@ -9426,6 +9507,7 @@ class AppController {
 
     if (resetBtn) {
       resetBtn.addEventListener('click', () => {
+        lastSelectedVerdictIdx = null;
         clearHighlights();
         SoundEffects.playClick();
         if (verdictCard) verdictCard.classList.add('hidden');

@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- ── ⚡ SILENT LEGACY SW CACHE PURGER (v166) ── -->
+  <!-- ── ⚡ SILENT LEGACY SW CACHE PURGER (v166.1) ── -->
   <script>
     (function(){
       try {
         if ('caches' in window) {
           caches.keys().then(function(ks){
-            ks.forEach(function(k){ if (k !== 'sanatana360-cache-v166') caches.delete(k); });
+            ks.forEach(function(k){ if (k !== 'sanatana360-cache-v166-1') caches.delete(k); });
           });
         }
         if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
           navigator.serviceWorker.getRegistrations().then(function(regs){
             regs.forEach(function(r){
               var url = (r.active && r.active.scriptURL) || (r.installing && r.installing.scriptURL) || '';
-              if (url && url.indexOf('v=166.0') === -1) r.unregister();
+              if (url && url.indexOf('v=166.1') === -1) r.unregister();
             });
           });
         }
@@ -258,8 +258,8 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="tailwind-built.css?v=166.0">
-  <link rel="stylesheet" href="styles.css?v=166.0">
+  <link rel="stylesheet" href="tailwind-built.css?v=166.1">
+  <link rel="stylesheet" href="styles.css?v=166.1">
   <link rel="stylesheet" href="flipbook.css?v=143.0" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300..800&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300..800&display=swap"></noscript>
@@ -756,9 +756,13 @@
         <!-- COL 1 (5/12): COMPACT 9x9 SRI RAM SHALAKA ORACLE MATRIX -->
         <div class="lg:col-span-5 flex flex-col justify-between p-2.5 sm:p-3 rounded-2xl bg-[#070910] border border-gold/30 space-y-2">
           <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-[10px] font-mono">
-              <span class="font-bold text-amber-300 uppercase tracking-wider">Step 1: Choose Focus &bull; Step 2: Tap Akshara</span>
-              <span class="text-white/45 hidden sm:inline">81 Yantra</span>
+            <div class="flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-mono">
+              <span class="font-bold text-amber-300 uppercase tracking-wider">Step 1: Wish &bull; Step 2: Tap Akshara</span>
+              <div id="shalaka-script-tabs" class="flex items-center gap-1" role="group" aria-label="Akshara Script Switcher">
+                <button type="button" data-script="hi" class="shalaka-script-btn active px-2 py-0.5 rounded-md bg-amber-500 text-black font-extrabold border border-amber-300 text-[9.5px] cursor-pointer transition-all">अ हिन्दी</button>
+                <button type="button" data-script="kn" class="shalaka-script-btn px-2 py-0.5 rounded-md bg-white/5 hover:bg-white/15 text-amber-200 border border-white/15 font-bold text-[9.5px] cursor-pointer transition-all">ಅ ಕನ್ನಡ</button>
+                <button type="button" data-script="en" class="shalaka-script-btn px-2 py-0.5 rounded-md bg-white/5 hover:bg-white/15 text-white/85 border border-white/15 font-bold text-[9.5px] cursor-pointer transition-all">ENG</button>
+              </div>
             </div>
             <div id="shalaka-wish-pills" class="flex flex-wrap gap-1 text-[10.5px]">
               <button type="button" data-wish="Job, Promotion or Business Growth" class="shalaka-wish-btn active px-2 py-1 rounded-lg bg-amber-500 text-black font-extrabold border border-amber-300 transition-all cursor-pointer">💼 Job</button>
@@ -4940,7 +4944,7 @@
   <script src="legal-map-helpers.js?v=166.0" defer></script>
   <script src="flipbook.js?v=143.0" defer></script>
   <script type="module" src="data.js?v=143.0"></script>
-  <script type="module" src="app-prod.js?v=166.0"></script>
+  <script type="module" src="app-prod.js?v=166.1"></script>
   <script src="ai-sevak-chat.js?v=161.0" defer></script>
 </body>
 </html>

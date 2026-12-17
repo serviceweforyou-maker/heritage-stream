@@ -1,12 +1,12 @@
-const CACHE_NAME = 'sanatana360-cache-v166';
+const CACHE_NAME = 'sanatana360-cache-v166-1';
 
 // Critical versioned static assets for offline fallback
 const CRITICAL_ASSETS = [
-  '/tailwind-built.css?v=166.0',
-  '/styles.css?v=166.0',
+  '/tailwind-built.css?v=166.1',
+  '/styles.css?v=166.1',
   '/auth-helpers.js?v=166.0',
   '/legal-map-helpers.js?v=166.0',
-  '/app-prod.js?v=166.0',
+  '/app-prod.js?v=166.1',
   '/ai-sevak-chat.js?v=161.0',
   '/images/hampi.jpg',
   '/images/ganesha.jpg',
