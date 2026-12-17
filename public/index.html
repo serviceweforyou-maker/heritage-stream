@@ -1,6 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- ── ⚡ IMMEDIATE LEGACY SW CACHE PURGER (v164) ── -->
+  <script>
+    (function(){
+      try {
+        if ('caches' in window) {
+          caches.keys().then(function(ks){
+            ks.forEach(function(k){ if (k !== 'sanatana360-cache-v164') caches.delete(k); });
+          });
+        }
+        if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+          navigator.serviceWorker.getRegistrations().then(function(regs){
+            var upgraded = false;
+            regs.forEach(function(r){
+              var url = (r.active && r.active.scriptURL) || (r.installing && r.installing.scriptURL) || '';
+              if (url && url.indexOf('v=164.0') === -1) {
+                r.unregister();
+                upgraded = true;
+              }
+            });
+            if (upgraded && !sessionStorage.getItem('hs_sw_purged_v164')) {
+              sessionStorage.setItem('hs_sw_purged_v164', '1');
+              window.location.reload();
+            }
+          });
+        }
+      } catch(e) {}
+    })();
+  </script>
   <!-- ── 📰 GOOGLE READER REVENUE MANAGER (Subscribe with Google) ── -->
   <script async type="application/javascript" src="https://news.google.com/swg/js/v1/swg-basic.js"></script>
   <script>
@@ -1770,7 +1798,7 @@
   }
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="styles.css?v=160.0">
+  <link rel="stylesheet" href="styles.css?v=164.0">
   <link rel="stylesheet" href="flipbook.css?v=143.0">
   <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap&display=swap" rel="stylesheet">
   <script>
@@ -2156,9 +2184,9 @@
       </span>
       <span class="text-[10px] text-gold font-bold">Darshan</span>
     </a>
-    <button type="button" onclick="window.openAiSevakChat?.()" class="mobile-dock-btn text-emerald-400 cursor-pointer" title="24/7 AI Sevak Chat">
-      <span class="text-base sm:text-lg">🤖</span>
-      <span class="text-[10px]">AI Sevak</span>
+    <button type="button" onclick="window.openAiSevakChat?.()" class="mobile-dock-btn text-emerald-300 font-bold cursor-pointer" title="24/7 AI Sevak Chat">
+      <span class="relative text-base sm:text-lg">🤖<span class="absolute -top-0.5 -right-1 w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span></span>
+      <span class="text-[10px] text-emerald-300 font-extrabold">Chat AI</span>
     </button>
   </div>
   <!-- Hero Section (Spotlight) -->
@@ -2191,118 +2219,9 @@
     </div>
   </div>
 
-  <section id="hero-spotlight" class="relative border-b border-white/5 overflow-hidden w-full">
-    <!-- Content injected dynamically via app.js -->
-  </section>
 
-  <!-- ── ⚡ 6-APP QUICK LAUNCHER DOCK (Instant 1-Tap Access) ── -->
-  <section id="quick-launcher-dock" class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 pb-2 space-y-3">
-    <!-- ── 🙏 ABOVE-THE-FOLD 1-TAP FREE ORACLE & FAMILY DIYA STRIP ── -->
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
-      <a href="#ram-shalaka-sanctum" onclick="document.getElementById('ram-shalaka-sanctum')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); return false;" class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#211509] via-[#2d1c0a] to-[#1a1108] border border-amber-400/60 hover:border-amber-300 shadow-lg shadow-amber-500/15 hover:scale-[1.01] transition-all cursor-pointer group">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <span class="text-xl sm:text-2xl flex-shrink-0 group-hover:scale-110 transition-transform">🙏</span>
-          <div class="min-w-0">
-            <div class="text-xs sm:text-sm font-black text-amber-300 truncate">Sri Ram Shalaka Prashnavali (Free)</div>
-            <div class="text-[10.5px] text-white/75 truncate">Think of your wish &amp; tap any letter for Lord Rama's Verdict</div>
-          </div>
-        </div>
-        <span class="px-2.5 py-1 rounded-full bg-amber-400 text-black font-black text-[10px] uppercase tracking-wide flex-shrink-0 whitespace-nowrap">Ask Wish ➔</span>
-      </a>
-
-      <a href="#akhand-diya-card" onclick="document.getElementById('akhand-diya-card')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); return false;" class="flex items-center justify-between gap-3 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#1f120b] via-[#26140c] to-[#140c08] border border-orange-400/50 hover:border-amber-300 shadow-lg shadow-orange-500/10 hover:scale-[1.01] transition-all cursor-pointer group">
-        <div class="flex items-center gap-2.5 min-w-0">
-          <span class="text-xl sm:text-2xl flex-shrink-0 animate-pulse">🪔</span>
-          <div class="min-w-0">
-            <div class="text-xs sm:text-sm font-black text-orange-300 truncate">Ring Temple Bell &amp; Light Free Diya</div>
-            <div class="text-[10.5px] text-white/75 truncate"><span class="diya-live-count-sync font-mono text-gold font-bold">14,890</span> Diyas lit across India today</div>
-          </div>
-        </div>
-        <span class="px-2.5 py-1 rounded-full bg-orange-400 text-black font-black text-[10px] uppercase tracking-wide flex-shrink-0 whitespace-nowrap">Light Diya ➔</span>
-      </a>
-    </div>
-
-    <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3.5 text-center">
-      
-      <!-- App 1: Vedic AI Pandit & Kundali Remedy -->
-      <a href="kundali-remedy.html#ai-pandit-section" class="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-b from-[#241335] via-[#1a0e29] to-[#0d0f1a] border-2 border-purple-500/60 hover:border-amber-400 hover:scale-105 transition-all shadow-xl shadow-purple-500/20 group flex flex-col items-center justify-center">
-        <span class="text-2xl sm:text-3xl mb-1 group-hover:scale-110 transition-transform">🕉️</span>
-        <span class="text-[11px] sm:text-xs font-bold text-amber-200 group-hover:text-amber-300 transition-colors leading-tight block">AI Pandit Ji</span>
-        <span class="text-[9px] font-mono font-bold text-amber-400 bg-amber-500/20 px-1.5 py-0.2 rounded mt-1">Ask Free &bull; ₹21</span>
-      </a>
-
-      <!-- App 2: Live Shrines & Aarti -->
-      <a href="divya-darshana.html" class="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-b from-[#1f1214] to-[#0d0f1a] border border-red-500/50 hover:border-gold hover:scale-105 transition-all shadow-lg shadow-red-500/10 group flex flex-col items-center justify-center">
-        <span class="text-2xl sm:text-3xl mb-1 group-hover:scale-110 transition-transform relative">
-          🛕
-          <span class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
-        </span>
-        <span class="text-[11px] sm:text-xs font-bold text-white group-hover:text-gold transition-colors leading-tight block">Live 40+ Shrines</span>
-        <span class="text-[9px] font-mono font-bold text-red-400 bg-red-500/15 px-1.5 py-0.2 rounded mt-1">24/7 Darshan</span>
-      </a>
-
-      <!-- App 3: Geeta AI Dilemma Solver -->
-      <a href="geeta-ai.html" class="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-b from-[#181824] to-[#0d0f1a] border border-amber-500/40 hover:border-amber-300 hover:scale-105 transition-all shadow-lg shadow-amber-500/10 group flex flex-col items-center justify-center">
-        <span class="text-2xl sm:text-3xl mb-1 group-hover:scale-110 transition-transform">📜</span>
-        <span class="text-[11px] sm:text-xs font-bold text-white group-hover:text-amber-300 transition-colors leading-tight block">Geeta AI Guru</span>
-        <span class="text-[9px] font-mono font-bold text-amber-300 bg-amber-500/15 px-1.5 py-0.2 rounded mt-1">Life Solutions</span>
-      </a>
-
-      <!-- App 4: Digital 108 Japa Mala -->
-      <a href="japa-mala.html" class="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-b from-[#141b24] to-[#0d0f1a] border border-gold/40 hover:border-gold hover:scale-105 transition-all shadow-lg shadow-gold/10 group flex flex-col items-center justify-center">
-        <span class="text-2xl sm:text-3xl mb-1 group-hover:scale-110 transition-transform">📿</span>
-        <span class="text-[11px] sm:text-xs font-bold text-white group-hover:text-gold transition-colors leading-tight block">108 Japa Mala</span>
-        <span class="text-[9px] font-mono font-bold text-gold bg-gold/15 px-1.5 py-0.2 rounded mt-1">Haptic Beads</span>
-      </a>
-
-      <!-- App 5: Kids Gurukula & Math -->
-      <a href="vedic-math.html" class="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-b from-[#0f1d18] to-[#0d0f1a] border border-emerald-500/40 hover:border-emerald-300 hover:scale-105 transition-all shadow-lg shadow-emerald-500/10 group flex flex-col items-center justify-center">
-        <span class="text-2xl sm:text-3xl mb-1 group-hover:scale-110 transition-transform">🧒</span>
-        <span class="text-[11px] sm:text-xs font-bold text-white group-hover:text-emerald-300 transition-colors leading-tight block">Kids Gurukula</span>
-        <span class="text-[9px] font-mono font-bold text-emerald-400 bg-emerald-500/15 px-1.5 py-0.2 rounded mt-1">Speed Math</span>
-      </a>
-
-      <!-- App 6: Ayurveda & Sacred Sleep -->
-      <a href="mudra-therapy.html" class="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-b from-[#181524] to-[#0d0f1a] border border-blue-500/40 hover:border-blue-300 hover:scale-105 transition-all shadow-lg shadow-blue-500/10 group flex flex-col items-center justify-center">
-        <span class="text-2xl sm:text-3xl mb-1 group-hover:scale-110 transition-transform">🧘</span>
-        <span class="text-[11px] sm:text-xs font-bold text-white group-hover:text-blue-300 transition-colors leading-tight block">Ayurveda &amp; Sleep</span>
-        <span class="text-[9px] font-mono font-bold text-blue-300 bg-blue-500/15 px-1.5 py-0.2 rounded mt-1">432Hz Healing</span>
-      </a>
-
-    </div>
-  </section>
-
-  <!-- ── 🌐 5-PILLAR WORLD SWITCHER (Segmented Focus Hub) ── -->
-  <section id="pillar-world-switcher" class="sticky top-14 sm:top-16 z-30 bg-[#07090f]/95 backdrop-blur-xl border-y border-gold/20 py-2 px-3 sm:px-6 shadow-2xl">
-    <div class="max-w-7xl mx-auto flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2.5 overflow-x-auto no-scrollbar">
-      
-      <button class="pillar-tab-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap bg-gradient-to-r from-gold to-amber-500 text-black shadow-md shadow-gold/20" data-pillar="all" onclick="window.switchPillarHub ? window.switchPillarHub('all') : null">
-        <span>🎬</span> <span>All Streaming (OTT)</span>
-      </button>
-
-      <button class="pillar-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white/70 hover:text-white hover:bg-white/5 flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap" data-pillar="astrology" onclick="window.switchPillarHub ? window.switchPillarHub('astrology') : null">
-        <span>🔮</span> <span>Kundali &amp; Remedies (₹21)</span>
-      </button>
-
-      <button class="pillar-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white/70 hover:text-white hover:bg-white/5 flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap" data-pillar="darshan" onclick="window.switchPillarHub ? window.switchPillarHub('darshan') : null">
-        <span>🛕</span> <span>Live Shrines &amp; Aarti</span>
-      </button>
-
-      <button class="pillar-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white/70 hover:text-white hover:bg-white/5 flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap" data-pillar="kids" onclick="window.switchPillarHub ? window.switchPillarHub('kids') : null">
-        <span>🧒</span> <span>Kids &amp; Gurukula</span>
-      </button>
-
-      <button class="pillar-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white/70 hover:text-white hover:bg-white/5 flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap" data-pillar="sadhana" onclick="window.switchPillarHub ? window.switchPillarHub('sadhana') : null">
-        <span>🧘</span> <span>Daily Sadhana (A➔D)</span>
-      </button>
-
-    </div>
-  </section>
-
-  <!-- Main Container -->
-  
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-16 space-y-12 md:space-y-24 w-full">
-
+  <!-- ── 🙏 TOP ABOVE-THE-FOLD SRI RAM SHALAKA ORACLE & AI SEVAK HUB ── -->
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-3 pb-4">
     <!-- ── 🙏 SRI RAM SHALAKA PRASHNAVALI & 1-TAP AKHAND DIYA SHRINE (80%+ Visitor Engagement Hub) ── -->
     <section id="ram-shalaka-sanctum" class="scroll-mt-24 rounded-3xl bg-gradient-to-br from-[#14100b] via-[#0c0e17] to-[#120d18] border-2 border-gold/50 p-4 sm:p-7 shadow-2xl shadow-gold/10 relative overflow-hidden">
       <div class="absolute -top-24 -left-24 w-72 h-72 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
@@ -2324,13 +2243,16 @@
           </p>
         </div>
 
-        <div class="flex items-center gap-2 flex-shrink-0">
-          <button type="button" id="ram-shalaka-reset-btn" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-white/80 hover:text-gold transition-all cursor-pointer flex items-center gap-1.5">
-            <span>🔄</span> <span>Reset Grid</span>
+        <div class="flex flex-wrap items-center gap-2 flex-shrink-0">
+          <button type="button" onclick="window.openAiSevakChat?.()" class="px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-black text-xs font-black transition-all cursor-pointer flex items-center gap-1.5 shadow-lg shadow-emerald-500/30 hover:scale-105">
+            <span>🤖</span> <span>Ask AI Sevak (All Questions 24/7)</span>
           </button>
-          <a href="kundali-remedy.html#ai-pandit-section" class="px-3.5 py-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 border border-purple-400/40 text-xs font-bold text-amber-200 transition-all flex items-center gap-1.5">
-            <span>🔮</span> <span>Ask AI Pandit</span>
+          <a href="kundali-remedy.html#ai-pandit-section" class="px-3.5 py-2 rounded-xl bg-purple-500/25 hover:bg-purple-500/40 border border-purple-400/50 text-xs font-bold text-amber-200 transition-all flex items-center gap-1.5">
+            <span>🔮</span> <span>AI Pandit</span>
           </a>
+          <button type="button" id="ram-shalaka-reset-btn" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-bold text-white/80 hover:text-gold transition-all cursor-pointer flex items-center gap-1.5">
+            <span>🔄</span> <span>Reset</span>
+          </button>
         </div>
       </div>
 
@@ -2521,6 +2443,96 @@
 
       </div>
     </section>
+  </div>
+
+  <section id="hero-spotlight" class="relative border-b border-white/5 overflow-hidden w-full">
+    <!-- Content injected dynamically via app.js -->
+  </section>
+
+  <!-- ── ⚡ 6-APP QUICK LAUNCHER DOCK (Instant 1-Tap Access) ── -->
+  <section id="quick-launcher-dock" class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 pb-2 space-y-3">
+    <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3.5 text-center">
+      
+      <!-- App 1: Vedic AI Pandit & Kundali Remedy -->
+      <a href="kundali-remedy.html#ai-pandit-section" class="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-b from-[#241335] via-[#1a0e29] to-[#0d0f1a] border-2 border-purple-500/60 hover:border-amber-400 hover:scale-105 transition-all shadow-xl shadow-purple-500/20 group flex flex-col items-center justify-center">
+        <span class="text-2xl sm:text-3xl mb-1 group-hover:scale-110 transition-transform">🕉️</span>
+        <span class="text-[11px] sm:text-xs font-bold text-amber-200 group-hover:text-amber-300 transition-colors leading-tight block">AI Pandit Ji</span>
+        <span class="text-[9px] font-mono font-bold text-amber-400 bg-amber-500/20 px-1.5 py-0.2 rounded mt-1">Ask Free &bull; ₹21</span>
+      </a>
+
+      <!-- App 2: Live Shrines & Aarti -->
+      <a href="divya-darshana.html" class="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-b from-[#1f1214] to-[#0d0f1a] border border-red-500/50 hover:border-gold hover:scale-105 transition-all shadow-lg shadow-red-500/10 group flex flex-col items-center justify-center">
+        <span class="text-2xl sm:text-3xl mb-1 group-hover:scale-110 transition-transform relative">
+          🛕
+          <span class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+        </span>
+        <span class="text-[11px] sm:text-xs font-bold text-white group-hover:text-gold transition-colors leading-tight block">Live 40+ Shrines</span>
+        <span class="text-[9px] font-mono font-bold text-red-400 bg-red-500/15 px-1.5 py-0.2 rounded mt-1">24/7 Darshan</span>
+      </a>
+
+      <!-- App 3: Geeta AI Dilemma Solver -->
+      <a href="geeta-ai.html" class="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-b from-[#181824] to-[#0d0f1a] border border-amber-500/40 hover:border-amber-300 hover:scale-105 transition-all shadow-lg shadow-amber-500/10 group flex flex-col items-center justify-center">
+        <span class="text-2xl sm:text-3xl mb-1 group-hover:scale-110 transition-transform">📜</span>
+        <span class="text-[11px] sm:text-xs font-bold text-white group-hover:text-amber-300 transition-colors leading-tight block">Geeta AI Guru</span>
+        <span class="text-[9px] font-mono font-bold text-amber-300 bg-amber-500/15 px-1.5 py-0.2 rounded mt-1">Life Solutions</span>
+      </a>
+
+      <!-- App 4: Digital 108 Japa Mala -->
+      <a href="japa-mala.html" class="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-b from-[#141b24] to-[#0d0f1a] border border-gold/40 hover:border-gold hover:scale-105 transition-all shadow-lg shadow-gold/10 group flex flex-col items-center justify-center">
+        <span class="text-2xl sm:text-3xl mb-1 group-hover:scale-110 transition-transform">📿</span>
+        <span class="text-[11px] sm:text-xs font-bold text-white group-hover:text-gold transition-colors leading-tight block">108 Japa Mala</span>
+        <span class="text-[9px] font-mono font-bold text-gold bg-gold/15 px-1.5 py-0.2 rounded mt-1">Haptic Beads</span>
+      </a>
+
+      <!-- App 5: Kids Gurukula & Math -->
+      <a href="vedic-math.html" class="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-b from-[#0f1d18] to-[#0d0f1a] border border-emerald-500/40 hover:border-emerald-300 hover:scale-105 transition-all shadow-lg shadow-emerald-500/10 group flex flex-col items-center justify-center">
+        <span class="text-2xl sm:text-3xl mb-1 group-hover:scale-110 transition-transform">🧒</span>
+        <span class="text-[11px] sm:text-xs font-bold text-white group-hover:text-emerald-300 transition-colors leading-tight block">Kids Gurukula</span>
+        <span class="text-[9px] font-mono font-bold text-emerald-400 bg-emerald-500/15 px-1.5 py-0.2 rounded mt-1">Speed Math</span>
+      </a>
+
+      <!-- App 6: Ayurveda & Sacred Sleep -->
+      <a href="mudra-therapy.html" class="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-b from-[#181524] to-[#0d0f1a] border border-blue-500/40 hover:border-blue-300 hover:scale-105 transition-all shadow-lg shadow-blue-500/10 group flex flex-col items-center justify-center">
+        <span class="text-2xl sm:text-3xl mb-1 group-hover:scale-110 transition-transform">🧘</span>
+        <span class="text-[11px] sm:text-xs font-bold text-white group-hover:text-blue-300 transition-colors leading-tight block">Ayurveda &amp; Sleep</span>
+        <span class="text-[9px] font-mono font-bold text-blue-300 bg-blue-500/15 px-1.5 py-0.2 rounded mt-1">432Hz Healing</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ── 🌐 5-PILLAR WORLD SWITCHER (Segmented Focus Hub) ── -->
+  <section id="pillar-world-switcher" class="sticky top-14 sm:top-16 z-30 bg-[#07090f]/95 backdrop-blur-xl border-y border-gold/20 py-2 px-3 sm:px-6 shadow-2xl">
+    <div class="max-w-7xl mx-auto flex items-center justify-start sm:justify-center gap-1.5 sm:gap-2.5 overflow-x-auto no-scrollbar">
+      
+      <button class="pillar-tab-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap bg-gradient-to-r from-gold to-amber-500 text-black shadow-md shadow-gold/20" data-pillar="all" onclick="window.switchPillarHub ? window.switchPillarHub('all') : null">
+        <span>🎬</span> <span>All Streaming (OTT)</span>
+      </button>
+
+      <button class="pillar-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white/70 hover:text-white hover:bg-white/5 flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap" data-pillar="astrology" onclick="window.switchPillarHub ? window.switchPillarHub('astrology') : null">
+        <span>🔮</span> <span>Kundali &amp; Remedies (₹21)</span>
+      </button>
+
+      <button class="pillar-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white/70 hover:text-white hover:bg-white/5 flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap" data-pillar="darshan" onclick="window.switchPillarHub ? window.switchPillarHub('darshan') : null">
+        <span>🛕</span> <span>Live Shrines &amp; Aarti</span>
+      </button>
+
+      <button class="pillar-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white/70 hover:text-white hover:bg-white/5 flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap" data-pillar="kids" onclick="window.switchPillarHub ? window.switchPillarHub('kids') : null">
+        <span>🧒</span> <span>Kids &amp; Gurukula</span>
+      </button>
+
+      <button class="pillar-tab-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold text-white/70 hover:text-white hover:bg-white/5 flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap" data-pillar="sadhana" onclick="window.switchPillarHub ? window.switchPillarHub('sadhana') : null">
+        <span>🧘</span> <span>Daily Sadhana (A➔D)</span>
+      </button>
+
+    </div>
+  </section>
+
+  <!-- Main Container -->
+  
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-16 space-y-12 md:space-y-24 w-full">
+
+
 
     <!-- ── ⚡ HIGH-CONVERTING LIMITED-TIME VIP PASS BANNER (Above The Fold) ── -->
     <div id="hero-vip-conversion-banner" class="rounded-3xl bg-gradient-to-r from-[#1a150b] via-[#211a0c] to-[#120f08] border-2 border-gold/70 p-4 sm:p-6 shadow-2xl shadow-gold/15 relative overflow-hidden">
@@ -4729,7 +4741,7 @@
 
   <script src="flipbook.js?v=143.0"></script>
   <script type="module" src="data.js?v=143.0"></script>
-  <script type="module" src="app-prod.js?v=163.0"></script>
+  <script type="module" src="app-prod.js?v=164.0"></script>
   <script src="ai-sevak-chat.js?v=161.0"></script>
   
   <script>

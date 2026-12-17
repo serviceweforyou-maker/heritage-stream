@@ -6487,7 +6487,7 @@ class AppController {
     // Force clear any legacy SW caches (like v118) & register fresh versioned Service Worker
     if ('caches' in window) {
       caches.keys().then((keys) => {
-        keys.filter((k) => k !== 'sanatana360-cache-v163').forEach((k) => caches.delete(k));
+        keys.filter((k) => k !== 'sanatana360-cache-v164').forEach((k) => caches.delete(k));
       }).catch(() => {});
     }
 
@@ -6495,13 +6495,13 @@ class AppController {
       const registerSW = () => {
         const hadController = Boolean(navigator.serviceWorker.controller);
         navigator.serviceWorker.addEventListener('controllerchange', () => {
-          if (hadController && !sessionStorage.getItem('hs_sw_reloaded_v163')) {
-            sessionStorage.setItem('hs_sw_reloaded_v163', '1');
+          if (hadController && !sessionStorage.getItem('hs_sw_reloaded_v164')) {
+            sessionStorage.setItem('hs_sw_reloaded_v164', '1');
             window.location.reload();
           }
         });
-        navigator.serviceWorker.register('/sw.js?v=163.0', { updateViaCache: 'none' }).then(reg => {
-          console.log('Sanatana360 ServiceWorker registered v163:', reg.scope);
+        navigator.serviceWorker.register('/sw.js?v=164.0', { updateViaCache: 'none' }).then(reg => {
+          console.log('Sanatana360 ServiceWorker registered v164:', reg.scope);
           reg.update().catch(() => {});
         }).catch(err => {
           console.log('ServiceWorker registration skipped:', err);
