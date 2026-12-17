@@ -1509,6 +1509,136 @@ Keep formatting in clean markdown.`;
   }
 });
 
+// ─────────────────────────────────────────────────────────────
+// ── 🤖 UNIVERSAL 24/7 AI SEVAK CHAT ASSISTANT (ZERO HUMAN PHONE) ──
+// ─────────────────────────────────────────────────────────────
+function buildAiSevakFallbackReply(rawMsg, seekerName = 'Seeker') {
+  const msg = (rawMsg || '').toLowerCase();
+
+  // 1. Payment / Deduction / Order Verification / Activation help
+  if (msg.includes('deduct') || msg.includes('paid') || msg.includes('pending') || msg.includes('not active') || msg.includes('unlock') || msg.includes('payment') || msg.includes('upi') || msg.includes('order')) {
+    if (msg.includes('refund') || msg.includes('cancel')) {
+      return `### 🛡️ 7-Day 100% Money-Back Guarantee & Cancellation\n\nNamaste **${seekerName}**,\n\nWe offer a hassle-free **7-day full refund policy** on subscriptions:\n1. Email **service.weforyou@gmail.com** from your registered email address.\n2. Mention your **Order ID / UPI reference** (from Cashfree/Paytm/GPay).\n3. Refunds are credited back to your original UPI/card within **5–7 working days**.\n\nHave your Order ID ready? You can also click **Get Pass / Check Status** anytime.`;
+    }
+    return `### ⚡ Instant Pass Activation & Payment Sync\n\nNamaste **${seekerName}**, AI Sevak is here to help immediately:\n\n• **If money was deducted via UPI/GPay/Paytm:** Please click **"Already Paid? Sync Pass"** or refresh the checkout page — bank confirmation usually finishes within **5–15 seconds**.\n• **Plans Available:**\n  - **🔮 ₹21 Shubh Dakshina:** Personalized 21-Day Vedic Remedy Kit + Printable Soul Blueprint PDF.\n  - **⚡ ₹29 7-Day Pass:** Full access to 260+ Epics, 40+ Live Temples & Audiobooks.\n  - **👑 ₹399 Annual VIP:** Full 365 days access (just ₹1.09/day).\n\nFor manual receipt lookup, email **service.weforyou@gmail.com** with your Order ID.`;
+  }
+
+  // 2. Refund / Cancellation explicitly
+  if (msg.includes('refund') || msg.includes('cancel') || msg.includes('money back')) {
+    return `### 🛡️ Refund & Cancellation Help\n\nNamaste **${seekerName}**,\n\nYou are covered by our **7-Day No-Questions-Asked Money-Back Guarantee**. Simply email **service.weforyou@gmail.com** with your Order ID or payment date, and our billing team processes refunds within **5–7 working days** back to your original UPI/Card.`;
+  }
+
+  // 3. Pricing / What is included / Free tools
+  if (msg.includes('price') || msg.includes('cost') || msg.includes('plan') || msg.includes('free') || msg.includes('pass') || msg.includes('vip')) {
+    return `### 🏛️ Sanatana360 Plans & 100% Free Sacred Tools\n\n**100% Free for Everyone:**\n• **🙏 Sri Ram Shalaka Prashnavali:** Ask any secret wish & get Lord Rama’s Chaupai verdict.\n• **🪔 Virtual Akhand Diya & Temple Bell:** Light a family diya & ring the temple bell.\n• **🕉️ AI Pandit Ji (1 Free Preview)** & **🦚 Geeta AI Guru**.\n\n**Instant Upgrades (Cashfree 256-Bit SSL UPI):**\n• **🔮 ₹21 Shubh Dakshina:** Personalized 21-Day Consecrated Remedy Kit + Soul Blueprint.\n• **⚡ ₹29 Trial Pass (7 Days):** All 260+ 4K Epics, Kids Gurukula, 40+ Live Shrines & Sleep Stories.\n• **👑 ₹399 Annual Pass:** Complete 1-Year VIP membership.`;
+  }
+
+  // 4. Live Temples / Darshan / Aarti
+  if (msg.includes('temple') || msg.includes('darshan') || msg.includes('aarti') || msg.includes('shrine') || msg.includes('mandir')) {
+    return `### 🛕 24/7 Divya Darshana (40+ Live Shrines)\n\nYou can experience live darshan and daily digital aarti from **Shirdi Sai Baba, Tirupati Balaji, Kashi Vishwanath, Ujjain Mahakaleshwar, Ayodhya Ram Mandir, Somnath**, and 35+ more temples right inside **Divya Darshana** (` + '`/divya-darshana.html`' + `).\n\nWant to perform a quick offering right now? Scroll to our **Akhand Diya Shrine** on the homepage to ring the brass bell and light your family diya!`;
+  }
+
+  // 5. Kids Gurukula / Vedic Math / Sleep / Panchatantra / Granthalaya / Mudra
+  if (msg.includes('kid') || msg.includes('child') || msg.includes('math') || msg.includes('panchatantra') || msg.includes('sleep') || msg.includes('story') || msg.includes('stories') || msg.includes('mudra') || msg.includes('book') || msg.includes('granth')) {
+    return `### 🧒 Kids Gurukula, Vedic Math & Sacred Wellness\n\nSanatana360 offers **100% Ad-Free Safe Family Tools**:\n• **🧒 Kids Gurukula & Vedic Math** (` + '`/vedic-math.html`' + `): 16 Sutras mental speed math & interactive quests.\n• **🎧 Panchatantra Audio** (` + '`/panchatantra-audio.html`' + `): Moral fables in **Kannada, Tamil, Telugu, Hindi & English**.\n• **🧘 Mudra Studio & 432Hz Nidra** (` + '`/mudra-therapy.html`' + `): Deep sleep soundscapes & yoga mudras.\n• **📚 3D Granthalaya** (` + '`/granthalaya.html`' + `): Flip-book ancient scriptures.`;
+  }
+
+  // 6. Spiritual / Astrology / Job / Marriage / Money / Health / Personal dilemmas -> Full Vedic Consultation
+  if (msg.includes('job') || msg.includes('career') || msg.includes('work') || msg.includes('business') ||
+      msg.includes('marri') || msg.includes('love') || msg.includes('wife') || msg.includes('husband') ||
+      msg.includes('money') || msg.includes('debt') || msg.includes('loan') || msg.includes('wealth') ||
+      msg.includes('health') || msg.includes('stress') || msg.includes('anxiety') || msg.includes('peace') ||
+      msg.includes('nazar') || msg.includes('kundali') || msg.includes('graha') || msg.includes('shani') ||
+      msg.includes('manglik') || msg.includes('rahu') || msg.includes('wish') || msg.includes('exam') || msg.includes('study')) {
+    return buildVedicPanditConsultation(rawMsg, seekerName, {});
+  }
+
+  // 7. General greeting / open-ended guidance
+  return `### 🙏 Namaste ${seekerName}! Welcome to Sanatana360 AI Sevak\n\nI am your **24/7 Intelligent Spiritual & Support Assistant** — always online to help you instantly with:\n\n1. **🔮 Personal Life & Astrology Answers:** Career delays, marriage blocks, financial stress, or mental peace (with consecrated Beej Mantras).\n2. **🙏 Sri Ram Shalaka & Free Diya:** Tap any sacred letter on our homepage for Lord Rama’s Chaupai verdict.\n3. **⚡ Pass & ₹21 Remedy Kit Help:** UPI checkout, instant pass activation, or order recovery.\n4. **🛕 40+ Live Shrines & Kids Gurukula:** Direct links to darshan, Vedic math, and 5-language stories.\n\n*Type any question below — how may I serve you right now?*`;
+}
+
+app.post('/api/ai/sevak-chat', async (req, res) => {
+  try {
+    const { message, history, name, page } = req.body || {};
+    if (!message || typeof message !== 'string' || !message.trim()) {
+      return res.status(400).json({ error: "Please enter your question." });
+    }
+
+    const cleanMessage = message.trim().substring(0, 1000);
+    const seekerName = (name || "Seeker").trim().substring(0, 60);
+    const historySnippet = Array.isArray(history)
+      ? history.slice(-4).map(h => `${h.role === 'user' ? 'User' : 'AI Sevak'}: ${String(h.text || '').substring(0, 220)}`).join('\n')
+      : '';
+
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (apiKey) {
+      const models = ['gemini-3.5-flash', 'gemini-3.8-flash', 'gemini-flash-latest'];
+      const systemPrompt = `You are "AI Sevak", the warm, trusted 24/7 intelligent support & Vedic spiritual assistant on Sanatana360 (https://www.sanatana360.com).
+STRICT PRIVACY RULE: NEVER provide or invent any personal phone number, mobile number, WhatsApp number, or direct WhatsApp link. For email billing/refund requests only, mention service.weforyou@gmail.com. Answer EVERY user question yourself right here in chat cleanly and helpfully!
+
+Platform Facts:
+- Free interactive tools: Sri Ram Shalaka Prashnavali (9x9 matrix), Virtual Akhand Diya & Temple Bell, AI Pandit Ji (1 free preview), Geeta AI Guru, 40+ Live Temple Darshan (divya-darshana.html), Kids Gurukula & Vedic Math (vedic-math.html), Panchatantra 5-language Audio, 3D Granthalaya, Mudra Studio.
+- Paid plans (via RBI-compliant Cashfree 256-Bit SSL UPI/GPay/PhonePe/Paytm/Cards):
+  1) ₹21 Shubh Dakshina: Personalized 21-Day Vedic Kundali & Graha Remedy Kit + Printable Blueprint Card (kundali-remedy.html).
+  2) ₹29 7-Day Pass: Full access to 260+ Epics, 40+ Live Temples, Kids Gurukula & Sleep Stories.
+  3) ₹399 Annual VIP Pass: 365 days unlimited access (₹1.09/day).
+- Refund Policy: 7-day 100% money-back guarantee via email to service.weforyou@gmail.com (processed in 5-7 business days).
+- If user asks a personal life/astrology/career/marriage/money/stress question: answer warmly with Sage Parashara Vedic insight, 1 concrete Sanskrit Beej Mantra + practical Sattvic ritual, and gently mention the ₹21 21-Day Remedy Kit.
+- Keep answers concise, crisp, encouraging, formatted in clean markdown.
+
+Current Page: ${page || 'Home'}
+Seeker Name: ${seekerName}
+Recent Chat:
+${historySnippet}
+
+User Question: "${cleanMessage}"`;
+
+      for (const m of models) {
+        try {
+          const controller = new AbortController();
+          const timer = setTimeout(() => controller.abort(), 3800);
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent?key=${apiKey}`;
+          const apiRes = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal: controller.signal,
+            body: JSON.stringify({ contents: [{ parts: [{ text: systemPrompt }] }] })
+          });
+          clearTimeout(timer);
+          const data = await apiRes.json();
+          if (data.candidates && data.candidates[0]?.content?.parts?.[0]?.text) {
+            const safeAnswer = data.candidates[0].content.parts[0].text.replace(/9035442904/g, '');
+            return res.json({
+              success: true,
+              answer: safeAnswer,
+              source: 'gemini-live',
+              timestamp: Date.now()
+            });
+          }
+        } catch (e) {
+          // Try next model or fall through
+        }
+      }
+    }
+
+    const builtInReply = buildAiSevakFallbackReply(cleanMessage, seekerName);
+    return res.json({
+      success: true,
+      answer: builtInReply,
+      source: 'ai-sevak-engine',
+      timestamp: Date.now()
+    });
+  } catch (err) {
+    console.error("AI Sevak Chat Error:", err);
+    return res.json({
+      success: true,
+      answer: buildAiSevakFallbackReply(req.body?.message || '', 'Seeker'),
+      source: 'ai-sevak-recovery',
+      timestamp: Date.now()
+    });
+  }
+});
+
 
 // 4c. Cashfree Live PG Webhook Handler (Auto-activates asynchronous UPI/QR/Card payments)
 app.post('/api/cashfree-webhook', express.raw({ type: '*/*' }), async (req, res) => {

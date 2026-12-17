@@ -72,10 +72,10 @@
       </a>
 
       <div class="flex items-center gap-2 sm:gap-3">
-        <a href="https://api.whatsapp.com/send?phone=919035442904&text=Namaste!%20I%20have%20a%20technical%20question%20about%20Sanatana360" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold text-xs transition-all cursor-pointer" title="Technical Support & Platform Enquiries">
-          <span>🎧</span>
-          <span class="hidden sm:inline font-sans">Support Helpline (+91 9035442904)</span>
-        </a>
+        <button type="button" onclick="window.openAiSevakChat?.('I have a question about my Kundali Remedy')" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 border border-emerald-500/40 font-bold text-xs transition-all cursor-pointer" title="Chat 24/7 with AI Sevak">
+          <span>🤖</span>
+          <span class="hidden sm:inline font-sans">Chat with AI Sevak (24/7)</span>
+        </button>
 
         <a href="index.html" class="text-xs text-white/70 hover:text-white px-2.5 py-1 rounded-full border border-white/10 hover:border-white/30 transition-colors">
           Home ➔
@@ -457,7 +457,7 @@
             <span class="text-3xl">💬</span>
             <div>
               <span class="text-xs font-bold text-white block">Send My Report &amp; Blessings to WhatsApp</span>
-              <span class="text-[11px] text-slate-400">Keep a permanent copy on your phone or consult directly with our Sevak.</span>
+              <span class="text-[11px] text-slate-400">Keep a permanent copy on your phone or ask our 24/7 AI Sevak anytime.</span>
             </div>
           </div>
           <a id="whatsapp-share-report-btn" href="#" target="_blank" rel="noopener noreferrer" class="px-5 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-black font-black text-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-1.5 flex-shrink-0 cursor-pointer transition-transform hover:scale-105">
@@ -923,6 +923,6 @@
       }
     });
   </script>
-
+  <script src="ai-sevak-chat.js?v=161.0"></script>
 </body>
 </html>
