@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- ── ⚡ SILENT LEGACY SW CACHE PURGER (v170.0) ── -->
+  <!-- ── ⚡ SILENT LEGACY SW CACHE PURGER (v170.1) ── -->
   <script>
     (function(){
       try {
         if ('caches' in window) {
           caches.keys().then(function(ks){
-            ks.forEach(function(k){ if (k !== 'sanatana360-cache-v170') caches.delete(k); });
+            ks.forEach(function(k){ if (k !== 'sanatana360-cache-v170-1') caches.delete(k); });
           });
         }
         if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
           navigator.serviceWorker.getRegistrations().then(function(regs){
             regs.forEach(function(r){
               var url = (r.active && r.active.scriptURL) || (r.installing && r.installing.scriptURL) || '';
-              if (url && url.indexOf('v=170.0') === -1) r.unregister();
+              if (url && url.indexOf('v=170.1') === -1) r.unregister();
             });
           });
         }
@@ -329,50 +329,99 @@
           <!-- More Categories & Spiritual Tools Dropdown -->
           <div class="relative group">
             <button type="button" class="px-2.5 py-1.5 rounded-lg hover:text-white hover:bg-white/10 transition-all flex items-center gap-1.5 whitespace-nowrap text-white/90 font-medium cursor-pointer" title="Explore All Sacred Tools & Portals">
-              <span class="inline-flex items-center gap-1.5">
-                <svg id="human-eye" class="w-5 h-3.5 sm:w-6 sm:h-4 inline-block transition-transform duration-150 select-none overflow-visible" viewBox="0 0 64 40" style="transform-origin: 32px 20px;" aria-label="Interactive Human Eye" role="img">
-                <defs>
-                  <!-- Almond sclera clip path so pupil/iris stays strictly within eyelid opening -->
-                  <clipPath id="explore-eye-clip">
-                    <path d="M 6 20 C 14 8, 50 8, 58 20 C 50 32, 14 32, 6 20 Z" />
-                  </clipPath>
-                  <!-- Realistic Iris Radial Gradient -->
-                  <radialGradient id="iris-gradient" cx="40%" cy="40%" r="60%">
-                    <stop offset="0%" stop-color="#c99738" />
-                    <stop offset="45%" stop-color="#8b5718" />
-                    <stop offset="85%" stop-color="#4a2608" />
-                    <stop offset="100%" stop-color="#1f0f02" />
-                  </radialGradient>
-                  <!-- Soft Sclera Depth Shading -->
-                  <radialGradient id="sclera-depth" cx="50%" cy="50%" r="55%">
-                    <stop offset="70%" stop-color="#ffffff" />
-                    <stop offset="95%" stop-color="#ede7dd" />
-                    <stop offset="100%" stop-color="#cfc7b8" />
-                  </radialGradient>
-                </defs>
-                <!-- Sclera (White of Eye with realistic soft shading) -->
-                <path d="M 6 20 C 14 8, 50 8, 58 20 C 50 32, 14 32, 6 20 Z" fill="url(#sclera-depth)" />
-                <!-- Movable Eyeball Core (Iris + Pupil + Specular Gleams), masked inside sclera bounds -->
-                <g clip-path="url(#explore-eye-clip)">
-                  <g id="eye-pupil-group" style="transition: transform 0.08s ease-out; transform-origin: 32px 20px;">
-                    <!-- Iris with striated limbal ring -->
-                    <circle cx="32" cy="20" r="13" fill="url(#iris-gradient)" stroke="#1a0c03" stroke-width="1.2" />
-                    <!-- Iris fine concentric striae -->
-                    <circle cx="32" cy="20" r="10.5" fill="none" stroke="#d4af37" stroke-width="0.6" stroke-dasharray="1.5 1" opacity="0.65" />
-                    <!-- Pupil (deep black, constricts on close hover, dilates when far) -->
-                    <circle id="eye-pupil" cx="32" cy="20" r="8.5" fill="#090a0f" />
-                    <!-- Primary Specular Highlight (corneal moist reflection) -->
-                    <circle cx="28.5" cy="16" r="2.6" fill="#ffffff" opacity="0.95" />
-                    <!-- Secondary Accent Gleam -->
-                    <circle cx="34.5" cy="23.5" r="1.3" fill="#ffffff" opacity="0.75" />
+              <span class="inline-flex items-center gap-2">
+                <svg id="human-eye" class="w-8 h-5 inline-block select-none overflow-visible" viewBox="0 0 80 48" aria-label="Interactive Human Eye" role="img">
+                  <defs>
+                    <clipPath id="explore-eye-clip">
+                      <path d="M 8 25 C 20 9, 60 9, 72 25 C 59 38, 21 38, 8 25 Z" />
+                    </clipPath>
+                    <!-- 3D Spherical Sclera (off-white center with orbital corner shading) -->
+                    <radialGradient id="sclera-depth" cx="50%" cy="46%" r="54%">
+                      <stop offset="48%" stop-color="#fcfaf7" />
+                      <stop offset="78%" stop-color="#e5ddd3" />
+                      <stop offset="94%" stop-color="#b7a79a" />
+                      <stop offset="100%" stop-color="#877368" />
+                    </radialGradient>
+                    <!-- Realistic Hazel-Amber Iris Gradient -->
+                    <radialGradient id="iris-gradient" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#221004" />
+                      <stop offset="28%" stop-color="#c88a2e" />
+                      <stop offset="56%" stop-color="#7c4714" />
+                      <stop offset="84%" stop-color="#381b07" />
+                      <stop offset="100%" stop-color="#130903" />
+                    </radialGradient>
+                    <!-- Soft Upper Eyelid Cast Shadow onto Eyeball -->
+                    <linearGradient id="lid-cast-shadow" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#120906" stop-opacity="0.62" />
+                      <stop offset="35%" stop-color="#1c0e09" stop-opacity="0.22" />
+                      <stop offset="65%" stop-color="#1c0e09" stop-opacity="0" />
+                    </linearGradient>
+                    <!-- Warm Natural Skin Upper Lid Gradient for Realistic Blink -->
+                    <linearGradient id="blink-skin-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#4e3024" />
+                      <stop offset="70%" stop-color="#7a4e3b" />
+                      <stop offset="100%" stop-color="#341b13" />
+                    </linearGradient>
+                  </defs>
+
+                  <!-- Soft Orbital Socket Halo & Upper Crease -->
+                  <path d="M 5 22 C 19 4, 61 4, 75 21" fill="none" stroke="#8a624b" stroke-width="1" stroke-linecap="round" opacity="0.55" />
+
+                  <!-- Sclera (Eyeball White) -->
+                  <path d="M 8 25 C 20 9, 60 9, 72 25 C 59 38, 21 38, 8 25 Z" fill="url(#sclera-depth)" />
+
+                  <!-- Clipped Eyeball Interior (Caruncle + Moving Iris/Pupil + Lid Shadow + Blink Lid) -->
+                  <g clip-path="url(#explore-eye-clip)">
+                    <!-- Subtle Natural Pink Medial Caruncle (Tear Duct Corner) -->
+                    <path d="M 7 25 Q 12 21 14 25 Q 11.5 29 7 25 Z" fill="#d98784" opacity="0.72" />
+                    <ellipse cx="10.5" cy="24.8" rx="1.2" ry="0.7" fill="#fbd2cf" opacity="0.5" />
+
+                    <!-- Micro Scleral Capillaries (Tiny realistic edge veins) -->
+                    <path d="M 63 23 Q 67 22 70 24 M 65 27 Q 68 27 71 26" fill="none" stroke="#dc7777" stroke-width="0.45" opacity="0.35" />
+
+                    <!-- Movable Eyeball Iris & Pupil Group -->
+                    <g id="eye-pupil-group" style="transition: transform 0.09s ease-out; transform-origin: 40px 24px;">
+                      <!-- Outer Dark Limbal Ring & Iris Base -->
+                      <circle cx="40" cy="24" r="12.6" fill="url(#iris-gradient)" stroke="#120904" stroke-width="1.3" />
+                      <!-- Radial Iris Stroma Fibers -->
+                      <g stroke="#e0a94f" stroke-width="0.5" opacity="0.48">
+                        <line x1="40" y1="12.5" x2="40" y2="17" /><line x1="40" y1="31" x2="40" y2="35.5" />
+                        <line x1="28.5" y1="24" x2="33" y2="24" /><line x1="47" y1="24" x2="51.5" y2="24" />
+                        <line x1="31.8" y1="15.8" x2="35" y2="19" /><line x1="45" y1="29" x2="48.2" y2="32.2" />
+                        <line x1="48.2" y1="15.8" x2="45" y2="19" /><line x1="35" y1="29" x2="31.8" y2="32.2" />
+                        <line x1="35" y1="13.2" x2="37" y2="17.5" /><line x1="43" y1="30.5" x2="45" y2="34.8" />
+                        <line x1="45" y1="13.2" x2="43" y2="17.5" /><line x1="37" y1="30.5" x2="35" y2="34.8" />
+                      </g>
+                      <!-- Inner Collarette Ring -->
+                      <circle cx="40" cy="24" r="7.4" fill="none" stroke="#eab964" stroke-width="0.65" opacity="0.55" />
+                      <!-- Pupil (Realistic Human Proportion) -->
+                      <circle id="eye-pupil" cx="40" cy="24" r="5.3" fill="#050507" style="transition: r 0.22s ease-out;" />
+                      <!-- Glossy Wet Corneal Reflections (Primary Window + Pinpoint Catchlight) -->
+                      <ellipse cx="36.2" cy="19.6" rx="2.3" ry="1.5" transform="rotate(-24 36.2 19.6)" fill="#ffffff" opacity="0.92" />
+                      <circle cx="43.8" cy="27.2" r="0.95" fill="#ffffff" opacity="0.72" />
+                      <path d="M 33 28.5 Q 40 33 47 28.5" fill="none" stroke="#fde68a" stroke-width="0.9" opacity="0.35" stroke-linecap="round" />
+                    </g>
+
+                    <!-- Soft Upper Eyelid Cast Shadow + Lower Waterline Sheen -->
+                    <rect x="6" y="8" width="68" height="26" fill="url(#lid-cast-shadow)" pointer-events="none" />
+                    <path d="M 10 26 C 22 36, 58 36, 70 26" fill="none" stroke="#f5d5cc" stroke-width="1.1" opacity="0.4" />
+
+                    <!-- True Animated Upper Eyelid Blink Curtain -->
+                    <path id="eye-blink-lid" d="M 4 6 L 76 6 L 76 42 L 4 42 Z" fill="url(#blink-skin-grad)" style="transform: scaleY(0); transform-origin: 40px 8px; transition: transform 0.085s ease-in-out;" />
                   </g>
-                </g>
-                <!-- Realistic Eyelid Edges with Golden/Warm Contour Lines -->
-                <path d="M 6 20 C 14 8, 50 8, 58 20 C 50 32, 14 32, 6 20 Z" fill="none" stroke="#d4af37" stroke-width="2.2" stroke-linecap="round" />
-                <path d="M 4 20 C 14 6, 50 6, 60 20" fill="none" stroke="#f3e5ab" stroke-width="1.2" stroke-linecap="round" opacity="0.85" />
-                <!-- Subtle Tear Duct (Caruncle) at inner corner -->
-                <circle cx="7" cy="20" r="1.6" fill="#f87171" opacity="0.8" />
-              </svg>
+
+                  <!-- Natural Dark Upper Lash Line + Subtle Wispy Lashes + Lower Margin -->
+                  <path d="M 7.5 25 C 20 8.5, 60 8.5, 72.5 25" fill="none" stroke="#180d08" stroke-width="2.1" stroke-linecap="round" />
+                  <path d="M 8.5 25.5 C 21 37.5, 59 37.5, 71.5 25.5" fill="none" stroke="#6f4e41" stroke-width="1.1" stroke-linecap="round" opacity="0.85" />
+                  <!-- Delicate Eyelash Accents -->
+                  <g stroke="#1b0f0a" stroke-width="0.95" stroke-linecap="round" opacity="0.82">
+                    <path d="M 22 15 Q 20 11 17 9.5" />
+                    <path d="M 32 12 Q 31 8 29 6.5" />
+                    <path d="M 42 11.5 Q 43 7.5 44 6" />
+                    <path d="M 53 13 Q 56 9 58 7.5" />
+                    <path d="M 63 17 Q 67 13.5 70 12.5" />
+                  </g>
+                </svg>
                 <span class="font-semibold text-xs tracking-wide text-amber-200 group-hover:text-gold transition-colors">Explore</span>
               </span>
               <span class="text-[8px] opacity-60 text-white/60">▼</span>
@@ -5192,7 +5241,7 @@
   <script src="legal-map-helpers.js?v=166.0" defer></script>
   <script src="flipbook.js?v=143.0" defer></script>
   <script type="module" src="data.js?v=167.0"></script>
-  <script type="module" src="app-prod.js?v=170.0"></script>
+  <script type="module" src="app-prod.js?v=170.1"></script>
   <script src="seva-studio.js?v=168.0" defer></script>
   <script src="ai-sevak-chat.js?v=161.0" defer></script>
 </body>

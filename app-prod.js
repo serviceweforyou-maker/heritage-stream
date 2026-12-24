@@ -4781,6 +4781,7 @@ class AppController {
     const pupilGroups = document.querySelectorAll('#eye-pupil-group');
     const pupils = document.querySelectorAll('#eye-pupil');
     const eyeSvgs = document.querySelectorAll('#human-eye');
+    const blinkLids = document.querySelectorAll('#eye-blink-lid');
 
     if (!pupilGroups.length) return;
 
@@ -4791,41 +4792,26 @@ class AppController {
         if (!eyeSvg) return;
 
         const rect = eyeSvg.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
         const eyeCenterX = rect.left + rect.width / 2;
         const eyeCenterY = rect.top + rect.height / 2;
 
-        // Calculate delta from eye center to pointer
         const dx = mouseX - eyeCenterX;
         const dy = mouseY - eyeCenterY;
         const dist = Math.hypot(dx, dy);
-
-        // Sense mouse direction
         const angle = Math.atan2(dy, dx);
 
-        // Limit maximum eyeball deflection radius to 7.5px so it stays inside masked sclera bounds
-        const maxDeflection = 7.5;
-        const deflection = Math.min(maxDeflection, dist / 32);
+        // Elliptical ocular range matching realistic horizontal vs vertical travel (no double transform!)
+        const factor = Math.min(1, dist / 260);
+        const tx = Math.cos(angle) * 9.5 * factor;
+        const ty = Math.sin(angle) * 4.2 * factor;
 
-        const tx = Math.cos(angle) * deflection;
-        const ty = Math.sin(angle) * deflection;
+        pupilGroup.removeAttribute('transform');
+        pupilGroup.style.transform = `translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, 0)`;
 
-        // Apply transformation to eyeball pupil-group (both CSS and SVG transform attr for universal cross-browser support)
-        pupilGroup.style.transform = `translate(${tx}px, ${ty}px)`;
-        pupilGroup.setAttribute('transform', `translate(${tx.toFixed(2)}, ${ty.toFixed(2)})`);
-
-        // Interactive Sensing:
-        // Dilate pupil when pointer is far (relaxed eye), constrict when pointer is hovering close (focused eye)
+        // Real pupil focus response (constricts smoothly up close, relaxes when far)
         if (pupil) {
-          if (dist < 120) {
-            // Focus response (constrict pupil)
-            pupil.setAttribute('r', '6.5');
-            // Squinting response (narrow eyelids slightly)
-            eyeSvg.style.transform = 'scaleY(0.82) scaleX(1.02)';
-          } else {
-            // Relax response (dilate pupil to normal)
-            pupil.setAttribute('r', '8.5');
-            eyeSvg.style.transform = 'scaleY(1.0) scaleX(1.0)';
-          }
+          pupil.setAttribute('r', dist < 130 ? '4.2' : (dist < 280 ? '5.0' : '5.6'));
         }
       });
     };
@@ -4851,18 +4837,22 @@ class AppController {
       }
     }, { passive: true });
 
-    // Natural blink simulation cycle
-    setInterval(() => {
-      eyeSvgs.forEach(eyeSvg => {
-        const originalTransform = eyeSvg.style.transform;
-        // Close eyelids briefly
-        eyeSvg.style.transform = 'scaleY(0.05) scaleX(1.0)';
+    // Natural anatomical upper-eyelid blink (occasional natural double blink, never squashes sclera)
+    const triggerBlink = () => {
+      blinkLids.forEach(lid => {
+        lid.style.transform = 'scaleY(1)';
         setTimeout(() => {
-          // Restore eyelids
-          eyeSvg.style.transform = originalTransform;
-        }, 130);
+          lid.style.transform = 'scaleY(0)';
+        }, 115);
       });
-    }, 4500 + Math.random() * 3000);
+    };
+
+    setInterval(() => {
+      triggerBlink();
+      if (Math.random() < 0.28) {
+        setTimeout(triggerBlink, 240);
+      }
+    }, 4200 + Math.random() * 2500);
   }
 
 
@@ -6719,13 +6709,13 @@ class AppController {
     // Force clear any legacy SW caches & register fresh versioned Service Worker
     if ('caches' in window) {
       caches.keys().then((keys) => {
-        keys.filter((k) => k !== 'sanatana360-cache-v170').forEach((k) => caches.delete(k));
+        keys.filter((k) => k !== 'sanatana360-cache-v170-1').forEach((k) => caches.delete(k));
       }).catch(() => {});
     }
 
     if ('serviceWorker' in navigator) {
       const registerSW = () => {
-        navigator.serviceWorker.register('/sw.js?v=170.0', { updateViaCache: 'none' }).then(reg => {
+        navigator.serviceWorker.register('/sw.js?v=170.1', { updateViaCache: 'none' }).then(reg => {
           reg.update().catch(() => {});
         }).catch(() => {});
       };
