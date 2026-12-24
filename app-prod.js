@@ -976,7 +976,7 @@ class AppController {
     if (this.spotlightIndex >= featuredList.length) this.spotlightIndex = 0;
 
     spotlight.innerHTML = `
-      <div id="spotlight-carousel-wrapper" class="relative w-full h-[65vh] sm:h-[72vh] md:h-[80vh] min-h-[460px] max-h-[820px] flex items-end justify-start overflow-hidden bg-[#141414] select-none">
+      <div id="spotlight-carousel-wrapper" class="relative w-full flex items-end justify-start overflow-hidden bg-[#07090f] select-none group/slider">
         
         <!-- Slides Track -->
         <div id="spotlight-slides-track" class="absolute inset-0 w-full h-full">
@@ -988,17 +988,17 @@ class AppController {
             const matchScore = 98 - (idx % 4);
 
             return `
-              <div class="spotlight-slide absolute inset-0 w-full h-full transition-all duration-700 ease-in-out ${isActive ? 'opacity-100 z-10 scale-100' : 'opacity-0 z-0 pointer-events-none scale-105'}" data-slide-idx="${idx}">
+              <div class="spotlight-slide absolute inset-0 w-full h-full transition-all duration-700 ease-out ${isActive ? 'opacity-100 z-10 scale-100' : 'opacity-0 z-0 pointer-events-none scale-[1.03]'}" data-slide-idx="${idx}">
                 
                 <!-- Cinema Backdrop Image -->
-                <img src="${item.imageUrl || '/images/hampi.jpg'}" ${idx === 0 ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"'} class="spotlight-hero-img absolute inset-0 w-full h-full object-cover object-center filter brightness-[0.75] contrast-[1.08]" alt="${item.title}">
+                <img src="${item.imageUrl || '/images/hampi.jpg'}" ${idx === 0 ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"'} class="spotlight-hero-img absolute inset-0 w-full h-full object-cover object-center filter brightness-[0.82] contrast-[1.06]" alt="${item.title}">
                 
-                <!-- Netflix Multi-Layer Vignettes -->
-                <div class="absolute inset-0 bg-gradient-to-t from-[#141414] via-[#141414]/50 to-transparent pointer-events-none"></div>
-                <div class="absolute inset-0 bg-gradient-to-r from-[#141414]/95 via-[#141414]/60 to-transparent max-w-4xl pointer-events-none"></div>
-                <div class="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-black/60 to-transparent pointer-events-none"></div>
+                <!-- Pro Cinema Edge Vignettes (Ultra-clear legibility on both mobile & desktop) -->
+                <div class="absolute inset-0 bg-gradient-to-t from-[#07080c] via-[#07080c]/60 to-transparent pointer-events-none"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-[#07080c]/95 via-[#07080c]/55 to-transparent max-w-4xl pointer-events-none"></div>
+                <div class="absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/55 to-transparent pointer-events-none"></div>
 
-                <!-- Top-Right Dual-Action Floating Kundali Hook (Desktop) -->
+                <!-- Top-Right Dual-Action Floating Kundali Hook (Desktop XL+) -->
                 <div class="hidden xl:flex absolute top-5 right-8 z-30 max-w-xs pointer-events-auto">
                   <a href="kundali-remedy.html" class="p-3 rounded-2xl bg-[#0c0e18]/90 border border-purple-500/50 hover:border-amber-400 shadow-2xl flex items-center gap-3 transition-all hover:scale-105 group">
                     <div class="w-9 h-9 rounded-xl bg-purple-600/20 border border-purple-400 flex items-center justify-center text-lg flex-shrink-0">
@@ -1015,63 +1015,63 @@ class AppController {
                   </a>
                 </div>
 
-                <!-- Netflix Billboard Content Block -->
-                <div class="absolute bottom-6 sm:bottom-9 left-4 sm:left-10 md:left-14 z-20 max-w-2xl space-y-2 sm:space-y-3 font-sans">
+                <!-- Pro Billboard Content Block (Clean mobile margins, zero overlap with arrows) -->
+                <div class="absolute bottom-7 sm:bottom-9 left-4 right-4 sm:left-12 sm:right-auto md:left-16 z-20 sm:max-w-2xl space-y-2 sm:space-y-3 font-sans">
                   
                   <!-- Billboard Badges -->
-                  <div class="flex items-center gap-2 flex-wrap">
-                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-red-600/90 text-white text-[10px] font-mono font-black uppercase tracking-wider">
-                      🔥 TOP 10 TODAY
+                  <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-gradient-to-r from-red-600 to-amber-500 text-white text-[9.5px] sm:text-[10px] font-mono font-black uppercase tracking-wider shadow">
+                      🔥 #${idx + 1} FEATURED
                     </span>
-                    <span class="text-xs font-bold text-emerald-400 font-mono">${matchScore}% Match</span>
-                    <span class="text-[11px] font-mono text-white/75 bg-black/60 px-2 py-0.5 rounded border border-white/20">4K Ultra HD</span>
-                    <span class="hidden sm:inline text-[11px] font-mono text-white/75 bg-black/60 px-2 py-0.5 rounded border border-white/20">5.1 Audio</span>
+                    <span class="text-[11px] sm:text-xs font-bold text-emerald-400 font-mono">${matchScore}% Match</span>
+                    <span class="text-[10px] sm:text-[11px] font-mono text-white/80 bg-black/60 px-2 py-0.5 rounded border border-white/20">4K HD</span>
+                    <span class="hidden sm:inline text-[11px] font-mono text-white/80 bg-black/60 px-2 py-0.5 rounded border border-white/20">5.1 Spatial</span>
                   </div>
 
                   <!-- Billboard Title -->
-                  <h1 class="text-xl sm:text-3xl md:text-4xl lg:text-5xl font-black font-serif text-white leading-tight drop-shadow-2xl line-clamp-2">
+                  <h1 class="text-lg xs:text-xl sm:text-3xl md:text-4xl lg:text-5xl font-black font-serif text-white leading-tight drop-shadow-2xl line-clamp-2">
                     ${item.title}
                   </h1>
 
                   <!-- Synopsis -->
-                  <p class="text-xs sm:text-sm text-white/80 leading-relaxed font-sans line-clamp-2 max-w-xl drop-shadow">
+                  <p class="text-[11px] sm:text-sm text-white/80 leading-snug sm:leading-relaxed font-sans line-clamp-2 max-w-xl drop-shadow">
                     ${item.description || item.tagline || 'Experience timeless Indian wisdom, profound sacred chronicles, and transformative spiritual insight.'}
                   </p>
 
-                  <!-- Netflix Primary CTA Buttons -->
-                  <div class="flex items-center gap-2 sm:gap-2.5 pt-1 flex-wrap">
+                  <!-- Pro CTA Action Row -->
+                  <div class="flex items-center gap-1.5 sm:gap-2.5 pt-1 flex-wrap">
                     <button class="spotlight-slide-play-btn netflix-billboard-btn-play" data-id="${item.id}" title="Stream Now">
                       <span>▶</span>
-                      <span>${isLocked ? 'Unlock Pass' : 'Play'}</span>
-                    </button>
-
-                    <button class="spotlight-slide-preview-btn netflix-billboard-btn-info" data-id="${item.id}" title="Episodes & Synopsis">
-                      <span>ℹ</span>
-                      <span>More Info</span>
+                      <span>${isLocked ? 'Unlock' : 'Watch'}</span>
                     </button>
 
                     ${!this.isSubscribed ? `
-                      <button class="spotlight-slide-vip-btn px-3.5 sm:px-4 py-2 rounded-full bg-gradient-to-r from-gold via-amber-400 to-yellow-500 hover:from-gold/90 hover:to-amber-500 text-black font-black text-xs uppercase tracking-wider flex items-center gap-1.5 shadow-xl shadow-gold/25 hover:scale-105 active:scale-95 transition-all cursor-pointer" onclick="window.openPaymentModal ? window.openPaymentModal('trial') : (window.appInstance && window.appInstance.openPaymentModal('trial'))" title="Get Sanatana360 7-Day All-Access Pass for ₹29">
+                      <button class="spotlight-slide-vip-btn px-3 sm:px-4 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-gold via-amber-400 to-yellow-500 hover:opacity-95 text-black font-black text-[11px] sm:text-xs uppercase tracking-wider flex items-center gap-1 shadow-xl shadow-gold/25 hover:scale-105 active:scale-95 transition-all cursor-pointer" onclick="window.openPaymentModal ? window.openPaymentModal('trial') : (window.appInstance && window.appInstance.openPaymentModal('trial'))" title="Get Sanatana360 7-Day All-Access Pass for ₹29">
                         <span>⚡</span>
-                        <span>VIP Pass (₹29)</span>
+                        <span>Pass ₹29</span>
                       </button>
                     ` : ''}
 
-                    <button type="button" onclick="document.getElementById('ram-shalaka-sanctum')?.scrollIntoView({ behavior: 'smooth', block: 'start' })" class="px-3.5 py-2 rounded-full bg-[#19120a]/90 hover:bg-amber-500/20 border border-amber-400/70 text-amber-200 font-bold text-xs flex items-center gap-1.5 shadow-lg hover:scale-105 transition-all cursor-pointer" title="Tap a Sacred Letter in Sri Ram Shalaka Prashnavali (Free)">
+                    <button class="spotlight-slide-preview-btn netflix-billboard-btn-info" data-id="${item.id}" title="Episodes & Synopsis">
+                      <span>ℹ</span>
+                      <span class="hidden xs:inline">Details</span>
+                    </button>
+
+                    <button type="button" onclick="document.getElementById('ram-shalaka-sanctum')?.scrollIntoView({ behavior: 'smooth', block: 'start' })" class="hidden sm:inline-flex px-3.5 py-2.5 rounded-full bg-[#19120a]/90 hover:bg-amber-500/20 border border-amber-400/70 text-amber-200 font-bold text-xs items-center gap-1.5 shadow-lg hover:scale-105 transition-all cursor-pointer" title="Tap a Sacred Letter in Sri Ram Shalaka Prashnavali (Free)">
                       <span>🙏</span>
                       <span>Ram Shalaka</span>
                     </button>
 
-                    <button class="spotlight-slide-watchlist-btn w-10 h-10 rounded-full border-2 border-white/40 hover:border-white bg-black/40 text-white flex items-center justify-center text-lg hover:scale-110 transition-all cursor-pointer backdrop-blur-md" data-id="${item.id}" title="${isOnWatchlist ? 'Remove from My List' : 'Add to My List'}">
+                    <button class="spotlight-slide-watchlist-btn w-8 h-8 sm:w-10 sm:h-10 rounded-full border border-white/40 hover:border-white bg-black/50 text-white flex items-center justify-center text-sm sm:text-lg hover:scale-110 transition-all cursor-pointer" data-id="${item.id}" title="${isOnWatchlist ? 'Remove from My List' : 'Add to My List'}">
                       ${isOnWatchlist ? '✓' : '＋'}
                     </button>
                   </div>
 
                 </div>
 
-                <!-- Bottom-Right Maturity Rating & Sound Control -->
-                <div class="hidden sm:flex absolute right-0 bottom-14 sm:bottom-20 z-30 items-center">
-                  <button id="billboard-audio-toggle-btn" class="w-10 h-10 rounded-full border border-white/30 bg-black/50 hover:bg-black/80 text-white flex items-center justify-center text-base mr-4 transition-all cursor-pointer backdrop-blur-md" title="Toggle 432Hz Ambient Audio">
+                <!-- Bottom-Right Sound & Maturity Rating (Desktop) -->
+                <div class="hidden sm:flex absolute right-0 bottom-14 z-30 items-center">
+                  <button id="billboard-audio-toggle-btn" class="w-9 h-9 rounded-full border border-white/30 bg-black/55 hover:bg-black/85 text-white flex items-center justify-center text-sm mr-3 transition-all cursor-pointer" title="Toggle 432Hz Ambient Audio">
                     <span id="billboard-audio-icon">🔇</span>
                   </button>
                   <div class="netflix-maturity-tag">
@@ -1084,21 +1084,30 @@ class AppController {
           }).join('')}
         </div>
 
-        <!-- Left Navigation Arrow (❮) -->
-        <button id="spotlight-prev-btn" class="absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/40 hover:bg-black/80 text-white/90 flex items-center justify-center text-xl font-bold transition-all border border-white/20 hover:border-white hover:scale-110 cursor-pointer backdrop-blur-md shadow-2xl" title="Previous Slide">
+        <!-- Desktop Hover Navigation Arrows (Hidden cleanly on mobile where swipe + bottom pill work cleanly) -->
+        <button id="spotlight-prev-btn" class="hidden sm:flex absolute left-3 top-[44%] -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-black/45 hover:bg-gold hover:text-black text-white/90 items-center justify-center text-lg font-bold transition-all border border-white/20 hover:border-gold opacity-75 group-hover/slider:opacity-100 cursor-pointer backdrop-blur-md shadow-xl" title="Previous Slide">
           ❮
         </button>
 
-        <!-- Right Navigation Arrow (❯) -->
-        <button id="spotlight-next-btn" class="absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/40 hover:bg-black/80 text-white/90 flex items-center justify-center text-xl font-bold transition-all border border-white/20 hover:border-white hover:scale-110 cursor-pointer backdrop-blur-md shadow-2xl" title="Next Slide">
+        <button id="spotlight-next-btn" class="hidden sm:flex absolute right-3 top-[44%] -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-black/45 hover:bg-gold hover:text-black text-white/90 items-center justify-center text-lg font-bold transition-all border border-white/20 hover:border-gold opacity-75 group-hover/slider:opacity-100 cursor-pointer backdrop-blur-md shadow-xl" title="Next Slide">
           ❯
         </button>
 
-        <!-- Top-Right Netflix Slide Indicator Bars -->
-        <div class="absolute top-4 right-4 sm:top-6 sm:right-10 z-30 flex items-center gap-1.5">
-          ${featuredList.map((_, idx) => `
-            <button class="spotlight-indicator-bar h-1 transition-all duration-300 rounded-full cursor-pointer ${idx === this.spotlightIndex ? 'w-6 bg-red-600' : 'w-2.5 bg-white/30 hover:bg-white/60'}" data-slide-idx="${idx}" title="Slide ${idx + 1}"></button>
-          `).join('')}
+        <!-- Pro Bottom-Right Compact Slide Counter + Indicator Pills (Both Mobile & Desktop) -->
+        <div class="absolute bottom-2.5 right-3 sm:bottom-4 sm:right-6 z-30 flex items-center gap-2 bg-black/60 border border-white/15 px-2.5 py-1 rounded-full backdrop-blur-md">
+          <button type="button" id="spotlight-mob-prev" class="sm:hidden text-white/80 hover:text-gold text-xs font-bold px-1 cursor-pointer" aria-label="Previous Slide">‹</button>
+          <div class="flex items-center gap-1">
+            ${featuredList.map((_, idx) => `
+              <button class="spotlight-indicator-bar h-1.5 transition-all duration-300 rounded-full cursor-pointer ${idx === this.spotlightIndex ? 'w-5 bg-gold' : 'w-1.5 bg-white/35 hover:bg-white/70'}" data-slide-idx="${idx}" title="Slide ${idx + 1}"></button>
+            `).join('')}
+          </div>
+          <span id="spotlight-slide-counter" class="hidden sm:inline text-[9.5px] font-mono font-bold text-gold/90 pl-1">${this.spotlightIndex + 1}/${featuredList.length}</span>
+          <button type="button" id="spotlight-mob-next" class="sm:hidden text-white/80 hover:text-gold text-xs font-bold px-1 cursor-pointer" aria-label="Next Slide">›</button>
+        </div>
+
+        <!-- Pro Cinema Auto-Advance Progress Line -->
+        <div class="absolute bottom-0 inset-x-0 h-[2px] bg-white/10 z-30 pointer-events-none">
+          <div id="spotlight-progress-bar" class="spotlight-progress-fill h-full w-full bg-gradient-to-r from-amber-400 via-gold to-orange-500"></div>
         </div>
 
       </div>
@@ -1107,38 +1116,69 @@ class AppController {
     const goToSlide = (newIdx) => {
       const slides = spotlight.querySelectorAll('.spotlight-slide');
       const bars = spotlight.querySelectorAll('.spotlight-indicator-bar');
+      const counterEl = spotlight.querySelector('#spotlight-slide-counter');
+      const progressBar = spotlight.querySelector('#spotlight-progress-bar');
       if (!slides.length) return;
 
       this.spotlightIndex = (newIdx + featuredList.length) % featuredList.length;
 
       slides.forEach((s, i) => {
         if (i === this.spotlightIndex) {
-          s.classList.remove('opacity-0', 'pointer-events-none', 'scale-105');
+          s.classList.remove('opacity-0', 'pointer-events-none', 'scale-[1.03]');
           s.classList.add('opacity-100', 'z-10', 'scale-100');
         } else {
           s.classList.remove('opacity-100', 'z-10', 'scale-100');
-          s.classList.add('opacity-0', 'pointer-events-none', 'scale-105');
+          s.classList.add('opacity-0', 'pointer-events-none', 'scale-[1.03]');
         }
       });
 
       bars.forEach((b, i) => {
-        if (i === this.spotlightIndex) {
-          b.className = 'spotlight-indicator-bar h-1 transition-all duration-300 rounded-full cursor-pointer w-6 bg-red-600';
-        } else {
-          b.className = 'spotlight-indicator-bar h-1 transition-all duration-300 rounded-full cursor-pointer w-2.5 bg-white/30 hover:bg-white/60';
-        }
+        b.className = i === this.spotlightIndex
+          ? 'spotlight-indicator-bar h-1.5 transition-all duration-300 rounded-full cursor-pointer w-5 bg-gold'
+          : 'spotlight-indicator-bar h-1.5 transition-all duration-300 rounded-full cursor-pointer w-1.5 bg-white/35 hover:bg-white/70';
       });
+
+      if (counterEl) counterEl.textContent = `${this.spotlightIndex + 1}/${featuredList.length}`;
+      if (progressBar) {
+        progressBar.classList.remove('spotlight-progress-fill');
+        void progressBar.offsetWidth;
+        progressBar.classList.add('spotlight-progress-fill');
+      }
     };
 
     spotlight.querySelector('#spotlight-prev-btn')?.addEventListener('click', () => {
       goToSlide(this.spotlightIndex - 1);
       resetAutoSlide();
     });
-
     spotlight.querySelector('#spotlight-next-btn')?.addEventListener('click', () => {
       goToSlide(this.spotlightIndex + 1);
       resetAutoSlide();
     });
+    spotlight.querySelector('#spotlight-mob-prev')?.addEventListener('click', () => {
+      goToSlide(this.spotlightIndex - 1);
+      resetAutoSlide();
+    });
+    spotlight.querySelector('#spotlight-mob-next')?.addEventListener('click', () => {
+      goToSlide(this.spotlightIndex + 1);
+      resetAutoSlide();
+    });
+
+    // Native Mobile Touch-Swipe Gesture Support on Hero Slider
+    const sliderWrap = spotlight.querySelector('#spotlight-carousel-wrapper');
+    if (sliderWrap) {
+      let touchStartX = 0;
+      sliderWrap.addEventListener('touchstart', (e) => {
+        touchStartX = e.changedTouches?.[0]?.screenX || 0;
+      }, { passive: true });
+      sliderWrap.addEventListener('touchend', (e) => {
+        const touchEndX = e.changedTouches?.[0]?.screenX || 0;
+        const deltaX = touchEndX - touchStartX;
+        if (Math.abs(deltaX) > 45) {
+          goToSlide(deltaX < 0 ? this.spotlightIndex + 1 : this.spotlightIndex - 1);
+          resetAutoSlide();
+        }
+      }, { passive: true });
+    }
 
     spotlight.querySelectorAll('.spotlight-indicator-bar').forEach(bar => {
       bar.addEventListener('click', () => {
@@ -6679,13 +6719,13 @@ class AppController {
     // Force clear any legacy SW caches & register fresh versioned Service Worker
     if ('caches' in window) {
       caches.keys().then((keys) => {
-        keys.filter((k) => k !== 'sanatana360-cache-v169-2').forEach((k) => caches.delete(k));
+        keys.filter((k) => k !== 'sanatana360-cache-v170').forEach((k) => caches.delete(k));
       }).catch(() => {});
     }
 
     if ('serviceWorker' in navigator) {
       const registerSW = () => {
-        navigator.serviceWorker.register('/sw.js?v=169.2', { updateViaCache: 'none' }).then(reg => {
+        navigator.serviceWorker.register('/sw.js?v=170.0', { updateViaCache: 'none' }).then(reg => {
           reg.update().catch(() => {});
         }).catch(() => {});
       };

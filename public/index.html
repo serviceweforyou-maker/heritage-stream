@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- ── ⚡ SILENT LEGACY SW CACHE PURGER (v169.2) ── -->
+  <!-- ── ⚡ SILENT LEGACY SW CACHE PURGER (v170.0) ── -->
   <script>
     (function(){
       try {
         if ('caches' in window) {
           caches.keys().then(function(ks){
-            ks.forEach(function(k){ if (k !== 'sanatana360-cache-v169-2') caches.delete(k); });
+            ks.forEach(function(k){ if (k !== 'sanatana360-cache-v170') caches.delete(k); });
           });
         }
         if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
           navigator.serviceWorker.getRegistrations().then(function(regs){
             regs.forEach(function(r){
               var url = (r.active && r.active.scriptURL) || (r.installing && r.installing.scriptURL) || '';
-              if (url && url.indexOf('v=169.2') === -1) r.unregister();
+              if (url && url.indexOf('v=170.0') === -1) r.unregister();
             });
           });
         }
@@ -258,8 +258,8 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="tailwind-built.css?v=169.0">
-  <link rel="stylesheet" href="styles.css?v=169.0">
+  <link rel="stylesheet" href="tailwind-built.css?v=170.0">
+  <link rel="stylesheet" href="styles.css?v=170.0">
   <link rel="stylesheet" href="flipbook.css?v=143.0" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300..800&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300..800&display=swap"></noscript>
@@ -434,7 +434,7 @@
         
         <!-- Search Input -->
         <div class="relative flex items-center flex-shrink-0">
-          <input type="text" id="search-input" placeholder="Search..." class="h-8 sm:h-8.5 w-18 xs:w-22 sm:w-28 md:w-34 lg:w-40 focus:w-24 sm:focus:w-36 md:focus:w-48 bg-[#121524] border border-white/15 hover:border-gold/40 focus:border-gold rounded-full px-2 sm:px-2.5 py-1 pl-6 sm:pl-7 text-[11px] sm:text-xs text-white placeholder-white/40 focus:outline-none transition-all shadow-inner">
+          <input type="text" id="search-input" placeholder="Search..." class="h-8 sm:h-8.5 w-16 xs:w-20 sm:w-28 md:w-34 lg:w-40 focus:w-24 sm:focus:w-36 md:focus:w-48 bg-[#121524] border border-white/15 hover:border-gold/40 focus:border-gold rounded-full px-2 sm:px-2.5 py-1 pl-6 sm:pl-7 text-[11px] sm:text-xs text-white placeholder-white/40 focus:outline-none transition-all shadow-inner">
           <span class="absolute left-2 sm:left-2.5 top-1/2 -translate-y-1/2 text-white/40 text-[10px] sm:text-xs pointer-events-none">🔍</span>
         </div>
 
@@ -444,11 +444,11 @@
           <span>Ambience</span>
         </button>
 
-        <!-- VIP Pass CTA Button (High-Converting ₹29 - Prominently Displayed on ALL Devices) -->
-        <button id="header-get-pass-btn" onclick="window.openPaymentModal ? window.openPaymentModal('trial') : (window.appInstance && window.appInstance.openPaymentModal('trial'))" class="h-8 sm:h-8.5 inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1 rounded-full bg-gradient-to-r from-gold via-amber-400 to-yellow-500 hover:from-gold/90 hover:to-amber-500 text-black font-extrabold text-[11px] sm:text-xs uppercase tracking-wide transition-all duration-300 shadow-lg shadow-gold/25 hover:scale-105 active:scale-95 cursor-pointer flex-shrink-0 whitespace-nowrap" title="Get Sanatana360 7-Day All-Access Pass for ₹29">
+        <!-- VIP Pass CTA Button (High-Converting ₹29 - Zero Squeeze on 360px Mobile) -->
+        <button id="header-get-pass-btn" onclick="window.openPaymentModal ? window.openPaymentModal('trial') : (window.appInstance && window.appInstance.openPaymentModal('trial'))" class="h-8 sm:h-8.5 inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3.5 py-1 rounded-full bg-gradient-to-r from-gold via-amber-400 to-yellow-500 hover:from-gold/90 hover:to-amber-500 text-black font-extrabold text-[11px] sm:text-xs uppercase tracking-wide transition-all duration-300 shadow-lg shadow-gold/25 hover:scale-105 active:scale-95 cursor-pointer flex-shrink-0 whitespace-nowrap" title="Get Sanatana360 7-Day All-Access Pass for ₹29">
           <span>⚡</span>
-          <span class="font-black">VIP Pass</span>
-          <span class="text-[9.5px] sm:text-[10px] font-mono font-black bg-black text-gold px-1 sm:px-1.5 py-0.2 rounded-full">₹29</span>
+          <span class="font-black hidden xs:inline">VIP</span>
+          <span class="text-[9.5px] sm:text-[10px] font-mono font-black bg-black text-gold px-1.5 py-0.2 rounded-full">₹29</span>
         </button>
 
         <!-- Sign In Button (visible on tablet/desktop, mobile has it in drawer/dock) -->
@@ -3163,7 +3163,7 @@
           </div>
           <div>
             <label class="text-[10px] font-mono font-bold text-white/70 uppercase block mb-1">Date of Birth &amp; Main Goal</label>
-            <div class="grid grid-cols-2 gap-1.5">
+            <div class="grid grid-cols-1 xs:grid-cols-2 gap-1.5">
               <input type="date" id="k39-dob" class="w-full bg-[#090b12] border border-white/15 focus:border-amber-400 rounded-xl px-2 py-2 text-[11px] text-white focus:outline-none">
               <select id="k39-focus" class="w-full bg-[#090b12] border border-white/15 focus:border-amber-400 rounded-xl px-2 py-2 text-[11px] text-white focus:outline-none">
                 <option value="Career, Business & Debt Clearance">💼 Job/Money</option>
@@ -5192,7 +5192,7 @@
   <script src="legal-map-helpers.js?v=166.0" defer></script>
   <script src="flipbook.js?v=143.0" defer></script>
   <script type="module" src="data.js?v=167.0"></script>
-  <script type="module" src="app-prod.js?v=169.2"></script>
+  <script type="module" src="app-prod.js?v=170.0"></script>
   <script src="seva-studio.js?v=168.0" defer></script>
   <script src="ai-sevak-chat.js?v=161.0" defer></script>
 </body>
