@@ -2065,7 +2065,7 @@ class AppController {
                 <span class="text-3xl font-black text-gold font-mono">${cfg.price}</span>
                 <span class="text-xs text-white/70 font-mono">${cfg.period}</span>
               </div>
-              <div class="text-[10px] text-emerald-400 font-bold mt-1">✓ 256-Bit SSL Cashfree Secured &bull; UPI, Cards, NetBanking</div>
+              <div class="text-[10px] text-emerald-400 font-bold mt-1">✓ Cashfree Payment Gateway &bull; UPI, Cards, NetBanking</div>
             </div>
             <div class="text-3xl opacity-90">🏛️</div>
           </div>
@@ -2098,7 +2098,7 @@ class AppController {
           </form>
 
           <div class="text-[10px] text-white/50 text-center flex items-center justify-center gap-2 flex-wrap">
-            <span>🔒 256-Bit Encrypted</span>
+            <span>💳 Cashfree Secured</span>
             <span>&bull;</span>
             <span>7-Day Money-Back Guarantee</span>
             <span>&bull;</span>
@@ -6641,13 +6641,13 @@ class AppController {
     // Force clear any legacy SW caches & register fresh versioned Service Worker
     if ('caches' in window) {
       caches.keys().then((keys) => {
-        keys.filter((k) => k !== 'sanatana360-cache-v169').forEach((k) => caches.delete(k));
+        keys.filter((k) => k !== 'sanatana360-cache-v169-1').forEach((k) => caches.delete(k));
       }).catch(() => {});
     }
 
     if ('serviceWorker' in navigator) {
       const registerSW = () => {
-        navigator.serviceWorker.register('/sw.js?v=169.0', { updateViaCache: 'none' }).then(reg => {
+        navigator.serviceWorker.register('/sw.js?v=169.1', { updateViaCache: 'none' }).then(reg => {
           reg.update().catch(() => {});
         }).catch(() => {});
       };

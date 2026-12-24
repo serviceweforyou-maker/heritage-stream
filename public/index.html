@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- ── ⚡ SILENT LEGACY SW CACHE PURGER (v169.0) ── -->
+  <!-- ── ⚡ SILENT LEGACY SW CACHE PURGER (v169.1) ── -->
   <script>
     (function(){
       try {
         if ('caches' in window) {
           caches.keys().then(function(ks){
-            ks.forEach(function(k){ if (k !== 'sanatana360-cache-v169') caches.delete(k); });
+            ks.forEach(function(k){ if (k !== 'sanatana360-cache-v169-1') caches.delete(k); });
           });
         }
         if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
           navigator.serviceWorker.getRegistrations().then(function(regs){
             regs.forEach(function(r){
               var url = (r.active && r.active.scriptURL) || (r.installing && r.installing.scriptURL) || '';
-              if (url && url.indexOf('v=169.0') === -1) r.unregister();
+              if (url && url.indexOf('v=169.1') === -1) r.unregister();
             });
           });
         }
@@ -511,12 +511,6 @@
     <!-- ── MOBILE DROPDOWN NAVIGATION DRAWER ── -->
     <div id="mobile-nav-menu" class="hidden lg:hidden border-t border-white/10 px-4 py-4 space-y-3 max-h-[82vh] overflow-y-auto shadow-2xl bg-[#060811]/98 backdrop-blur-xl">
 
-      <!-- Trust Badge on Mobile -->
-      <div class="flex items-center justify-between p-2.5 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-mono font-bold">
-        <span class="flex items-center gap-1.5"><span>🛡️</span> <span>100% RBI &amp; SSL Verified</span></span>
-        <span class="text-[10px] bg-emerald-500/20 px-2 py-0.5 rounded text-emerald-300 font-sans">TRUSTED</span>
-      </div>
-
       <!-- Mobile Kundali Remedy Card (₹21 Dakshina) -->
       <a href="kundali-remedy.html" class="p-3.5 rounded-2xl bg-gradient-to-r from-purple-950/70 via-purple-900/50 to-amber-950/50 border border-purple-500/50 flex items-center justify-between gap-3 shadow-lg block group">
         <div class="flex items-center gap-2.5 min-w-0">
@@ -664,10 +658,6 @@
         </div>
       </div>
       <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-        <!-- Trust Signal Badge (RBI & SSL Certified) - Cleanly situated with 0px overlap -->
-        <div class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10.5px] font-mono text-emerald-400 font-bold whitespace-nowrap" title="100% Secure RBI-Approved Cashfree & SSL 256-Bit Encryption">
-          <span>🛡️</span> <span>100% RBI &amp; SSL Verified</span>
-        </div>
         <!-- Live 24/7 AI Sevak Chat -->
         <button type="button" onclick="window.openAiSevakChat?.()" class="hidden md:inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-[10.5px] font-mono text-emerald-300 font-bold hover:bg-emerald-500/30 transition-all whitespace-nowrap cursor-pointer" title="Chat with 24/7 AI Sevak">
           <span>🤖</span> <span>AI Sevak: 24/7 Chat</span>
@@ -1050,7 +1040,7 @@
           </div>
 
           <div class="pt-1.5 border-t border-white/10 flex items-center justify-between text-[9.5px] font-mono text-white/55">
-            <span>🛡️ RBI Cashfree UPI</span>
+            <span>⚡ UPI &bull; Instant Unlock</span>
             <a href="divya-darshana.html" class="text-amber-300 hover:underline font-bold">🛕 40 Temples Live ➔</a>
           </div>
         </div>
@@ -1205,7 +1195,7 @@
 
       <!-- Trust Badges Bar -->
       <div class="mt-4 pt-3.5 border-t border-gold/20 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-xs text-white/60 font-mono">
-        <span class="flex items-center gap-1 text-gold">🛡️ 100% RBI Compliant Cashfree Gateway</span>
+        <span class="flex items-center gap-1 text-gold">💳 Cashfree UPI &amp; Cards</span>
         <span class="flex items-center gap-1 text-emerald-400">⚡ Instant Digital Activation</span>
         <span class="flex items-center gap-1 text-amber-300">🤖 24/7 Instant AI Sevak Support</span>
         <span class="flex items-center gap-1 text-white/70">✨ Cancel Anytime</span>
@@ -3025,8 +3015,8 @@
       <!-- Trust Security Strip -->
       <div class="mt-8 p-4 rounded-2xl bg-white/[0.03] border border-white/10 flex flex-wrap items-center justify-around gap-4 text-xs text-white/70">
         <div class="flex items-center gap-2">
-          <span class="text-emerald-400 text-base">🔒</span>
-          <span><strong>256-Bit SSL</strong> Encrypted &amp; Cashfree Secure</span>
+          <span class="text-emerald-400 text-base">💳</span>
+          <span><strong>Cashfree</strong> UPI, Cards &amp; NetBanking</span>
         </div>
         <div class="flex items-center gap-2">
           <span class="text-gold text-base">🛡️</span>
@@ -3219,7 +3209,7 @@
       <div class="text-center max-w-2xl mx-auto mb-10">
         <span class="text-[10px] font-bold text-gold uppercase tracking-widest block mb-2">Choose Your Sacred Dakshina Plan</span>
         <h2 class="text-3xl font-bold font-serif text-white mb-3">Instant Access Plans (₹21 &bull; ₹29 &bull; ₹39 &bull; ₹399)</h2>
-        <p class="text-sm text-white/60">100% RBI-Secured Cashfree UPI &bull; Instant Activation &bull; 7-Day Money-Back Guarantee.</p>
+        <p class="text-sm text-white/60">Cashfree UPI &amp; Cards &bull; Instant Activation &bull; 7-Day Money-Back Guarantee.</p>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
@@ -3464,7 +3454,7 @@
         <div class="flex items-center justify-center gap-3 sm:gap-4 text-[10px] font-mono">
           <span>🇮🇳 Billed in INR</span>
           <span>&bull;</span>
-          <span>🔒 256-Bit SSL</span>
+          <span>💳 UPI &amp; Cards</span>
           <span>&bull;</span>
           <a href="#pricing" class="text-gold hover:underline font-bold">Pass ₹399/Yr</a>
         </div>
@@ -5202,7 +5192,7 @@
   <script src="legal-map-helpers.js?v=166.0" defer></script>
   <script src="flipbook.js?v=143.0" defer></script>
   <script type="module" src="data.js?v=167.0"></script>
-  <script type="module" src="app-prod.js?v=169.0"></script>
+  <script type="module" src="app-prod.js?v=169.1"></script>
   <script src="seva-studio.js?v=168.0" defer></script>
   <script src="ai-sevak-chat.js?v=161.0" defer></script>
 </body>
