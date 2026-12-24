@@ -1188,8 +1188,14 @@
             localStorage.setItem('hs_subscribed', 'true');
             localStorage.setItem('hs_subscription_active', 'true');
             if (data.plan) localStorage.setItem('hs_sub_plan', data.plan);
+            if (data.durationDays) localStorage.setItem('hs_sub_duration_days', String(data.durationDays));
             if (data.orderId) localStorage.setItem('hs_order_id', data.orderId);
-            localStorage.setItem('hs_sub_timestamp', String(Date.now()));
+            if (data.subTimestamp) {
+              localStorage.setItem('hs_sub_timestamp', String(data.subTimestamp));
+              localStorage.setItem('hs_sub_date', new Date(data.subTimestamp).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' }));
+            } else if (!localStorage.getItem('hs_sub_timestamp')) {
+              localStorage.setItem('hs_sub_timestamp', String(Date.now()));
+            }
             localStorage.removeItem('hs_sub_expired');
             if (window.appInstance) {
               window.appInstance.isSubscribed = true;

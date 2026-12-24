@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- ── ⚡ SILENT LEGACY SW CACHE PURGER (v169.1) ── -->
+  <!-- ── ⚡ SILENT LEGACY SW CACHE PURGER (v169.2) ── -->
   <script>
     (function(){
       try {
         if ('caches' in window) {
           caches.keys().then(function(ks){
-            ks.forEach(function(k){ if (k !== 'sanatana360-cache-v169-1') caches.delete(k); });
+            ks.forEach(function(k){ if (k !== 'sanatana360-cache-v169-2') caches.delete(k); });
           });
         }
         if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
           navigator.serviceWorker.getRegistrations().then(function(regs){
             regs.forEach(function(r){
               var url = (r.active && r.active.scriptURL) || (r.installing && r.installing.scriptURL) || '';
-              if (url && url.indexOf('v=169.1') === -1) r.unregister();
+              if (url && url.indexOf('v=169.2') === -1) r.unregister();
             });
           });
         }
@@ -5188,11 +5188,11 @@
     </button>
   </div>
 
-  <script src="auth-helpers.js?v=166.0" defer></script>
+  <script src="auth-helpers.js?v=169.2" defer></script>
   <script src="legal-map-helpers.js?v=166.0" defer></script>
   <script src="flipbook.js?v=143.0" defer></script>
   <script type="module" src="data.js?v=167.0"></script>
-  <script type="module" src="app-prod.js?v=169.1"></script>
+  <script type="module" src="app-prod.js?v=169.2"></script>
   <script src="seva-studio.js?v=168.0" defer></script>
   <script src="ai-sevak-chat.js?v=161.0" defer></script>
 </body>

@@ -1339,13 +1339,24 @@ app.get('/api/validate-subscription', async (req, res) => {
 
   if (subscriber || order) {
     const amount = Number(subscriber ? subscriber.amount : (order ? order.amount : 0));
-    const isKundali21 = amount === 21 || order_id.includes('kundali');
+    const subTime = new Date(subscriber?.timestamp || order?.timestamp || Date.now()).getTime();
+    const isKundali21 = amount === 21 || order_id.includes('kundali_21');
+    const isCombo39 = amount === 39 || order_id.includes('kundali_39');
+    const isSeva30 = amount === 31 || amount === 41 || amount === 51;
     const isTrial = amount === 29 || order_id.includes('trial');
+    const totalDays = isKundali21 ? 7 : (isTrial || isCombo39 ? 7 : (isSeva30 ? 30 : 365));
+    const planLabel = isKundali21 ? '21-Day Remedy Kit (₹21)' : (isCombo39 ? '2027 Kundali + OTT Combo (₹39)' : (isSeva30 ? `Sacred Blessing Pass (₹${amount})` : (isTrial ? '7-Day Pass (₹29)' : 'Annual VIP Pass (₹399/yr)')));
+    const expiryTime = subTime + (totalDays * 24 * 60 * 60 * 1000);
+    const daysLeft = Math.max(0, Math.ceil((expiryTime - Date.now()) / (1000 * 60 * 60 * 24)));
     return res.json({
-      valid: true,
-      plan: isKundali21 ? '21-Day Remedy Kit (₹21)' : (isTrial ? '7-Day Pass (₹29)' : 'Annual VIP Pass (₹399/yr)'),
-      durationDays: isKundali21 ? 21 : (isTrial ? 7 : 365),
-      amount: amount || (isKundali21 ? 21 : (isTrial ? 29 : 399))
+      valid: daysLeft > 0,
+      plan: planLabel,
+      durationDays: totalDays,
+      daysLeft,
+      subTimestamp: subTime,
+      startDate: new Date(subTime).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+      endDate: new Date(expiryTime).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+      amount: amount || 29
     });
   }
 
@@ -1935,20 +1946,22 @@ app.all('/api/sync-user-payment', async (req, res) => {
             const cfData = await cfRes.json();
             if (cfData.order_status === 'PAID') {
               const paidAmount = Number(cfData.order_amount) || 29;
-              const isTrial = paidAmount === 29;
-              const planName = isTrial ? '7-Day Pass (₹29)' : 'Annual VIP Pass (₹399/yr)';
-              const now = Date.now();
+              const totalDays = (paidAmount === 21 || paidAmount === 29 || paidAmount === 39) ? 7 : ((paidAmount === 31 || paidAmount === 41 || paidAmount === 51) ? 30 : 365);
+              const planName = paidAmount === 21 ? '21-Day Remedy Kit (₹21)' : (paidAmount === 29 ? '7-Day Pass (₹29)' : (paidAmount === 39 ? '2027 Kundali + OTT Combo (₹39)' : ((paidAmount === 31 || paidAmount === 41 || paidAmount === 51) ? `Sacred Blessing Pass (₹${paidAmount})` : 'Annual VIP Pass (₹399/yr)')));
+              const subTime = cfData.created_at ? new Date(cfData.created_at).getTime() : Date.now();
+              const expiryTime = subTime + (totalDays * 24 * 60 * 60 * 1000);
+              const daysLeft = Math.max(0, Math.ceil((expiryTime - Date.now()) / (1000 * 60 * 60 * 24)));
 
               if (!matchedSubscriber) {
                 matchedSubscriber = {
-                  id: `sub_${now}`,
+                  id: `sub_${subTime}`,
                   name: cfData.customer_details?.customer_name || cleanName || 'Scholar',
                   email: cfData.customer_details?.customer_email || cleanEmail || '',
                   phone: cfData.customer_details?.customer_phone || cleanPhone || '',
                   orderId: targetOrderId,
                   paymentMethod: 'Cashfree Live PG',
                   amount: paidAmount,
-                  timestamp: new Date().toISOString()
+                  timestamp: new Date(subTime).toISOString()
                 };
                 db.subscribers.push(matchedSubscriber);
                 if (!db.stats) db.stats = { totalRevenue: 0, totalSubscribers: 0 };
@@ -1961,9 +1974,13 @@ app.all('/api/sync-user-payment', async (req, res) => {
 
               return res.json({
                 success: true,
-                isSubscribed: true,
+                isSubscribed: daysLeft > 0,
                 plan: planName,
-                daysLeft: isTrial ? 7 : 365,
+                durationDays: totalDays,
+                daysLeft,
+                subTimestamp: subTime,
+                startDate: new Date(subTime).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+                endDate: new Date(expiryTime).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
                 orderId: targetOrderId,
                 amount: paidAmount,
                 message: 'Payment verified and pass activated from Cashfree PG!'
@@ -1978,18 +1995,22 @@ app.all('/api/sync-user-payment', async (req, res) => {
 
     if (matchedSubscriber) {
       const amount = Number(matchedSubscriber.amount) || 29;
-      const isTrial = amount === 29 || (matchedSubscriber.orderId && matchedSubscriber.orderId.includes('trial'));
-      const planName = isTrial ? '7-Day Pass (₹29)' : 'Annual VIP Pass (₹399/yr)';
-      const totalDays = isTrial ? 7 : 365;
+      const isTrial = amount === 29 || amount === 39 || amount === 21 || (matchedSubscriber.orderId && matchedSubscriber.orderId.includes('trial'));
+      const totalDays = isTrial ? 7 : ((amount === 31 || amount === 41 || amount === 51) ? 30 : ((amount === 58) ? 14 : 365));
+      const planName = amount === 21 ? '21-Day Remedy Kit (₹21)' : (amount === 29 ? '7-Day Pass (₹29)' : (amount === 39 ? '2027 Kundali + OTT Combo (₹39)' : ((amount === 31 || amount === 41 || amount === 51) ? `Sacred Blessing Pass (₹${amount})` : (isTrial ? '7-Day Pass (₹29)' : 'Annual VIP Pass (₹399/yr)'))));
       const subTime = new Date(matchedSubscriber.timestamp || Date.now()).getTime();
       const expiryTime = subTime + (totalDays * 24 * 60 * 60 * 1000);
-      const daysLeft = Math.max(1, Math.ceil((expiryTime - Date.now()) / (1000 * 60 * 60 * 24)));
+      const daysLeft = Math.max(0, Math.ceil((expiryTime - Date.now()) / (1000 * 60 * 60 * 24)));
 
       return res.json({
         success: true,
-        isSubscribed: true,
+        isSubscribed: daysLeft > 0,
         plan: planName,
+        durationDays: totalDays,
         daysLeft: daysLeft,
+        subTimestamp: subTime,
+        startDate: new Date(subTime).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+        endDate: new Date(expiryTime).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
         orderId: matchedSubscriber.orderId || 'Verified Pass',
         amount: amount,
         customerName: matchedSubscriber.name,
@@ -2045,13 +2066,16 @@ app.post('/api/auth/google-login', async (req, res) => {
 
     const isSubscribed = !!subscriber || !!paidOrder || isDhruva;
     const now = Date.now();
-    const isTrialAmount = (subscriber && Number(subscriber.amount) === 29) || (paidOrder && Number(paidOrder.amount) === 29) || isDhruva;
-    const durationDays = isDhruva ? 14 : (isTrialAmount ? 7 : 365);
-    const planName = isTrialAmount ? '7-Day Pass (₹29)' : 'Annual VIP Pass (₹399/yr)';
+    const subAmt = Number(subscriber?.amount || paidOrder?.amount || (isDhruva ? 58 : 399));
+    const isTrialAmount = subAmt === 29 || subAmt === 39 || subAmt === 21 || isDhruva;
+    const durationDays = isDhruva ? 14 : ((subAmt === 29 || subAmt === 39 || subAmt === 21) ? 7 : ((subAmt === 31 || subAmt === 41 || subAmt === 51) ? 30 : 365));
+    const planName = isTrialAmount ? (subAmt === 39 ? '2027 Kundali + OTT Combo (₹39)' : '7-Day Pass (₹29)') : 'Annual VIP Pass (₹399/yr)';
     const verifiedOrderId = subscriber?.orderId || paidOrder?.orderId || (isDhruva ? `order_dhruva_${now}` : '');
+    const originalSubTime = new Date(subscriber?.timestamp || paidOrder?.timestamp || now).getTime();
 
     let user = db.users.find(u => (u.email || '').toLowerCase() === cleanEmail);
-    const trialExpiry = now + (durationDays * 24 * 60 * 60 * 1000);
+    const trialExpiry = originalSubTime + (durationDays * 24 * 60 * 60 * 1000);
+    const daysLeftCalc = Math.max(0, Math.ceil((trialExpiry - now) / (1000 * 60 * 60 * 24)));
 
     if (!user) {
       user = {
@@ -2114,7 +2138,11 @@ app.post('/api/auth/google-login', async (req, res) => {
       isSubscribed: isSubscribed,
       plan: isSubscribed ? planName : null,
       orderId: verifiedOrderId,
-      daysLeft: isSubscribed ? durationDays : 3
+      durationDays: isSubscribed ? durationDays : 3,
+      subTimestamp: isSubscribed ? originalSubTime : (user.registeredAt || now),
+      startDate: new Date(isSubscribed ? originalSubTime : (user.registeredAt || now)).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+      endDate: new Date(trialExpiry).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }),
+      daysLeft: isSubscribed ? daysLeftCalc : Math.max(0, Math.ceil(((user.trialExpiry || (now + 3 * 86400000)) - now) / 86400000))
     });
   } catch (err) {
     console.error('Error in /api/auth/google-login:', err);

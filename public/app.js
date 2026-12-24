@@ -152,38 +152,59 @@ export class DatabaseService {
     return this.normalizeData(raw);
   }
 
-    static getDaysRemaining() {
-    if (localStorage.getItem('hs_subscribed') !== 'true') return 0;
+  static getPlanDurationDays(planStr = '') {
+    const storedDays = parseInt(localStorage.getItem('hs_sub_duration_days') || '0', 10);
+    if (storedDays > 0 && !planStr) return storedDays;
+    const p = String(planStr || localStorage.getItem('hs_sub_plan') || '').toLowerCase();
+    if (!p && storedDays > 0) return storedDays;
+    if (p.includes('annual') || p.includes('399') || p.includes('365') || p.includes('year')) return 365;
+    if (p.includes('14') || p.includes('dhruva') || p.includes('58')) return 14;
+    if (p.includes('blessing') || p.includes('seva') || p.includes('31') || p.includes('41') || p.includes('51')) return 30;
+    if (p.includes('7-day') || p.includes('29') || p.includes('39') || p.includes('21') || p.includes('combo') || p.includes('trial')) return 7;
+    return storedDays > 0 ? storedDays : 365;
+  }
+
+  static getValidityWindow() {
     const now = Date.now();
-    let subTimestamp = parseInt(localStorage.getItem('hs_sub_timestamp') || '');
+    let subTimestamp = parseInt(localStorage.getItem('hs_sub_timestamp') || '0', 10);
     if (!subTimestamp) {
       subTimestamp = now;
       localStorage.setItem('hs_sub_timestamp', String(now));
     }
     const plan = localStorage.getItem('hs_sub_plan') || '';
-    const isTrialPass = plan.includes('7-Day') || plan.includes('29') || plan.includes('trial');
-    const totalDays = isTrialPass ? 7 : 365;
+    const totalDays = DatabaseService.getPlanDurationDays(plan);
     const expiryTime = subTimestamp + (totalDays * 24 * 60 * 60 * 1000);
     const msLeft = expiryTime - now;
-    return Math.max(0, Math.ceil(msLeft / (1000 * 60 * 60 * 24)));
+    const daysLeft = Math.max(0, Math.ceil(msLeft / (1000 * 60 * 60 * 24)));
+    const daysElapsed = Math.min(totalDays, Math.max(0, Math.floor((now - subTimestamp) / (1000 * 60 * 60 * 24))));
+    const pct = totalDays > 0 ? Math.round((daysLeft / totalDays) * 100) : 0;
+    const fmt = { day: 'numeric', month: 'short', year: 'numeric' };
+    return {
+      plan,
+      totalDays,
+      daysLeft,
+      daysElapsed,
+      pct,
+      subTimestamp,
+      expiryTime,
+      startDateStr: new Date(subTimestamp).toLocaleDateString('en-IN', fmt),
+      endDateStr: new Date(expiryTime).toLocaleDateString('en-IN', fmt)
+    };
+  }
+
+  static getDaysRemaining() {
+    if (localStorage.getItem('hs_subscribed') !== 'true') return 0;
+    return DatabaseService.getValidityWindow().daysLeft;
   }
 
   static isSubscribed() {
     if (localStorage.getItem('hs_subscribed') !== 'true') return false;
-    
-    // Plan-based automatic expiration check
-    const subTimestamp = parseInt(localStorage.getItem('hs_sub_timestamp') || '');
-    if (subTimestamp) {
-      const plan = localStorage.getItem('hs_sub_plan') || '';
-      const isTrialPass = plan.includes('7-Day') || plan.includes('29') || plan.includes('trial');
-      const totalDays = isTrialPass ? 7 : 365;
-      const expiryTime = subTimestamp + (totalDays * 24 * 60 * 60 * 1000);
-      if (Date.now() >= expiryTime) {
-        console.warn("⚠️ Subscription has expired. Automatically downgraded to Free Explorer group.");
-        localStorage.removeItem('hs_subscribed');
-        localStorage.setItem('hs_sub_expired', 'true');
-        return false;
-      }
+    const v = DatabaseService.getValidityWindow();
+    if (Date.now() >= v.expiryTime) {
+      console.warn("⚠️ Subscription has expired. Automatically downgraded to Free Explorer group.");
+      localStorage.removeItem('hs_subscribed');
+      localStorage.setItem('hs_sub_expired', 'true');
+      return false;
     }
     return true;
   }
@@ -209,10 +230,18 @@ export class DatabaseService {
           localStorage.setItem('hs_subscribed', 'true');
           localStorage.setItem('hs_subscription_active', 'true');
           if (data.plan) localStorage.setItem('hs_sub_plan', data.plan);
+          if (data.durationDays) localStorage.setItem('hs_sub_duration_days', String(data.durationDays));
           if (data.orderId) localStorage.setItem('hs_order_id', data.orderId);
+          // Always sync authoritative server payment start timestamp without resetting to Date.now()
+          if (data.subTimestamp) {
+            localStorage.setItem('hs_sub_timestamp', String(data.subTimestamp));
+            localStorage.setItem('hs_sub_date', new Date(data.subTimestamp).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' }));
+          }
           localStorage.removeItem('hs_sub_expired');
           if (window.appInstance) {
             window.appInstance.isSubscribed = true;
+            if (typeof window.appInstance.renderHeaderProfile === 'function') window.appInstance.renderHeaderProfile();
+            if (typeof window.appInstance.setupSubscriptionUI === 'function') window.appInstance.setupSubscriptionUI();
           }
         }
       }
@@ -428,14 +457,18 @@ window.syncUserPayment = async function(showToast = true) {
       const data = await res.json();
       if (data && data.isSubscribed) {
         const plan = data.plan || '7-Day Pass (₹29)';
-        const days = data.daysLeft || (plan.includes('29') || plan.includes('7-Day') ? 7 : 365);
-        const verifiedOrderId = data.orderId || ('order_' + Date.now());
+        const durationDays = data.durationDays || DatabaseService.getPlanDurationDays(plan);
+        const subTimestamp = data.subTimestamp || parseInt(localStorage.getItem('hs_sub_timestamp') || String(Date.now()), 10);
+        const days = typeof data.daysLeft === 'number' ? data.daysLeft : Math.max(0, Math.ceil((subTimestamp + durationDays * 86400000 - Date.now()) / 86400000));
+        const verifiedOrderId = data.orderId || ('order_' + subTimestamp);
 
         localStorage.setItem('hs_subscribed', 'true');
         localStorage.setItem('hs_subscription_active', 'true');
         localStorage.setItem('hs_sub_plan', plan);
+        localStorage.setItem('hs_sub_duration_days', String(durationDays));
         localStorage.setItem('hs_order_id', verifiedOrderId);
-        localStorage.setItem('hs_sub_timestamp', String(Date.now()));
+        localStorage.setItem('hs_sub_timestamp', String(subTimestamp));
+        localStorage.setItem('hs_sub_date', new Date(subTimestamp).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' }));
         localStorage.removeItem('hs_sub_expired');
 
         if (window.appInstance) {
@@ -2237,17 +2270,20 @@ class AppController {
       window.history.replaceState({ path: cleanUrl }, '', cleanUrl);
     }
 
-    const activatePassLocally = (planName, verifiedOrderId) => {
+    const activatePassLocally = (planName, verifiedOrderId, explicitDays = null) => {
       const savedName = localStorage.getItem('hs_user_name') || this.currentProfile || 'Scholar';
+      const now = Date.now();
+      const durationDays = explicitDays || DatabaseService.getPlanDurationDays(planName);
       this.isSubscribed = true;
       this.isLoggedIn = true;
       this.currentProfile = savedName;
       localStorage.setItem('hs_auth_logged_in', 'true');
       localStorage.setItem('hs_subscribed', 'true');
       localStorage.setItem('hs_subscribed_name', savedName);
-      localStorage.setItem('hs_order_id', verifiedOrderId || orderId || ('order_' + Date.now()));
-      localStorage.setItem('hs_sub_timestamp', String(Date.now()));
-      localStorage.setItem('hs_sub_date', new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' }));
+      localStorage.setItem('hs_order_id', verifiedOrderId || orderId || ('order_' + now));
+      localStorage.setItem('hs_sub_timestamp', String(now));
+      localStorage.setItem('hs_sub_duration_days', String(durationDays));
+      localStorage.setItem('hs_sub_date', new Date(now).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' }));
       localStorage.removeItem('hs_sub_expired');
       localStorage.removeItem('hs_pending_order_id');
       localStorage.setItem('hs_sub_plan', planName || '7-Day Pass (₹29)');
@@ -2601,26 +2637,27 @@ class AppController {
 
       if (dropdownSubCard) {
         if (trialInfo.isSubscribed) {
+          const v = DatabaseService.getValidityWindow();
           dropdownSubCard.className = "p-3 rounded-xl bg-gradient-to-r from-gold/15 to-emerald-500/15 border border-gold/40 mb-1";
           if (dropdownSubPill) {
             dropdownSubPill.className = "text-[8px] font-mono font-bold text-emerald-400 bg-emerald-500/20 px-1.5 py-0.5 rounded uppercase";
-            dropdownSubPill.textContent = "PRO ACTIVE";
+            dropdownSubPill.textContent = v.totalDays >= 365 ? "ANNUAL VIP" : (v.totalDays === 30 ? "MONTHLY PASS" : "PRO ACTIVE");
           }
           if (dropdownSubDays) {
             dropdownSubDays.className = "text-emerald-300 font-mono font-bold";
-            dropdownSubDays.textContent = trialInfo.daysLeft + " Days Left";
+            dropdownSubDays.textContent = `${v.daysLeft} of ${v.totalDays} Days Left`;
           }
           if (dropdownSubPercent) {
-            const currentPlan = localStorage.getItem('hs_sub_plan') || '7-Day Pass (₹29)';
-            const isTrialPass = currentPlan.includes('7-Day') || currentPlan.includes('29') || currentPlan.includes('trial');
-            const totalDays = isTrialPass ? 7 : 365;
-            const pct = Math.round((trialInfo.daysLeft / totalDays) * 100);
-            dropdownSubPercent.textContent = pct + "% left";
-            const subTimestamp = parseInt(localStorage.getItem('hs_sub_timestamp') || String(Date.now()));
-            const expiryDate = new Date(subTimestamp + (totalDays * 24 * 60 * 60 * 1000));
-            dropdownSubExpiry.textContent = "Expires: " + expiryDate.toLocaleDateString('en-IN', { month: 'short', day: 'numeric', year: 'numeric' });
+            dropdownSubPercent.textContent = v.pct + "% left";
+          }
+          if (dropdownSubExpiry) {
+            dropdownSubExpiry.innerHTML = `<span class="block mt-1 text-[9.5px] leading-snug text-white/80">📅 Start: <strong class="text-white">${v.startDateStr}</strong><br>🏁 End: <strong class="text-gold">${v.endDateStr}</strong></span>`;
           }
         } else if (trialInfo.isTrialActive) {
+          const regTs = parseInt(localStorage.getItem('hs_account_created_timestamp') || localStorage.getItem('hs_free_trial_start') || String(Date.now()), 10);
+          const trialEndTs = regTs + (3 * 24 * 60 * 60 * 1000);
+          const tStartStr = new Date(regTs).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+          const tEndStr = new Date(trialEndTs).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
           dropdownSubCard.className = "p-3 rounded-xl bg-gradient-to-r from-gold/20 via-amber-500/15 to-transparent border border-gold/40 mb-1";
           if (dropdownSubPill) {
             dropdownSubPill.className = "text-[8px] font-mono font-bold text-amber-300 bg-amber-500/25 px-1.5 py-0.5 rounded uppercase";
@@ -2631,7 +2668,7 @@ class AppController {
             dropdownSubDays.textContent = "Day " + trialInfo.dayNumber + " of " + trialInfo.totalTrialDays;
           }
           if (dropdownSubPercent) dropdownSubPercent.textContent = trialInfo.trialDaysLeft + "d left";
-          if (dropdownSubExpiry) dropdownSubExpiry.textContent = "Upgrade to unlock uninterrupted 365-day access";
+          if (dropdownSubExpiry) dropdownSubExpiry.innerHTML = `<span class="block mt-1 text-[9.5px] leading-snug text-white/80">📅 Start: <strong class="text-white">${tStartStr}</strong> &bull; 🏁 End: <strong class="text-amber-300">${tEndStr}</strong></span>`;
         } else {
           dropdownSubCard.className = "p-3 rounded-xl bg-[#141826] border border-white/10 mb-1";
           if (dropdownSubPill) {
@@ -2836,27 +2873,18 @@ class AppController {
       const planCard = document.getElementById('plan-details-card');
       if (planCard) {
         if (trialInfo.isSubscribed) {
-          const now = Date.now();
-          let subTimestamp = parseInt(localStorage.getItem('hs_sub_timestamp') || '');
-          if (!subTimestamp) {
-            subTimestamp = now;
-            localStorage.setItem('hs_sub_timestamp', String(now));
-          }
-
-          const currentPlan = localStorage.getItem('hs_sub_plan') || '7-Day Pass (₹29)';
-          const isTrialPass = currentPlan.includes('7-Day') || currentPlan.includes('29') || currentPlan.includes('trial');
-          const totalDays = isTrialPass ? 7 : 365;
-          const planTitle = isTrialPass ? '⚡ 7-Day All-Access Pass' : '👑 Annual VIP Pass';
-          const planPrice = isTrialPass ? '₹29 Total (7 Days Unlimited VIP Access)' : '₹399 / Year (365 Days Unrestricted Access)';
-          const badgeText = isTrialPass ? '7-DAY PASS ACTIVE' : 'ANNUAL VIP ACTIVE';
-
-          const expiryTime = subTimestamp + (totalDays * 24 * 60 * 60 * 1000);
-          const msLeft = expiryTime - now;
-          const daysLeft = Math.max(0, Math.ceil(msLeft / (1000 * 60 * 60 * 24)));
+          const v = DatabaseService.getValidityWindow();
+          const currentPlan = v.plan || '7-Day Pass (₹29)';
+          const totalDays = v.totalDays;
+          const daysLeft = v.daysLeft;
           const daysPassed = Math.min(totalDays, Math.max(0, totalDays - daysLeft));
-          const progressPercent = Math.round((daysLeft / totalDays) * 100);
-          const startDateStr = new Date(subTimestamp).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' });
-          const endDateStr = new Date(expiryTime).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' });
+          const progressPercent = v.pct;
+          const startDateStr = v.startDateStr;
+          const endDateStr = v.endDateStr;
+
+          const planTitle = totalDays >= 365 ? '👑 Annual VIP Pass' : (currentPlan.includes('Combo') || currentPlan.includes('39') ? '🌟 2027 Kundali + OTT Combo' : (totalDays === 30 ? '🪔 Sacred Blessing Pass' : '⚡ 7-Day All-Access Pass'));
+          const planPrice = totalDays >= 365 ? '₹399 / Year (365 Days Unrestricted Access)' : (currentPlan.includes('Combo') ? '₹39 Combo (Report + 7-Day OTT)' : (totalDays === 30 ? currentPlan : '₹29 Total (7 Days Unlimited VIP Access)'));
+          const badgeText = totalDays >= 365 ? 'ANNUAL VIP ACTIVE' : (totalDays === 30 ? 'MONTHLY PASS ACTIVE' : '7-DAY PASS ACTIVE');
 
           planCard.innerHTML = `
             <div class="flex items-center justify-between border-b border-gold/20 pb-3">
@@ -2944,6 +2972,7 @@ class AppController {
         } else if (trialInfo.isTrialActive) {
           const regTimestamp = parseInt(localStorage.getItem('hs_account_created_timestamp') || localStorage.getItem('hs_free_trial_start') || String(Date.now()));
           const trialExpiry = regTimestamp + (3 * 24 * 60 * 60 * 1000);
+          const trialStartStr = new Date(regTimestamp).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' });
           const trialEndStr = new Date(trialExpiry).toLocaleDateString('en-IN', { year: 'numeric', month: 'short', day: 'numeric' });
 
           planCard.innerHTML = `
@@ -2956,7 +2985,6 @@ class AppController {
           <span>⚡ Sync Payment</span>
         </button>
         <span class="text-xs font-mono font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/40 flex items-center gap-1">
-                <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-ping"></span>
                 <span>TRIAL ACTIVE</span>
               </span>
             </div>
@@ -2968,8 +2996,18 @@ class AppController {
                   <span class="text-base font-extrabold text-white font-mono">Day ${trialInfo.dayNumber} of 3 (${trialInfo.trialDaysLeft}d left)</span>
                 </div>
                 <div class="text-right">
-                  <span class="text-[9px] text-amber-300 uppercase font-mono font-bold block">Trial Expiry</span>
+                  <span class="text-[9px] text-amber-300 uppercase font-mono font-bold block">Expiry</span>
                   <span class="text-xs font-bold text-white/90 font-mono">${trialEndStr}</span>
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-1 border-t border-white/10">
+                <div class="bg-[#0c0e17] p-2.5 rounded-xl border border-white/10">
+                  <span class="text-[9px] text-white/50 uppercase tracking-wider font-mono block">📅 Start Date</span>
+                  <span class="text-xs font-bold text-white font-mono">${trialStartStr}</span>
+                </div>
+                <div class="bg-[#0c0e17] p-2.5 rounded-xl border border-amber-400/30">
+                  <span class="text-[9px] text-amber-300/80 uppercase tracking-wider font-mono block">🏁 End Date (Expiry)</span>
+                  <span class="text-xs font-bold text-amber-300 font-mono">${trialEndStr}</span>
                 </div>
               </div>
               <div class="w-full h-2 bg-[#0c0e17] rounded-full overflow-hidden border border-white/10">
@@ -6641,13 +6679,13 @@ class AppController {
     // Force clear any legacy SW caches & register fresh versioned Service Worker
     if ('caches' in window) {
       caches.keys().then((keys) => {
-        keys.filter((k) => k !== 'sanatana360-cache-v169-1').forEach((k) => caches.delete(k));
+        keys.filter((k) => k !== 'sanatana360-cache-v169-2').forEach((k) => caches.delete(k));
       }).catch(() => {});
     }
 
     if ('serviceWorker' in navigator) {
       const registerSW = () => {
-        navigator.serviceWorker.register('/sw.js?v=169.1', { updateViaCache: 'none' }).then(reg => {
+        navigator.serviceWorker.register('/sw.js?v=169.2', { updateViaCache: 'none' }).then(reg => {
           reg.update().catch(() => {});
         }).catch(() => {});
       };
