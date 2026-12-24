@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- ── ⚡ SILENT LEGACY SW CACHE PURGER (v168.0) ── -->
+  <!-- ── ⚡ SILENT LEGACY SW CACHE PURGER (v169.0) ── -->
   <script>
     (function(){
       try {
         if ('caches' in window) {
           caches.keys().then(function(ks){
-            ks.forEach(function(k){ if (k !== 'sanatana360-cache-v168') caches.delete(k); });
+            ks.forEach(function(k){ if (k !== 'sanatana360-cache-v169') caches.delete(k); });
           });
         }
         if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
           navigator.serviceWorker.getRegistrations().then(function(regs){
             regs.forEach(function(r){
               var url = (r.active && r.active.scriptURL) || (r.installing && r.installing.scriptURL) || '';
-              if (url && url.indexOf('v=168.0') === -1) r.unregister();
+              if (url && url.indexOf('v=169.0') === -1) r.unregister();
             });
           });
         }
@@ -258,8 +258,8 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="tailwind-built.css?v=168.0">
-  <link rel="stylesheet" href="styles.css?v=168.0">
+  <link rel="stylesheet" href="tailwind-built.css?v=169.0">
+  <link rel="stylesheet" href="styles.css?v=169.0">
   <link rel="stylesheet" href="flipbook.css?v=143.0" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300..800&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300..800&display=swap"></noscript>
@@ -445,7 +445,7 @@
         </button>
 
         <!-- VIP Pass CTA Button (High-Converting ₹29 - Prominently Displayed on ALL Devices) -->
-        <button id="header-get-pass-btn" onclick="window.openPaymentModal ? window.openPaymentModal('trial') : (window.appInstance && window.appInstance.openPaymentModal('trial'))" class="h-8 sm:h-8.5 inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1 rounded-full bg-gradient-to-r from-gold via-amber-400 to-yellow-500 hover:from-gold/90 hover:to-amber-500 text-black font-extrabold text-[11px] sm:text-xs uppercase tracking-wide transition-all duration-300 shadow-lg shadow-gold/30 hover:scale-105 active:scale-95 cursor-pointer flex-shrink-0 whitespace-nowrap animate-pulse" title="Get Sanatana360 7-Day All-Access Pass for ₹29">
+        <button id="header-get-pass-btn" onclick="window.openPaymentModal ? window.openPaymentModal('trial') : (window.appInstance && window.appInstance.openPaymentModal('trial'))" class="h-8 sm:h-8.5 inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1 rounded-full bg-gradient-to-r from-gold via-amber-400 to-yellow-500 hover:from-gold/90 hover:to-amber-500 text-black font-extrabold text-[11px] sm:text-xs uppercase tracking-wide transition-all duration-300 shadow-lg shadow-gold/25 hover:scale-105 active:scale-95 cursor-pointer flex-shrink-0 whitespace-nowrap" title="Get Sanatana360 7-Day All-Access Pass for ₹29">
           <span>⚡</span>
           <span class="font-black">VIP Pass</span>
           <span class="text-[9.5px] sm:text-[10px] font-mono font-black bg-black text-gold px-1 sm:px-1.5 py-0.2 rounded-full">₹29</span>
@@ -684,53 +684,120 @@
     <!-- Content injected dynamically via app.js -->
   </section>
 
-  <!-- ── ⚡ 6-APP QUICK LAUNCHER DOCK (Instant 1-Tap Access) ── -->
-  <section id="quick-launcher-dock" class="max-w-7xl mx-auto px-3 sm:px-6 pt-4 pb-2 space-y-3">
-    <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3.5 text-center">
+  <!-- ── 🎯 START HERE: 4-PATH USER INTENT ORGANIZER (Simple, Beautiful, Guided) ── -->
+  <section id="start-here-navigator" class="max-w-7xl mx-auto px-3 sm:px-6 pt-5 pb-2 space-y-4">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <div>
+        <span class="text-[10px] font-mono font-bold uppercase tracking-[0.22em] text-gold block">Step-by-Step Guide &bull; Easy Start</span>
+        <h2 class="text-lg sm:text-2xl font-black font-serif text-white leading-tight">
+          What Do You Need Today? <span class="text-gradient-gold">Pick Your Path</span>
+        </h2>
+      </div>
+      <div class="flex items-center gap-2 text-[11px] font-mono text-white/60">
+        <span>🛡️ 100% Authentic Vedic Hub</span>
+        <span>&bull;</span>
+        <button type="button" onclick="window.openAiSevakChat?.()" class="text-emerald-300 hover:text-emerald-200 underline font-bold cursor-pointer">Ask AI Guide Free ➔</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+      <!-- Path 1: Watch & Listen OTT -->
+      <a href="#library" class="start-path-card rounded-2xl p-4 flex items-start gap-3 group">
+        <div class="w-11 h-11 rounded-xl bg-amber-500/15 border border-gold/40 flex items-center justify-center text-2xl flex-shrink-0">🎬</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs font-black font-serif text-white group-hover:text-gold transition-colors">1. Watch Heritage OTT</span>
+          </div>
+          <p class="text-[11px] text-white/65 mt-0.5 leading-snug">260+ Epics, New Monthly Releases, Kids Stories &amp; Audiobooks.</p>
+          <span class="text-[10px] font-mono text-amber-300 font-bold block mt-1.5">Browse 260+ Sagas ➔</span>
+        </div>
+      </a>
+
+      <!-- Path 2: Solve Life Dilemma / Kundali -->
+      <a href="#ram-shalaka-sanctum" class="start-path-card rounded-2xl p-4 flex items-start gap-3 group">
+        <div class="w-11 h-11 rounded-xl bg-purple-500/15 border border-purple-400/40 flex items-center justify-center text-2xl flex-shrink-0">🔮</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs font-black font-serif text-amber-200 group-hover:text-gold transition-colors">2. Solve Problem &amp; Kundali</span>
+          </div>
+          <p class="text-[11px] text-white/65 mt-0.5 leading-snug">Free Sri Ram Shalaka Answer, Akhand Diya &amp; ₹21–₹39 Remedy Kits.</p>
+          <span class="text-[10px] font-mono text-purple-300 font-bold block mt-1.5">Try Oracle Free ➔</span>
+        </div>
+      </a>
+
+      <!-- Path 3: Bless Parents / Family / Shop -->
+      <a href="#emotional-seva-studio" class="start-path-card rounded-2xl p-4 flex items-start gap-3 group">
+        <div class="w-11 h-11 rounded-xl bg-pink-500/15 border border-pink-400/40 flex items-center justify-center text-2xl flex-shrink-0">🙏</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs font-black font-serif text-pink-200 group-hover:text-gold transition-colors">3. Bless Parents / Shop Card</span>
+          </div>
+          <p class="text-[11px] text-white/65 mt-0.5 leading-snug">Create instant HD Gold Blessing Card for Parents, Pitru, Exam or Shop.</p>
+          <span class="text-[10px] font-mono text-pink-300 font-bold block mt-1.5">Create Free Preview ➔</span>
+        </div>
+      </a>
+
+      <!-- Path 4: Live Shrines & Sister Portals -->
+      <a href="#sanatana360-ecosystem" class="start-path-card rounded-2xl p-4 flex items-start gap-3 group">
+        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center text-2xl flex-shrink-0">🛕</div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-xs font-black font-serif text-emerald-200 group-hover:text-gold transition-colors">4. Temples, Gita &amp; Kids</span>
+          </div>
+          <p class="text-[11px] text-white/65 mt-0.5 leading-snug">40+ Live Shrines, 108 Japa Mala, Vedic Math &amp; Gita/Ramayana Portals.</p>
+          <span class="text-[10px] font-mono text-emerald-300 font-bold block mt-1.5">Open Tools &amp; Portals ➔</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ── ⚡ 6-APP QUICK LAUNCHER DOCK (Refined Glass Icons) ── -->
+  <section id="quick-launcher-dock" class="max-w-7xl mx-auto px-3 sm:px-6 pt-2 pb-1">
+    <div class="grid grid-cols-3 sm:grid-cols-6 gap-2 sm:gap-3 text-center">
       
       <!-- App 1: Vedic AI Pandit & Kundali Remedy -->
-      <a href="kundali-remedy.html#ai-pandit-section" class="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-b from-[#241335] via-[#1a0e29] to-[#0d0f1a] border-2 border-purple-500/60 hover:border-amber-400 hover:scale-105 transition-all shadow-xl shadow-purple-500/20 group flex flex-col items-center justify-center">
-        <span class="text-2xl sm:text-3xl mb-1 group-hover:scale-110 transition-transform">🕉️</span>
-        <span class="text-[11px] sm:text-xs font-bold text-amber-200 group-hover:text-amber-300 transition-colors leading-tight block">AI Pandit Ji</span>
-        <span class="text-[9px] font-mono font-bold text-amber-400 bg-amber-500/20 px-1.5 py-0.2 rounded mt-1">Ask Free &bull; ₹21</span>
+      <a href="kundali-remedy.html#ai-pandit-section" class="start-path-card p-2.5 sm:p-3 rounded-2xl group flex flex-col items-center justify-center">
+        <span class="text-xl sm:text-2xl mb-1 group-hover:scale-110 transition-transform">🕉️</span>
+        <span class="text-[11px] font-bold text-amber-200 group-hover:text-gold transition-colors leading-tight block">AI Pandit Ji</span>
+        <span class="text-[9px] font-mono text-amber-300/80 mt-0.5">Free &bull; ₹21 Kit</span>
       </a>
 
       <!-- App 2: Live Shrines & Aarti -->
-      <a href="divya-darshana.html" class="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-b from-[#1f1214] to-[#0d0f1a] border border-red-500/50 hover:border-gold hover:scale-105 transition-all shadow-lg shadow-red-500/10 group flex flex-col items-center justify-center">
-        <span class="text-2xl sm:text-3xl mb-1 group-hover:scale-110 transition-transform relative">
+      <a href="divya-darshana.html" class="start-path-card p-2.5 sm:p-3 rounded-2xl group flex flex-col items-center justify-center">
+        <span class="text-xl sm:text-2xl mb-1 group-hover:scale-110 transition-transform relative">
           🛕
-          <span class="absolute -top-1 -right-1 w-2 h-2 rounded-full bg-red-500 animate-ping"></span>
+          <span class="absolute -top-0.5 -right-1 w-2 h-2 rounded-full bg-red-500"></span>
         </span>
-        <span class="text-[11px] sm:text-xs font-bold text-white group-hover:text-gold transition-colors leading-tight block">Live 40+ Shrines</span>
-        <span class="text-[9px] font-mono font-bold text-red-400 bg-red-500/15 px-1.5 py-0.2 rounded mt-1">24/7 Darshan</span>
+        <span class="text-[11px] font-bold text-white group-hover:text-gold transition-colors leading-tight block">Live 40+ Shrines</span>
+        <span class="text-[9px] font-mono text-red-300/85 mt-0.5">24/7 Darshan</span>
       </a>
 
       <!-- App 3: Geeta AI Dilemma Solver -->
-      <a href="geeta-ai.html" class="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-b from-[#181824] to-[#0d0f1a] border border-amber-500/40 hover:border-amber-300 hover:scale-105 transition-all shadow-lg shadow-amber-500/10 group flex flex-col items-center justify-center">
-        <span class="text-2xl sm:text-3xl mb-1 group-hover:scale-110 transition-transform">📜</span>
-        <span class="text-[11px] sm:text-xs font-bold text-white group-hover:text-amber-300 transition-colors leading-tight block">Geeta AI Guru</span>
-        <span class="text-[9px] font-mono font-bold text-amber-300 bg-amber-500/15 px-1.5 py-0.2 rounded mt-1">Life Solutions</span>
+      <a href="geeta-ai.html" class="start-path-card p-2.5 sm:p-3 rounded-2xl group flex flex-col items-center justify-center">
+        <span class="text-xl sm:text-2xl mb-1 group-hover:scale-110 transition-transform">📜</span>
+        <span class="text-[11px] font-bold text-white group-hover:text-amber-300 transition-colors leading-tight block">Geeta AI Guru</span>
+        <span class="text-[9px] font-mono text-amber-300/80 mt-0.5">Life Solutions</span>
       </a>
 
       <!-- App 4: Digital 108 Japa Mala -->
-      <a href="japa-mala.html" class="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-b from-[#141b24] to-[#0d0f1a] border border-gold/40 hover:border-gold hover:scale-105 transition-all shadow-lg shadow-gold/10 group flex flex-col items-center justify-center">
-        <span class="text-2xl sm:text-3xl mb-1 group-hover:scale-110 transition-transform">📿</span>
-        <span class="text-[11px] sm:text-xs font-bold text-white group-hover:text-gold transition-colors leading-tight block">108 Japa Mala</span>
-        <span class="text-[9px] font-mono font-bold text-gold bg-gold/15 px-1.5 py-0.2 rounded mt-1">Haptic Beads</span>
+      <a href="japa-mala.html" class="start-path-card p-2.5 sm:p-3 rounded-2xl group flex flex-col items-center justify-center">
+        <span class="text-xl sm:text-2xl mb-1 group-hover:scale-110 transition-transform">📿</span>
+        <span class="text-[11px] font-bold text-white group-hover:text-gold transition-colors leading-tight block">108 Japa Mala</span>
+        <span class="text-[9px] font-mono text-gold/80 mt-0.5">Haptic Beads</span>
       </a>
 
       <!-- App 5: Kids Gurukula & Math -->
-      <a href="vedic-math.html" class="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-b from-[#0f1d18] to-[#0d0f1a] border border-emerald-500/40 hover:border-emerald-300 hover:scale-105 transition-all shadow-lg shadow-emerald-500/10 group flex flex-col items-center justify-center">
-        <span class="text-2xl sm:text-3xl mb-1 group-hover:scale-110 transition-transform">🧒</span>
-        <span class="text-[11px] sm:text-xs font-bold text-white group-hover:text-emerald-300 transition-colors leading-tight block">Kids Gurukula</span>
-        <span class="text-[9px] font-mono font-bold text-emerald-400 bg-emerald-500/15 px-1.5 py-0.2 rounded mt-1">Speed Math</span>
+      <a href="vedic-math.html" class="start-path-card p-2.5 sm:p-3 rounded-2xl group flex flex-col items-center justify-center">
+        <span class="text-xl sm:text-2xl mb-1 group-hover:scale-110 transition-transform">🧒</span>
+        <span class="text-[11px] font-bold text-white group-hover:text-emerald-300 transition-colors leading-tight block">Kids Gurukula</span>
+        <span class="text-[9px] font-mono text-emerald-300/80 mt-0.5">Speed Math</span>
       </a>
 
       <!-- App 6: Ayurveda & Sacred Sleep -->
-      <a href="mudra-therapy.html" class="p-2.5 sm:p-3 rounded-2xl bg-gradient-to-b from-[#181524] to-[#0d0f1a] border border-blue-500/40 hover:border-blue-300 hover:scale-105 transition-all shadow-lg shadow-blue-500/10 group flex flex-col items-center justify-center">
-        <span class="text-2xl sm:text-3xl mb-1 group-hover:scale-110 transition-transform">🧘</span>
-        <span class="text-[11px] sm:text-xs font-bold text-white group-hover:text-blue-300 transition-colors leading-tight block">Ayurveda &amp; Sleep</span>
-        <span class="text-[9px] font-mono font-bold text-blue-300 bg-blue-500/15 px-1.5 py-0.2 rounded mt-1">432Hz Healing</span>
+      <a href="mudra-therapy.html" class="start-path-card p-2.5 sm:p-3 rounded-2xl group flex flex-col items-center justify-center">
+        <span class="text-xl sm:text-2xl mb-1 group-hover:scale-110 transition-transform">🧘</span>
+        <span class="text-[11px] font-bold text-white group-hover:text-blue-300 transition-colors leading-tight block">Ayurveda &amp; Sleep</span>
+        <span class="text-[9px] font-mono text-blue-300/80 mt-0.5">432Hz Healing</span>
       </a>
 
     </div>
@@ -1054,7 +1121,7 @@
 
   <!-- Main Container -->
   
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-16 space-y-12 md:space-y-24 w-full">
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6 md:py-10 space-y-10 md:space-y-14 w-full">
 
 
 
@@ -1108,7 +1175,7 @@
       <div class="absolute -top-16 -right-16 w-64 h-64 bg-gold/15 rounded-full blur-3xl pointer-events-none"></div>
       <div class="flex flex-col lg:flex-row items-center justify-between gap-5 relative z-10">
         <div class="flex items-start sm:items-center gap-4 text-left">
-          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-gold/30 via-amber-500/20 to-transparent border border-gold flex items-center justify-center text-3xl sm:text-4xl shadow-lg shadow-gold/25 flex-shrink-0 animate-bounce">
+          <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-gold/30 via-amber-500/20 to-transparent border border-gold flex items-center justify-center text-3xl sm:text-4xl shadow-lg shadow-gold/25 flex-shrink-0">
             ⚡
           </div>
           <div class="space-y-1">
@@ -5135,7 +5202,7 @@
   <script src="legal-map-helpers.js?v=166.0" defer></script>
   <script src="flipbook.js?v=143.0" defer></script>
   <script type="module" src="data.js?v=167.0"></script>
-  <script type="module" src="app-prod.js?v=168.0"></script>
+  <script type="module" src="app-prod.js?v=169.0"></script>
   <script src="seva-studio.js?v=168.0" defer></script>
   <script src="ai-sevak-chat.js?v=161.0" defer></script>
 </body>
