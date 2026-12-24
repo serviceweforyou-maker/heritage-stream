@@ -1114,6 +1114,8 @@ app.post('/api/create-cashfree-order', async (req, res) => {
     orderAmount = Number(req.body.amount.toFixed(2));
   } else if (req.body.plan === 'kundali_21') {
     orderAmount = 21.00;
+  } else if (req.body.plan === 'kundali_39') {
+    orderAmount = 39.00;
   } else if (req.body.plan === 'trial' || req.body.amount === 29) {
     orderAmount = 29.00;
   } else if (req.body.plan === 'annual') {
@@ -1134,7 +1136,7 @@ app.post('/api/create-cashfree-order', async (req, res) => {
       return_url: returnUrl,
       notify_url: `${publicBaseUrl}/api/cashfree-webhook`
     },
-    order_note: req.body.order_note || (orderAmount === 21 ? "Vedic Kundali & Graha Remedy" : "Sanatana360 Pass")
+    order_note: req.body.order_note || (orderAmount === 21 ? "Vedic Kundali & Graha Remedy" : (orderAmount === 39 ? "2027 Kundali Report + 7-Day VIP Combo" : "Sanatana360 Pass"))
   };
 
   try {

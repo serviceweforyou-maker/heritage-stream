@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- ── ⚡ SILENT LEGACY SW CACHE PURGER (v167.0) ── -->
+  <!-- ── ⚡ SILENT LEGACY SW CACHE PURGER (v167.1) ── -->
   <script>
     (function(){
       try {
         if ('caches' in window) {
           caches.keys().then(function(ks){
-            ks.forEach(function(k){ if (k !== 'sanatana360-cache-v167') caches.delete(k); });
+            ks.forEach(function(k){ if (k !== 'sanatana360-cache-v167-1') caches.delete(k); });
           });
         }
         if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
           navigator.serviceWorker.getRegistrations().then(function(regs){
             regs.forEach(function(r){
               var url = (r.active && r.active.scriptURL) || (r.installing && r.installing.scriptURL) || '';
-              if (url && url.indexOf('v=167.0') === -1) r.unregister();
+              if (url && url.indexOf('v=167.1') === -1) r.unregister();
             });
           });
         }
@@ -258,8 +258,8 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="tailwind-built.css?v=167.0">
-  <link rel="stylesheet" href="styles.css?v=167.0">
+  <link rel="stylesheet" href="tailwind-built.css?v=167.1">
+  <link rel="stylesheet" href="styles.css?v=167.1">
   <link rel="stylesheet" href="flipbook.css?v=143.0" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300..800&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300..800&display=swap"></noscript>
@@ -955,6 +955,14 @@
                 <span class="text-[9.5px] text-white/65 block truncate">260+ Epics &amp; 40+ Live Temples</span>
               </div>
               <span class="px-2 py-1 rounded-lg bg-gold text-black font-black text-[11px] font-mono flex-shrink-0 group-hover:scale-105 transition-transform">₹29 ➔</span>
+            </button>
+
+            <button type="button" onclick="document.getElementById('sacred-39-seva')?.scrollIntoView({ behavior: 'smooth', block: 'center' })" class="w-full text-left p-2.5 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 border border-orange-400/60 transition-all cursor-pointer group flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <span class="text-[11px] font-black text-orange-200 block truncate">🌟 2027 Kundali + Pooja + OTT</span>
+                <span class="text-[9.5px] text-white/65 block truncate">Full Year Report + 7-Day VIP Combo</span>
+              </div>
+              <span class="px-2 py-1 rounded-lg bg-gradient-to-r from-orange-400 to-amber-400 text-black font-black text-[11px] font-mono flex-shrink-0 group-hover:scale-105 transition-transform">₹39 ➔</span>
             </button>
 
             <button type="button" onclick="window.openAiSevakChat?.()" class="w-full text-left p-2.5 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/50 transition-all cursor-pointer group flex items-center justify-between gap-2">
@@ -2961,72 +2969,181 @@
 
     </section>
 
-    <section id="pricing" class="scroll-mt-24 max-w-5xl mx-auto my-16 px-4">
+    <!-- ── 🌟 EMBEDDED HIGH-CONVERSION ₹39 SERVICE: 2027 KUNDALI + SANKALPA POOJA + OTT COMBO ── -->
+    <section id="sacred-39-seva" class="scroll-mt-24 max-w-5xl mx-auto my-12 px-4">
+      <div class="rounded-3xl bg-gradient-to-br from-[#1b120b] via-[#131020] to-[#0a0c15] border-2 border-orange-400/70 p-5 sm:p-7 shadow-2xl shadow-orange-500/15 relative overflow-hidden">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 border-b border-orange-400/20 pb-4 mb-5">
+          <div class="space-y-1">
+            <span class="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-orange-500/20 border border-orange-400/50 text-orange-200 text-[10px] font-mono font-black uppercase tracking-wider">
+              <span>🌟 MOST LOVED COMBO</span>
+              <span>&bull;</span>
+              <span>JUST ₹39 UPI</span>
+            </span>
+            <h2 class="text-xl sm:text-2xl font-black font-serif text-white">
+              Personal 2027 Janam Kundali + Sankalpa Diya + <span class="text-gold">7-Day Full OTT Pass</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-white/75">
+              Check your <strong class="text-amber-300">Free 2027 Rashi &amp; Graha Alert Preview</strong> below, then unlock your full 12-Month Report + Sankalpa Pooja Blessing + Full Streaming Pass for only <strong class="text-amber-300 font-mono">₹39</strong>.
+            </p>
+          </div>
+          <div class="flex-shrink-0 text-left md:text-right">
+            <span class="text-3xl font-black font-mono text-gold block leading-none">₹39</span>
+            <span class="text-[10px] font-mono text-emerald-400 font-bold">Worth ₹598 &bull; Save 93%</span>
+          </div>
+        </div>
+
+        <!-- Interactive 15-Second Preview Generator -->
+        <form id="kundali-39-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 items-end">
+          <div>
+            <label class="text-[10px] font-mono font-bold text-white/70 uppercase block mb-1">Your Name / Family</label>
+            <input type="text" id="k39-name" placeholder="e.g. Rajesh Kumar" class="w-full bg-[#090b12] border border-white/15 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+          </div>
+          <div>
+            <label class="text-[10px] font-mono font-bold text-white/70 uppercase block mb-1">Moon Rashi (Zodiac)</label>
+            <select id="k39-rashi" class="w-full bg-[#090b12] border border-white/15 focus:border-amber-400 rounded-xl px-3 py-2 text-xs text-white focus:outline-none">
+              <option value="Mesha">Mesha (Aries)</option>
+              <option value="Vrishabha">Vrishabha (Taurus)</option>
+              <option value="Mithuna">Mithuna (Gemini)</option>
+              <option value="Karka">Karka (Cancer)</option>
+              <option value="Simha">Simha (Leo)</option>
+              <option value="Kanya">Kanya (Virgo)</option>
+              <option value="Tula">Tula (Libra)</option>
+              <option value="Vrishchika">Vrishchika (Scorpio)</option>
+              <option value="Dhanu">Dhanu (Sagittarius)</option>
+              <option value="Makara">Makara (Capricorn)</option>
+              <option value="Kumbha">Kumbha (Aquarius)</option>
+              <option value="Meena">Meena (Pisces)</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-[10px] font-mono font-bold text-white/70 uppercase block mb-1">Date of Birth &amp; Main Goal</label>
+            <div class="grid grid-cols-2 gap-1.5">
+              <input type="date" id="k39-dob" class="w-full bg-[#090b12] border border-white/15 focus:border-amber-400 rounded-xl px-2 py-2 text-[11px] text-white focus:outline-none">
+              <select id="k39-focus" class="w-full bg-[#090b12] border border-white/15 focus:border-amber-400 rounded-xl px-2 py-2 text-[11px] text-white focus:outline-none">
+                <option value="Career, Business & Debt Clearance">💼 Job/Money</option>
+                <option value="Marriage, Love & Family Harmony">💍 Marriage</option>
+                <option value="Health, Mental Calm & Nazar Shield">🛡️ Health/Nazar</option>
+                <option value="Complete 2027 Family Fortune">🌟 2027 Fortune</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-orange-500 via-amber-400 to-yellow-500 hover:opacity-95 text-black font-black text-xs uppercase tracking-wider shadow-lg shadow-orange-500/25 cursor-pointer transition-all">
+            🔮 Check Free Preview ➔
+          </button>
+        </form>
+
+        <!-- Revealed Teaser + ₹39 Unlock CTA -->
+        <div id="kundali-39-preview-box" class="hidden mt-4 p-4 rounded-2xl bg-[#080a12] border border-amber-400/60 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+            <div>
+              <span class="text-[9.5px] font-mono uppercase text-emerald-400 font-bold">✓ Free Diagnostic Generated</span>
+              <h3 id="k39-preview-headline" class="text-sm sm:text-base font-black font-serif text-amber-200"></h3>
+            </div>
+            <span class="text-[10px] font-mono bg-amber-500/15 text-amber-300 border border-amber-400/40 px-2.5 py-1 rounded-full self-start">Pooja Sankalpa Included</span>
+          </div>
+          <p id="k39-preview-summary" class="text-xs sm:text-sm text-white/85 leading-relaxed"></p>
+          <div class="p-2.5 rounded-xl bg-emerald-950/35 border border-emerald-500/30 text-xs text-emerald-200 flex items-center gap-2">
+            <span>🕉️</span>
+            <div><strong class="text-emerald-300">Primary Daily Mantra:</strong> <span id="k39-preview-mantra"></span></div>
+          </div>
+          <div class="p-3 rounded-xl bg-gradient-to-r from-orange-500/15 via-gold/15 to-amber-500/10 border border-gold/50 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="text-xs text-white/85">
+              <strong class="text-gold block">Ready to Unlock Full 12-Month 2027 Report + Sankalpa Diya + 7-Day OTT Pass?</strong>
+              <span>Includes 2027 Lucky Months, Shani/Rahu Safeguard PDF &amp; 260+ Epics Unlocked.</span>
+            </div>
+            <button type="button" id="kundali-39-unlock-btn" class="px-5 py-3 rounded-xl bg-gradient-to-r from-gold via-amber-400 to-orange-400 text-black font-black text-xs uppercase tracking-wider shadow-xl shadow-gold/30 hover:scale-105 transition-all cursor-pointer whitespace-nowrap flex-shrink-0">
+              ⚡ Unlock Combo (Just ₹39) ➔
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="scroll-mt-24 max-w-6xl mx-auto my-16 px-4">
       <div class="text-center max-w-2xl mx-auto mb-10">
         <span class="text-[10px] font-bold text-gold uppercase tracking-widest block mb-2">Choose Your Sacred Dakshina Plan</span>
-        <h2 class="text-3xl font-bold font-serif text-white mb-3">Instant Access Plans (Starts at ₹21)</h2>
+        <h2 class="text-3xl font-bold font-serif text-white mb-3">Instant Access Plans (₹21 &bull; ₹29 &bull; ₹39 &bull; ₹399)</h2>
         <p class="text-sm text-white/60">100% RBI-Secured Cashfree UPI &bull; Instant Activation &bull; 7-Day Money-Back Guarantee.</p>
       </div>
 
-      <div class="grid md:grid-cols-3 gap-6 items-stretch">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
         <!-- Plan 1: ₹21 Consecrated Remedy Kit -->
-        <div class="bg-[#0e1019] border border-purple-500/40 hover:border-purple-400 rounded-3xl p-6 flex flex-col justify-between transition-all relative overflow-hidden">
+        <div class="bg-[#0e1019] border border-purple-500/40 hover:border-purple-400 rounded-3xl p-5 flex flex-col justify-between transition-all relative overflow-hidden">
           <div>
             <span class="text-[9px] font-mono font-bold uppercase text-purple-300 bg-purple-500/15 border border-purple-500/30 px-2.5 py-0.5 rounded-full">Micro-Dakshina</span>
-            <h3 class="text-lg font-bold text-white font-serif mt-3 mb-1">21-Day Graha Remedy Kit</h3>
-            <p class="text-xs text-white/60 mb-5">Personal Beej Mantra, Rudraksha &amp; Yantra PDF tailored to your silent wish.</p>
-            <div class="mb-5">
-              <span class="text-4xl font-black text-amber-300 font-mono">₹21</span>
-              <span class="text-xs text-white/50"> / Instant PDF + Mantra</span>
+            <h3 class="text-base font-bold text-white font-serif mt-3 mb-1">21-Day Graha Remedy</h3>
+            <p class="text-xs text-white/60 mb-4">Personal Beej Mantra, Rudraksha &amp; Yantra PDF for one wish.</p>
+            <div class="mb-4">
+              <span class="text-3xl font-black text-amber-300 font-mono">₹21</span>
+              <span class="text-xs text-white/50"> / Instant PDF</span>
             </div>
-            <ul class="space-y-2.5 text-xs text-white/80 font-sans mb-6">
-              <li class="flex items-center gap-2">✓ <span>Custom 21-Day Sankalpa Beej Mantra</span></li>
-              <li class="flex items-center gap-2">✓ <span>Planetary Dosha Pacification Steps</span></li>
-              <li class="flex items-center gap-2">✓ <span>Printable Sacred Yantra Guide</span></li>
+            <ul class="space-y-2 text-xs text-white/80 font-sans mb-5">
+              <li class="flex items-center gap-2">✓ <span>Custom 21-Day Beej Mantra</span></li>
+              <li class="flex items-center gap-2">✓ <span>Planetary Dosha Steps</span></li>
+              <li class="flex items-center gap-2">✓ <span>Printable Yantra Guide</span></li>
             </ul>
           </div>
-          <button type="button" onclick="window.openPaymentModal ? window.openPaymentModal('kundali_21') : null" class="w-full py-3 bg-purple-600/25 hover:bg-purple-500 hover:text-white border border-purple-400/60 text-amber-200 font-extrabold rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer">Unlock Remedy Kit (₹21)</button>
+          <button type="button" onclick="window.openPaymentModal ? window.openPaymentModal('kundali_21') : null" class="w-full py-2.5 bg-purple-600/25 hover:bg-purple-500 hover:text-white border border-purple-400/60 text-amber-200 font-extrabold rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer">Unlock ₹21 Kit</button>
         </div>
 
-        <!-- Plan 2: ₹29 7-Day Full All-Access Starter (Most Popular) -->
-        <div class="bg-gradient-to-br from-[#1d1609] via-[#13111c] to-[#0b0d15] border-2 border-gold rounded-3xl p-6 flex flex-col justify-between transition-all relative overflow-hidden shadow-2xl shadow-gold/15">
-          <div class="absolute top-0 right-0 bg-gold text-black text-[9px] font-black px-3 py-1 rounded-bl-xl uppercase tracking-wider">Most Popular</div>
+        <!-- Plan 2: ₹29 7-Day OTT Starter -->
+        <div class="bg-[#12131e] border border-gold/60 hover:border-gold rounded-3xl p-5 flex flex-col justify-between transition-all relative overflow-hidden">
           <div>
-            <span class="text-[9px] font-mono font-bold uppercase text-gold bg-gold/15 border border-gold/40 px-2.5 py-0.5 rounded-full">7-Day Starter Pass</span>
-            <h3 class="text-lg font-bold text-gold font-serif mt-3 mb-1">Full Heritage OTT Pass</h3>
-            <p class="text-xs text-white/70 mb-5">Try everything unlocked for 7 days at less than the cost of one snack.</p>
-            <div class="mb-5">
-              <span class="text-4xl font-black text-gold font-mono">₹29</span>
-              <span class="text-xs text-white/60"> / 7 Days Unlimited</span>
+            <span class="text-[9px] font-mono font-bold uppercase text-gold bg-gold/15 border border-gold/40 px-2.5 py-0.5 rounded-full">OTT Starter</span>
+            <h3 class="text-base font-bold text-gold font-serif mt-3 mb-1">7-Day Heritage OTT</h3>
+            <p class="text-xs text-white/70 mb-4">Full streaming access across epics, shlokas &amp; Kids Gurukula.</p>
+            <div class="mb-4">
+              <span class="text-3xl font-black text-gold font-mono">₹29</span>
+              <span class="text-xs text-white/60"> / 7 Days</span>
             </div>
-            <ul class="space-y-2.5 text-xs text-white/85 font-sans mb-6">
-              <li class="flex items-center gap-2">⚡ <span>All 260+ Epics &amp; Monthly New Releases</span></li>
-              <li class="flex items-center gap-2">🛕 <span>40+ Live Temple Darshanas &amp; 26 Granths</span></li>
-              <li class="flex items-center gap-2">🧒 <span>Kids Gurukula, Vedic Math &amp; 432Hz Nidra</span></li>
+            <ul class="space-y-2 text-xs text-white/85 font-sans mb-5">
+              <li class="flex items-center gap-2">⚡ <span>260+ Epics &amp; New Monthly</span></li>
+              <li class="flex items-center gap-2">🛕 <span>40+ Live Shrines &amp; 26 Granths</span></li>
+              <li class="flex items-center gap-2">🧒 <span>Vedic Math &amp; 432Hz Nidra</span></li>
             </ul>
           </div>
-          <button type="button" onclick="window.openPaymentModal ? window.openPaymentModal('trial') : null" class="w-full py-3.5 bg-gradient-to-r from-gold via-amber-400 to-yellow-500 hover:opacity-95 text-black font-black rounded-xl text-xs uppercase tracking-wider transition-all shadow-lg shadow-gold/30 cursor-pointer">Activate ₹29 Starter Pass ➔</button>
+          <button type="button" onclick="window.openPaymentModal ? window.openPaymentModal('trial') : null" class="w-full py-2.5 bg-gold hover:bg-amber-400 text-black font-black rounded-xl text-xs uppercase tracking-wider transition-all shadow-md cursor-pointer">Get ₹29 OTT Pass</button>
         </div>
 
-        <!-- Plan 3: ₹399 Annual VIP Family Pass -->
-        <div class="bg-[#0e1019] border border-emerald-500/40 hover:border-gold/60 rounded-3xl p-6 flex flex-col justify-between transition-all relative overflow-hidden">
-          <div class="absolute top-0 right-0 bg-emerald-500 text-black text-[9px] font-black px-3 py-1 rounded-bl-xl uppercase tracking-wider">Save 75%</div>
+        <!-- Plan 3: ₹39 Super Combo (Most Popular) -->
+        <div class="bg-gradient-to-br from-[#231509] via-[#17111f] to-[#0b0d15] border-2 border-orange-400 rounded-3xl p-5 flex flex-col justify-between transition-all relative overflow-hidden shadow-2xl shadow-orange-500/20">
+          <div class="absolute top-0 right-0 bg-orange-500 text-black text-[9px] font-black px-2.5 py-1 rounded-bl-xl uppercase tracking-wider">Best Seller</div>
+          <div>
+            <span class="text-[9px] font-mono font-bold uppercase text-orange-200 bg-orange-500/20 border border-orange-400/50 px-2.5 py-0.5 rounded-full">2-in-1 Power Combo</span>
+            <h3 class="text-base font-bold text-amber-200 font-serif mt-3 mb-1">2027 Kundali + Pooja + OTT</h3>
+            <p class="text-xs text-white/75 mb-4">Complete 2027 Graha Report + Sankalpa Diya + 7-Day Full OTT.</p>
+            <div class="mb-4">
+              <span class="text-3xl font-black text-orange-300 font-mono">₹39</span>
+              <span class="text-xs text-white/60"> / All Included</span>
+            </div>
+            <ul class="space-y-2 text-xs text-white/90 font-sans mb-5">
+              <li class="flex items-center gap-2">🌟 <span>Full 12-Month 2027 Report</span></li>
+              <li class="flex items-center gap-2">🪔 <span>Family Sankalpa Diya Inclusion</span></li>
+              <li class="flex items-center gap-2">🎬 <span>+ 7-Day Full OTT Unlocked!</span></li>
+            </ul>
+          </div>
+          <button type="button" onclick="window.openPaymentModal ? window.openPaymentModal('kundali_39') : null" class="w-full py-3 bg-gradient-to-r from-orange-500 via-amber-400 to-yellow-500 hover:opacity-95 text-black font-black rounded-xl text-xs uppercase tracking-wider transition-all shadow-lg shadow-orange-500/30 cursor-pointer">Get ₹39 Super Combo ➔</button>
+        </div>
+
+        <!-- Plan 4: ₹399 Annual VIP Family Pass -->
+        <div class="bg-[#0e1019] border border-emerald-500/40 hover:border-gold/60 rounded-3xl p-5 flex flex-col justify-between transition-all relative overflow-hidden">
+          <div class="absolute top-0 right-0 bg-emerald-500 text-black text-[9px] font-black px-2.5 py-1 rounded-bl-xl uppercase tracking-wider">Save 75%</div>
           <div>
             <span class="text-[9px] font-mono font-bold uppercase text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">Full Year Family</span>
-            <h3 class="text-lg font-bold text-white font-serif mt-3 mb-1">Annual Heritage VIP</h3>
-            <p class="text-xs text-white/60 mb-5">Full-year ad-free access across Web, Mobile &amp; Smart TV for the entire family.</p>
-            <div class="mb-5">
-              <span class="text-4xl font-black text-white font-mono">₹399</span>
+            <h3 class="text-base font-bold text-white font-serif mt-3 mb-1">Annual Heritage VIP</h3>
+            <p class="text-xs text-white/60 mb-4">Full-year ad-free access across Web, Mobile &amp; Smart TV.</p>
+            <div class="mb-4">
+              <span class="text-3xl font-black text-white font-mono">₹399</span>
               <span class="text-xs text-white/60"> / 365 Days</span>
-              <div class="mt-1.5 inline-block px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-bold font-mono">⚡ Only ₹1.09 / Day</div>
+              <div class="mt-1 inline-block px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-bold font-mono">⚡ Only ₹1.09 / Day</div>
             </div>
-            <ul class="space-y-2.5 text-xs text-white/80 font-sans mb-6">
-              <li class="flex items-center gap-2">👑 <span>Every Monthly New Course Included</span></li>
-              <li class="flex items-center gap-2">📖 <span>100+ E-Books &amp; 360° VR Temple Tours</span></li>
-              <li class="flex items-center gap-2">🎁 <span>Includes Free 21-Day Remedy PDF</span></li>
+            <ul class="space-y-2 text-xs text-white/80 font-sans mb-5">
+              <li class="flex items-center gap-2">👑 <span>Every Monthly New Course</span></li>
+              <li class="flex items-center gap-2">📖 <span>100+ E-Books &amp; 360° VR</span></li>
+              <li class="flex items-center gap-2">🎁 <span>Includes 21-Day Remedy PDF</span></li>
             </ul>
           </div>
-          <button type="button" onclick="window.openPaymentModal ? window.openPaymentModal('annual') : null" class="w-full py-3 bg-white/10 hover:bg-gold hover:text-black border border-gold/40 text-gold font-extrabold rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer">Get Annual VIP (₹399/Yr)</button>
+          <button type="button" onclick="window.openPaymentModal ? window.openPaymentModal('annual') : null" class="w-full py-2.5 bg-white/10 hover:bg-gold hover:text-black border border-gold/40 text-gold font-extrabold rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer">Annual VIP (₹399)</button>
         </div>
       </div>
     </section>
@@ -4341,109 +4458,6 @@
     </div>
   </div>
 
-  
-
-  
-
-      <!-- Referral Link & Code Copy Bar -->
-      <div class="bg-[#141724] border border-gold/30 rounded-2xl p-3.5 space-y-2">
-        <div class="flex items-center justify-between text-[10px] font-mono text-gold uppercase tracking-wider font-bold">
-          <span>Your Referral Link &amp; Code</span>
-          <span class="text-emerald-400">GURUKULA50 (₹50 OFF)</span>
-        </div>
-        <div class="flex items-center gap-2">
-          <input type="text" readonly id="referral-link-input" value="https://www.sanatana360.com/?ref=GURUKULA50" class="w-full bg-[#090b12] border border-white/15 rounded-xl px-3 py-2 text-xs text-white/90 font-mono focus:outline-none select-all truncate">
-          <button type="button" onclick="window.shareTo('copy_link')" class="px-3.5 py-2 rounded-xl bg-gold hover:bg-amber-400 text-black font-extrabold text-xs whitespace-nowrap transition-all shadow-md cursor-pointer flex-shrink-0 flex items-center gap-1">
-            <span>🔗</span> <span>Copy</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Template Selector Tabs -->
-      <div class="space-y-2">
-        <label class="text-[10px] font-bold text-white/70 uppercase tracking-wider font-mono block">1. Choose Share Template</label>
-        <div class="grid grid-cols-2 gap-1.5" id="share-template-picker">
-          <button type="button" onclick="window.selectShareTemplate(0, this)" class="share-template-pill p-2 rounded-xl bg-gold text-black border border-gold text-xs font-bold text-left transition-all flex items-center justify-between cursor-pointer shadow-sm">
-            <span>🕉️ General Heritage</span>
-            <span class="text-[8px] font-mono uppercase bg-black/20 px-1 py-0.5 rounded">All-in-1</span>
-          </button>
-          <button type="button" onclick="window.selectShareTemplate(1, this)" class="share-template-pill p-2 rounded-xl bg-[#141826] text-white/80 border border-white/10 hover:border-gold text-xs font-bold text-left transition-all flex items-center justify-between cursor-pointer">
-            <span>🧒 Kids Gurukula</span>
-            <span class="text-[8px] font-mono uppercase bg-white/10 px-1 py-0.5 rounded">Family</span>
-          </button>
-          <button type="button" onclick="window.selectShareTemplate(2, this)" class="share-template-pill p-2 rounded-xl bg-[#141826] text-white/80 border border-white/10 hover:border-gold text-xs font-bold text-left transition-all flex items-center justify-between cursor-pointer">
-            <span>🛕 Live Temples</span>
-            <span class="text-[8px] font-mono uppercase bg-white/10 px-1 py-0.5 rounded">Darshan</span>
-          </button>
-          <button type="button" onclick="window.selectShareTemplate(3, this)" class="share-template-pill p-2 rounded-xl bg-[#141826] text-white/80 border border-white/10 hover:border-gold text-xs font-bold text-left transition-all flex items-center justify-between cursor-pointer">
-            <span>📖 Granthalaya Epics</span>
-            <span class="text-[8px] font-mono uppercase bg-white/10 px-1 py-0.5 rounded">Books</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Interactive Editable Message Preview Box -->
-      <div class="space-y-1.5">
-        <div class="flex items-center justify-between">
-          <label class="text-[10px] font-bold text-white/70 uppercase tracking-wider font-mono block">2. Preview &amp; Customize Message</label>
-          <button type="button" onclick="window.shareTo('copy')" class="text-gold/80 hover:text-gold text-[10px] font-mono font-bold flex items-center gap-1 cursor-pointer">
-            <span>📋</span> Copy Text
-          </button>
-        </div>
-        <textarea id="share-message-preview" rows="3" class="w-full bg-[#141724] border border-white/15 focus:border-gold rounded-xl p-3 text-white text-xs leading-relaxed focus:outline-none transition-all shadow-inner resize-none font-sans"></textarea>
-      </div>
-
-      <!-- 1-Click Social Sharing Grid -->
-      <div class="space-y-2">
-        <label class="text-[10px] font-bold text-white/70 uppercase tracking-wider font-mono block">3. Click to Share Instantly</label>
-        
-        <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
-          <!-- WhatsApp -->
-          <button type="button" onclick="window.shareTo('whatsapp')" class="p-2.5 rounded-xl bg-[#25D366]/20 hover:bg-[#25D366] text-[#25D366] hover:text-white border border-[#25D366]/40 transition-all flex flex-col items-center gap-1 cursor-pointer font-bold shadow-sm group">
-            <span class="text-xl group-hover:scale-110 transition-transform">💬</span>
-            <span class="text-[10px]">WhatsApp</span>
-          </button>
-
-          <!-- Telegram -->
-          <button type="button" onclick="window.shareTo('telegram')" class="p-2.5 rounded-xl bg-[#229ED9]/20 hover:bg-[#229ED9] text-[#229ED9] hover:text-white border border-[#229ED9]/40 transition-all flex flex-col items-center gap-1 cursor-pointer font-bold shadow-sm group">
-            <span class="text-xl group-hover:scale-110 transition-transform">✈️</span>
-            <span class="text-[10px]">Telegram</span>
-          </button>
-
-          <!-- Instagram Stories / DM -->
-          <button type="button" onclick="window.shareTo('instagram')" class="p-2.5 rounded-xl bg-[#E1306C]/20 hover:bg-gradient-to-tr hover:from-[#F58529] hover:via-[#DD2A7B] hover:to-[#8134AF] text-[#E1306C] hover:text-white border border-[#E1306C]/40 transition-all flex flex-col items-center gap-1 cursor-pointer font-bold shadow-sm group">
-            <span class="text-xl group-hover:scale-110 transition-transform">📸</span>
-            <span class="text-[10px]">Instagram</span>
-          </button>
-
-          <!-- Facebook -->
-          <button type="button" onclick="window.shareTo('facebook')" class="p-2.5 rounded-xl bg-[#1877F2]/20 hover:bg-[#1877F2] text-[#1877F2] hover:text-white border border-[#1877F2]/40 transition-all flex flex-col items-center gap-1 cursor-pointer font-bold shadow-sm group">
-            <span class="text-xl group-hover:scale-110 transition-transform">🔵</span>
-            <span class="text-[10px]">Facebook</span>
-          </button>
-
-          <!-- X / Twitter -->
-          <button type="button" onclick="window.shareTo('x')" class="p-2.5 rounded-xl bg-white/10 hover:bg-white text-white hover:text-black border border-white/20 transition-all flex flex-col items-center gap-1 cursor-pointer font-bold shadow-sm group">
-            <span class="text-xl group-hover:scale-110 transition-transform">𝕏</span>
-            <span class="text-[10px]">X (Twitter)</span>
-          </button>
-
-          <!-- Email -->
-          <button type="button" onclick="window.shareTo('email')" class="p-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500 text-amber-300 hover:text-black border border-amber-500/40 transition-all flex flex-col items-center gap-1 cursor-pointer font-bold shadow-sm group">
-            <span class="text-xl group-hover:scale-110 transition-transform">📧</span>
-            <span class="text-[10px]">Email</span>
-          </button>
-        </div>
-
-        <!-- Native Mobile All-in-One Share Button -->
-        <button type="button" onclick="window.shareTo('native')" class="w-full mt-2 py-3 bg-gradient-to-r from-[#25D366] via-emerald-500 to-teal-600 hover:opacity-95 text-white font-extrabold rounded-xl text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/25 cursor-pointer">
-          <span>🚀</span> Open Native Mobile Share Sheet (All Apps)
-        </button>
-      </div>
-
-    </div>
-  </div>
-
   <!-- ── 360 VIRTUAL DARSHANA & DIGITAL AARTI MODAL ── -->
   <div id="virtual-darshana-modal" class="modal-overlay fixed inset-0 z-[100] hidden items-center justify-center p-4">
     <div class="bg-[#0e1017] border-2 border-gold/50 rounded-3xl w-full max-w-xl shadow-2xl relative p-6 max-h-[90vh] overflow-y-auto no-scrollbar font-sans">
@@ -5010,9 +5024,6 @@
       <button type="button" onclick="event.stopPropagation(); window.hideWhatsAppFloating()" class="w-4 h-4 rounded-full bg-black/20 hover:bg-black/60 text-black hover:text-white flex items-center justify-center text-[10px] font-black mr-1 cursor-pointer transition-colors" title="Hide Chat Button">&times;</button>
     </div>
   </div>
-  </div>
-
-
 
   <!-- ── ⚡ STICKY MOBILE CONVERSION BAR (Bottom Docked) ── -->
   <div id="sticky-mobile-conversion-bar" class="hidden md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#0c0e17]/95 border-t border-gold/40 backdrop-blur-lg px-3 py-2.5 flex items-center justify-between gap-2.5 shadow-[0_-10px_30px_rgba(0,0,0,0.8)] md:hidden transition-all duration-300">
@@ -5035,7 +5046,7 @@
   <script src="legal-map-helpers.js?v=166.0" defer></script>
   <script src="flipbook.js?v=143.0" defer></script>
   <script type="module" src="data.js?v=167.0"></script>
-  <script type="module" src="app-prod.js?v=167.0"></script>
+  <script type="module" src="app-prod.js?v=167.1"></script>
   <script src="ai-sevak-chat.js?v=161.0" defer></script>
 </body>
 </html>

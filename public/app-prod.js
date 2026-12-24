@@ -1937,6 +1937,17 @@ class AppController {
         icon: '🔮',
         cta: 'Pay ₹21 & Unlock Remedy Kit'
       },
+      kundali_39: {
+        amount: 39,
+        price: '₹39',
+        period: ' / Report + 7-Day OTT Combo',
+        badge: '🌟 2027 KUNDALI + POOJA SANKALPA + OTT COMBO (₹39)',
+        label: '2027 Kundali + OTT Combo (₹39)',
+        title: 'Unlock 2027 Kundali + VIP Combo',
+        subtitle: '12-Month Graha Report • Sankalpa Diya Name • 7-Day Full Heritage OTT Bonus',
+        icon: '🌟',
+        cta: 'Pay ₹39 & Unlock Complete Combo'
+      },
       trial: {
         amount: 29,
         price: '₹29',
@@ -1966,6 +1977,7 @@ class AppController {
     const renderModalContent = () => {
       const cfg = PLAN_CONFIG[selectedPlan] || PLAN_CONFIG.trial;
       const isKundali = selectedPlan === 'kundali_21';
+      const isCombo39 = selectedPlan === 'kundali_39';
       const isTrial = selectedPlan === 'trial';
       const isAnnual = selectedPlan === 'annual';
 
@@ -1981,19 +1993,23 @@ class AppController {
           <h3 class="text-xl sm:text-2xl font-extrabold text-white font-serif mb-1">${cfg.title}</h3>
           <p class="text-xs text-white/70 mb-4">${cfg.subtitle}</p>
           
-          <!-- 3-Tier Plan Selector Tabs -->
-          <div class="grid grid-cols-3 gap-1.5 max-w-sm mx-auto mb-4 p-1 rounded-2xl bg-[#141826] border border-white/15">
-            <button type="button" id="plan-btn-kundali" class="py-2 px-1.5 rounded-xl whitespace-nowrap text-[11px] font-bold transition-all cursor-pointer ${isKundali ? 'bg-gradient-to-r from-amber-400 to-yellow-500 text-black shadow-md shadow-gold/20 font-black' : 'text-white/70 hover:text-white'}">
+          <!-- 4-Tier Plan Selector Tabs -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 max-w-md mx-auto mb-4 p-1 rounded-2xl bg-[#141826] border border-white/15">
+            <button type="button" id="plan-btn-kundali" class="py-2 px-1.5 rounded-xl whitespace-nowrap text-[10.5px] font-bold transition-all cursor-pointer ${isKundali ? 'bg-gradient-to-r from-amber-400 to-yellow-500 text-black shadow-md shadow-gold/20 font-black' : 'text-white/70 hover:text-white'}">
               <div class="leading-tight">🔮 Remedy Kit</div>
-              <div class="text-[10px] opacity-80 font-mono">₹21 Dakshina</div>
+              <div class="text-[10px] opacity-80 font-mono">₹21</div>
             </button>
-            <button type="button" id="plan-btn-trial" class="py-2 px-1.5 rounded-xl whitespace-nowrap text-[11px] font-bold transition-all cursor-pointer ${isTrial ? 'bg-gradient-to-r from-gold to-amber-500 text-black shadow-md shadow-gold/20 font-black' : 'text-white/70 hover:text-white'}">
-              <div class="leading-tight">⚡ 7-Day Pass</div>
-              <div class="text-[10px] opacity-80 font-mono">₹29 total</div>
+            <button type="button" id="plan-btn-trial" class="py-2 px-1.5 rounded-xl whitespace-nowrap text-[10.5px] font-bold transition-all cursor-pointer ${isTrial ? 'bg-gradient-to-r from-gold to-amber-500 text-black shadow-md shadow-gold/20 font-black' : 'text-white/70 hover:text-white'}">
+              <div class="leading-tight">⚡ 7-Day OTT</div>
+              <div class="text-[10px] opacity-80 font-mono">₹29</div>
             </button>
-            <button type="button" id="plan-btn-annual" class="py-2 px-1.5 rounded-xl whitespace-nowrap text-[11px] font-bold transition-all cursor-pointer ${isAnnual ? 'bg-gradient-to-r from-gold to-amber-500 text-black shadow-md shadow-gold/20 font-black' : 'text-white/70 hover:text-white'}">
-              <div class="leading-tight">👑 Annual Pass</div>
-              <div class="text-[10px] opacity-80 font-mono">₹399 / year</div>
+            <button type="button" id="plan-btn-combo39" class="py-2 px-1.5 rounded-xl whitespace-nowrap text-[10.5px] font-bold transition-all cursor-pointer ${isCombo39 ? 'bg-gradient-to-r from-orange-400 via-amber-400 to-yellow-400 text-black shadow-md shadow-amber-500/30 font-black' : 'text-amber-300 hover:text-white'}">
+              <div class="leading-tight">🌟 2027 Combo</div>
+              <div class="text-[10px] opacity-85 font-mono">₹39 (Hot)</div>
+            </button>
+            <button type="button" id="plan-btn-annual" class="py-2 px-1.5 rounded-xl whitespace-nowrap text-[10.5px] font-bold transition-all cursor-pointer ${isAnnual ? 'bg-gradient-to-r from-gold to-amber-500 text-black shadow-md shadow-gold/20 font-black' : 'text-white/70 hover:text-white'}">
+              <div class="leading-tight">👑 Annual VIP</div>
+              <div class="text-[10px] opacity-80 font-mono">₹399/yr</div>
             </button>
           </div>
 
@@ -2056,6 +2072,10 @@ class AppController {
         selectedPlan = 'trial';
         renderModalContent();
       });
+      body.querySelector('#plan-btn-combo39')?.addEventListener('click', () => {
+        selectedPlan = 'kundali_39';
+        renderModalContent();
+      });
       body.querySelector('#plan-btn-annual')?.addEventListener('click', () => {
         selectedPlan = 'annual';
         renderModalContent();
@@ -2099,7 +2119,7 @@ class AppController {
               amount: cfg.amount,
               order_note: isKundali
                 ? `Vedic Remedy Kit (${localStorage.getItem('hs_last_prashna_wish') || 'Personal Wish'})`
-                : 'Sanatana360 VIP Pass',
+                : (isCombo39 ? `2027 Kundali + Pooja Sankalpa + OTT Combo (${localStorage.getItem('hs_kundali39_meta') || 'Family Shield'})` : 'Sanatana360 VIP Pass'),
               frontendOrigin: window.location.origin
             })
           });
@@ -6554,13 +6574,13 @@ class AppController {
     // Force clear any legacy SW caches & register fresh versioned Service Worker
     if ('caches' in window) {
       caches.keys().then((keys) => {
-        keys.filter((k) => k !== 'sanatana360-cache-v167').forEach((k) => caches.delete(k));
+        keys.filter((k) => k !== 'sanatana360-cache-v167-1').forEach((k) => caches.delete(k));
       }).catch(() => {});
     }
 
     if ('serviceWorker' in navigator) {
       const registerSW = () => {
-        navigator.serviceWorker.register('/sw.js?v=167.0', { updateViaCache: 'none' }).then(reg => {
+        navigator.serviceWorker.register('/sw.js?v=167.1', { updateViaCache: 'none' }).then(reg => {
           reg.update().catch(() => {});
         }).catch(() => {});
       };
@@ -9601,6 +9621,59 @@ class AppController {
         SoundEffects.playClick();
         if (verdictCard) verdictCard.classList.add('hidden');
       });
+    }
+
+    // ── 🌟 EMBEDDED ₹39 SERVICE: 2027 JANAM KUNDALI + SANKALPA + 7-DAY OTT COMBO ──
+    const k39Form = document.getElementById('kundali-39-form');
+    if (k39Form) {
+      const RASHI_2027_MAP = {
+        Mesha: { lord: 'Mangala (Mars)', planetAlert: 'Shani Sade Sati Phase / Karya Siddhi Shift', mantra: 'Om Angarakaya Namah (27x Tuesday)' },
+        Vrishabha: { lord: 'Shukra (Venus)', planetAlert: 'Guru 2nd-House Wealth Alignment', mantra: 'Om Shum Shukraya Namah (21x Friday)' },
+        Mithuna: { lord: 'Budha (Mercury)', planetAlert: 'Buddha-Guru Communication & Promotion Yoga', mantra: 'Om Bum Budhaya Namah (21x Wednesday)' },
+        Karka: { lord: 'Chandra (Moon)', planetAlert: 'Ashtama Shani Exit Relief & Family Peace', mantra: 'Om Som Somaya Namah (27x Monday)' },
+        Simha: { lord: 'Surya (Sun)', planetAlert: 'Ketu/Shani Karmic Test — Clarity Shield Advisable', mantra: 'Om Hram Hrim Hraum Sah Suryaya Namah (11x Sunrise)' },
+        Kanya: { lord: 'Budha (Mercury)', planetAlert: 'Rahu-Ketu Axis Career Transition', mantra: 'Om Namo Bhagavate Vasudevaya (21x Daily)' },
+        Tula: { lord: 'Shukra (Venus)', planetAlert: '9th Bhagya Stambha Fortune Opening', mantra: 'Om Shrim Mahalakshmyai Namah (21x Friday)' },
+        Vrishchika: { lord: 'Mangala (Mars)', planetAlert: 'Dhaiya Calmness + Nazar Suraksha Alert', mantra: 'Om Ham Hanumate Namah (11x Tuesday/Sat)' },
+        Dhanu: { lord: 'Brihaspati (Jupiter)', planetAlert: 'Shani Dhaiya Discipline & Property Growth', mantra: 'Om Brim Brihaspataye Namah (21x Thursday)' },
+        Makara: { lord: 'Shani (Saturn)', planetAlert: 'Post-Sade-Sati Golden Stabilizing Window', mantra: 'Om Sham Shanaischaraya Namah (11x Evening)' },
+        Kumbha: { lord: 'Shani (Saturn)', planetAlert: 'Final Peak Transit -> Victory After Remedy', mantra: 'Om Trayambakam Yajamahe (21x Daily)' },
+        Meena: { lord: 'Brihaspati (Jupiter)', planetAlert: 'Sade Sati Mind Focus & Relationship Harmony', mantra: 'Om Sri Ram Jaya Ram Jaya Jaya Ram (108x)' }
+      };
+
+      const k39Preview = document.getElementById('kundali-39-preview-box');
+      const k39Headline = document.getElementById('k39-preview-headline');
+      const k39Summary = document.getElementById('k39-preview-summary');
+      const k39Mantra = document.getElementById('k39-preview-mantra');
+      const k39UnlockBtn = document.getElementById('kundali-39-unlock-btn');
+
+      k39Form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameVal = (document.getElementById('k39-name')?.value || 'Devotee').trim() || 'Devotee';
+        const rashiVal = document.getElementById('k39-rashi')?.value || 'Mesha';
+        const focusVal = document.getElementById('k39-focus')?.value || 'Career, Business & Debt Clearance';
+        const dobVal = document.getElementById('k39-dob')?.value || 'Specified';
+
+        const rData = RASHI_2027_MAP[rashiVal] || RASHI_2027_MAP.Mesha;
+        localStorage.setItem('hs_kundali39_meta', `${nameVal} | ${rashiVal} | ${focusVal}`);
+        if (nameVal !== 'Devotee') localStorage.setItem('hs_user_name', nameVal);
+
+        if (k39Headline) k39Headline.textContent = `${nameVal} (${rashiVal} Rashi • Lord: ${rData.lord})`;
+        if (k39Summary) k39Summary.textContent = `2027 Transit Alert: ${rData.planetAlert}. Focused Remedy Mapped for: ${focusVal} (DOB: ${dobVal}).`;
+        if (k39Mantra) k39Mantra.textContent = rData.mantra;
+
+        SoundEffects.playTempleBell();
+        if (k39Preview) {
+          k39Preview.classList.remove('hidden');
+          k39Preview.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      });
+
+      if (k39UnlockBtn) {
+        k39UnlockBtn.addEventListener('click', () => {
+          this.openPaymentModal('kundali_39');
+        });
+      }
     }
 
     // ── 🪔 VIRTUAL AKHAND DIYA & TEMPLE BELL ENGINE ──
