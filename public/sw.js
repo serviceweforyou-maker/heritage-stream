@@ -1,3 +1,4 @@
+// Sanatana360 Service Worker v167.0
 const CACHE_NAME = 'sanatana360-cache-v167';
 
 // Critical versioned static assets for offline fallback
