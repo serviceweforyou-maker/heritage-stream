@@ -1937,6 +1937,28 @@ class AppController {
         icon: '🔮',
         cta: 'Pay ₹21 & Unlock Remedy Kit'
       },
+      seva_21: {
+        amount: 21,
+        price: '₹21',
+        period: ' / Urgent Vijay Kavach Card',
+        badge: '🛡️ URGENT EXAM, JOB & SURGERY KAVACH (₹21)',
+        label: 'Urgent Protection Kavach (₹21)',
+        title: 'Unlock Sacred Victory Kavach',
+        subtitle: 'Unwatermarked HD Phone Wallpaper + Emergency Sankalpa Mantra',
+        icon: '🛡️',
+        cta: 'Pay ₹21 & Download HD Kavach'
+      },
+      seva_31: {
+        amount: 31,
+        price: '₹31',
+        period: ' / HD Parent or Child Card',
+        badge: '🙏 PARENTS & CHILD SACRED BLESSING CARD (₹31)',
+        label: 'Family Sacred Blessing Card (₹31)',
+        title: 'Unlock HD Blessing Certificate',
+        subtitle: 'Unwatermarked Gold-Border Certificate Ready for WhatsApp Sharing',
+        icon: '🙏',
+        cta: 'Pay ₹31 & Download HD Card'
+      },
       kundali_39: {
         amount: 39,
         price: '₹39',
@@ -1947,6 +1969,28 @@ class AppController {
         subtitle: '12-Month Graha Report • Sankalpa Diya Name • 7-Day Full Heritage OTT Bonus',
         icon: '🌟',
         cta: 'Pay ₹39 & Unlock Complete Combo'
+      },
+      seva_41: {
+        amount: 41,
+        price: '₹41',
+        period: ' / Shop & Vyapar Shield',
+        badge: '🪔 SHOP & VYAPAR LAKSHMI SHIELD (₹41)',
+        label: 'Shop & Vyapar Lakshmi Shield (₹41)',
+        title: 'Unlock Business Counter Shield',
+        subtitle: 'Unwatermarked Sri Suktam & Kubera Yantra HD Printable Shield',
+        icon: '🪔',
+        cta: 'Pay ₹41 & Download HD Shield'
+      },
+      seva_51: {
+        amount: 51,
+        price: '₹51',
+        period: ' / HD Memorial or Vedic Gift',
+        badge: '🕯️ PITRU SMARAN / VEDIC GIFT CERTIFICATE (₹51)',
+        label: 'Sacred Memorial / Gift Scroll (₹51)',
+        title: 'Unlock Sacred HD Gold Scroll',
+        subtitle: 'High-Resolution Downloadable Pitru Memorial or Vedic Name Blessing',
+        icon: '🪷',
+        cta: 'Pay ₹51 & Download HD Scroll'
       },
       trial: {
         amount: 29,
@@ -2119,7 +2163,8 @@ class AppController {
               amount: cfg.amount,
               order_note: isKundali
                 ? `Vedic Remedy Kit (${localStorage.getItem('hs_last_prashna_wish') || 'Personal Wish'})`
-                : (isCombo39 ? `2027 Kundali + Pooja Sankalpa + OTT Combo (${localStorage.getItem('hs_kundali39_meta') || 'Family Shield'})` : 'Sanatana360 VIP Pass'),
+                : (isCombo39 ? `2027 Kundali + Pooja Sankalpa + OTT Combo (${localStorage.getItem('hs_kundali39_meta') || 'Family Shield'})` :
+                  (selectedPlan.startsWith('seva_') ? `Emotional Seva Card (${localStorage.getItem('hs_pending_seva_key') || selectedPlan})` : 'Sanatana360 VIP Pass')),
               frontendOrigin: window.location.origin
             })
           });
@@ -2222,11 +2267,18 @@ class AppController {
     if (hasPaymentParam) {
       if (status === 'success') {
         const urlAmount = urlParams.get('amount');
-        const urlPlan = urlParams.get('plan');
+        const urlPlan = urlParams.get('plan') || '';
         let selectedPlanName = '7-Day Pass (₹29)';
-        const isKundali21 = urlAmount === '21' || urlPlan === 'kundali_21';
+        const isKundali21 = urlAmount === '21' && urlPlan !== 'seva_21';
+        const isSevaCard = urlPlan.startsWith('seva_') || ['31', '41', '51'].includes(String(urlAmount));
+        const isCombo39 = urlPlan === 'kundali_39' || urlAmount === '39';
+
         if (isKundali21) {
           selectedPlanName = '21-Day Remedy Kit (₹21)';
+        } else if (isSevaCard) {
+          selectedPlanName = `Sacred Blessing Card (₹${urlAmount || '31'})`;
+        } else if (isCombo39) {
+          selectedPlanName = '2027 Kundali + OTT Combo (₹39)';
         } else if (urlAmount === '399' || urlPlan === 'annual') {
           selectedPlanName = 'Annual VIP Pass (₹399/yr)';
         } else if (urlAmount === '29' || urlPlan === 'trial') {
@@ -2236,6 +2288,12 @@ class AppController {
         }
 
         activatePassLocally(selectedPlanName, orderId);
+
+        // Unlock Emotional Seva HD Card automatically whenever any Seva/Combo plan succeeds
+        let unlockedSeva = null;
+        if ((isSevaCard || isCombo39) && typeof window.unlockEmotionalSevaCard === 'function') {
+          unlockedSeva = window.unlockEmotionalSevaCard(orderId, urlPlan || ('seva_' + (urlAmount || '31')));
+        }
 
         // Show Success Dialog
         const modal = document.getElementById('payment-modal');
@@ -2249,7 +2307,13 @@ class AppController {
               <h4 class="text-2xl font-bold text-white mb-2 font-serif">Payment Verified!</h4>
               <p class="text-sm text-emerald-400/90 font-medium mb-3">Your ${selectedPlanName} is now active.</p>
               <p class="text-xs text-white/50 mb-4">Order ID: <code class="font-mono text-gold bg-white/5 px-2 py-0.5 rounded">${orderId}</code></p>
-              ${isKundali21 ? `
+              ${unlockedSeva ? `
+                <div class="w-full max-w-sm p-4 rounded-2xl bg-[#121524] border border-emerald-400/50 text-center space-y-2.5 mb-5">
+                  <div class="text-[10px] font-mono uppercase text-emerald-300 font-bold">🎁 Unwatermarked HD Card Unlocked!</div>
+                  <p class="text-xs text-white/80">Your consecrated high-resolution PNG card is ready to save &amp; send on WhatsApp to your loved ones.</p>
+                  <button type="button" id="seva-modal-download-btn" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-400 to-teal-500 text-black font-black text-xs uppercase tracking-wide cursor-pointer">📥 Download HD Blessing Card (PNG)</button>
+                </div>
+              ` : (isKundali21 ? `
                 <div class="w-full max-w-sm p-4 rounded-2xl bg-[#121524] border border-amber-400/40 text-left space-y-2 mb-5">
                   <div class="text-[10px] font-mono uppercase text-amber-300 font-bold">🔓 Consecrated Sankalpa (${savedWish}):</div>
                   <div class="text-sm font-bold text-amber-200">${savedMantra}</div>
@@ -2258,11 +2322,14 @@ class AppController {
                 </div>
               ` : `
                 <p class="text-xs text-white/60 mb-6 max-w-xs">Thank you! Your Premium Pass is fully active. Explore the entire heritage catalog unrestricted.</p>
-              `}
+              `)}
               <button id="payment-continue-btn" class="px-8 py-3 bg-white text-black hover:bg-white/90 font-extrabold rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer">Start Exploring</button>
             </div>
           `;
           
+          body.querySelector('#seva-modal-download-btn')?.addEventListener('click', () => {
+            if (unlockedSeva && unlockedSeva.download) unlockedSeva.download();
+          });
           body.querySelector('#payment-continue-btn')?.addEventListener('click', () => {
             this.closeAllModals();
           });
@@ -6574,13 +6641,13 @@ class AppController {
     // Force clear any legacy SW caches & register fresh versioned Service Worker
     if ('caches' in window) {
       caches.keys().then((keys) => {
-        keys.filter((k) => k !== 'sanatana360-cache-v167-1').forEach((k) => caches.delete(k));
+        keys.filter((k) => k !== 'sanatana360-cache-v168').forEach((k) => caches.delete(k));
       }).catch(() => {});
     }
 
     if ('serviceWorker' in navigator) {
       const registerSW = () => {
-        navigator.serviceWorker.register('/sw.js?v=167.1', { updateViaCache: 'none' }).then(reg => {
+        navigator.serviceWorker.register('/sw.js?v=168.0', { updateViaCache: 'none' }).then(reg => {
           reg.update().catch(() => {});
         }).catch(() => {});
       };

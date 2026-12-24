@@ -1109,17 +1109,21 @@ app.post('/api/create-cashfree-order', async (req, res) => {
 
   let cleanName = (name || "").trim() || "Heritage Explorer";
 
+  const SEVA_PLAN_AMOUNTS = {
+    kundali_21: 21.00,
+    seva_21: 21.00,
+    trial: 29.00,
+    seva_31: 31.00,
+    kundali_39: 39.00,
+    seva_41: 41.00,
+    seva_51: 51.00,
+    annual: 399.00
+  };
   let orderAmount = 29.00;
   if (typeof req.body.amount === 'number' && req.body.amount > 0) {
     orderAmount = Number(req.body.amount.toFixed(2));
-  } else if (req.body.plan === 'kundali_21') {
-    orderAmount = 21.00;
-  } else if (req.body.plan === 'kundali_39') {
-    orderAmount = 39.00;
-  } else if (req.body.plan === 'trial' || req.body.amount === 29) {
-    orderAmount = 29.00;
-  } else if (req.body.plan === 'annual') {
-    orderAmount = 399.00;
+  } else if (SEVA_PLAN_AMOUNTS[req.body.plan]) {
+    orderAmount = SEVA_PLAN_AMOUNTS[req.body.plan];
   }
 
   const payload = {
@@ -1136,7 +1140,14 @@ app.post('/api/create-cashfree-order', async (req, res) => {
       return_url: returnUrl,
       notify_url: `${publicBaseUrl}/api/cashfree-webhook`
     },
-    order_note: req.body.order_note || (orderAmount === 21 ? "Vedic Kundali & Graha Remedy" : (orderAmount === 39 ? "2027 Kundali Report + 7-Day VIP Combo" : "Sanatana360 Pass"))
+    order_note: req.body.order_note || (
+      orderAmount === 21 ? "Vedic Remedy & Emergency Kavach" :
+      orderAmount === 31 ? "Sacred Family Blessing Card (Parents/Child)" :
+      orderAmount === 39 ? "2027 Kundali Report + 7-Day VIP Combo" :
+      orderAmount === 41 ? "Shop & Vyapar Lakshmi Counter Shield" :
+      orderAmount === 51 ? "Sacred Memorial / Vedic Gift Certificate" :
+      "Sanatana360 Pass"
+    )
   };
 
   try {
@@ -1285,7 +1296,16 @@ app.get('/api/verify-payment', async (req, res) => {
         writeDB(db);
       }
 
-      const planName = paidAmount === 21 ? 'kundali_21' : (paidAmount === 29 ? 'trial' : 'annual');
+      const PLAN_BY_AMOUNT = {
+        21: 'kundali_21',
+        29: 'trial',
+        31: 'seva_31',
+        39: 'kundali_39',
+        41: 'seva_41',
+        51: 'seva_51',
+        399: 'annual'
+      };
+      const planName = loggedOrder?.plan || PLAN_BY_AMOUNT[paidAmount] || 'annual';
       const baseRedirect = targetFrontend.includes('.html') ? targetFrontend : `${targetFrontend}/index.html`;
       const sep = baseRedirect.includes('?') ? '&' : '?';
       return res.redirect(`${baseRedirect}${sep}payment=success&order_id=${order_id}&amount=${paidAmount}&plan=${planName}`);
