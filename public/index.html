@@ -3,20 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- ── ⚡ SILENT LEGACY SW CACHE PURGER (v166.1) ── -->
+  <!-- ── ⚡ SILENT LEGACY SW CACHE PURGER (v167.0) ── -->
   <script>
     (function(){
       try {
         if ('caches' in window) {
           caches.keys().then(function(ks){
-            ks.forEach(function(k){ if (k !== 'sanatana360-cache-v166-1') caches.delete(k); });
+            ks.forEach(function(k){ if (k !== 'sanatana360-cache-v167') caches.delete(k); });
           });
         }
         if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
           navigator.serviceWorker.getRegistrations().then(function(regs){
             regs.forEach(function(r){
               var url = (r.active && r.active.scriptURL) || (r.installing && r.installing.scriptURL) || '';
-              if (url && url.indexOf('v=166.1') === -1) r.unregister();
+              if (url && url.indexOf('v=167.0') === -1) r.unregister();
             });
           });
         }
@@ -258,8 +258,8 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="tailwind-built.css?v=166.1">
-  <link rel="stylesheet" href="styles.css?v=166.1">
+  <link rel="stylesheet" href="tailwind-built.css?v=167.0">
+  <link rel="stylesheet" href="styles.css?v=167.0">
   <link rel="stylesheet" href="flipbook.css?v=143.0" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300..800&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300..800&display=swap"></noscript>
@@ -411,6 +411,17 @@
               <button id="header-referral-btn" onclick="window.openReferralModal()" class="w-full text-left px-3 py-2 text-xs text-emerald-300 hover:text-white hover:bg-emerald-500/15 rounded-xl transition-all flex items-center gap-2 cursor-pointer">
                 <span>🎁</span> <span>Refer Friends (₹50 OFF)</span>
               </button>
+              <div class="border-t border-white/10 my-1"></div>
+              <span class="px-3 py-1 block text-[9px] font-mono uppercase tracking-widest text-gold/70">Sanatana360 Portals</span>
+              <a href="https://gita.sanatana360.com/" target="_blank" rel="noopener noreferrer" class="w-full text-left px-3 py-1.5 text-xs text-amber-200 hover:text-gold hover:bg-white/5 rounded-xl transition-all flex items-center justify-between">
+                <span>📖 Bhagavad Gita (700)</span><span class="text-[9px] text-white/40">↗</span>
+              </a>
+              <a href="https://shlokawise.sanatana360.com/" target="_blank" rel="noopener noreferrer" class="w-full text-left px-3 py-1.5 text-xs text-sky-200 hover:text-gold hover:bg-white/5 rounded-xl transition-all flex items-center justify-between">
+                <span>🔍 Shlokawise AI</span><span class="text-[9px] text-white/40">↗</span>
+              </a>
+              <a href="https://ramayana.sanatana360.com/" target="_blank" rel="noopener noreferrer" class="w-full text-left px-3 py-1.5 text-xs text-orange-200 hover:text-gold hover:bg-white/5 rounded-xl transition-all flex items-center justify-between">
+                <span>🏹 Sri Rama Journey</span><span class="text-[9px] text-white/40">↗</span>
+              </a>
               <!-- Hidden hook for kids mode btn to preserve ID selector without cluttering UI -->
               <button id="header-kids-mode-btn" onclick="window.openKidsGurukula ? window.openKidsGurukula() : (window.location.href='vedic-math.html')" class="hidden" aria-hidden="true"></button>
             </div>
@@ -725,6 +736,60 @@
     </div>
   </section>
 
+  <!-- ── 🌐 SANATANA360 SISTER PORTALS CROSS-MARKETING HUB (Gita • Shlokawise • Ramayana) ── -->
+  <section id="sanatana360-ecosystem" class="max-w-7xl mx-auto px-3 sm:px-6 pt-2 pb-1">
+    <div class="rounded-2xl bg-gradient-to-r from-[#12101d] via-[#0c101a] to-[#17110b] border border-gold/30 p-3 sm:p-4 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-2.5">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="px-2 py-0.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-[9.5px] font-mono font-black uppercase tracking-wider">🌐 Sanatana360 Network</span>
+          <h3 class="text-xs sm:text-sm font-black font-serif text-white">Explore Our Specialized Scripture Portals (Free Access)</h3>
+        </div>
+        <span class="text-[10px] font-mono text-white/50 hidden md:inline">Seamless cross-learning across Gita, Sanskrit AI &amp; Ramayana</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <!-- 1. Gita.sanatana360.com -->
+        <a href="https://gita.sanatana360.com/" target="_blank" rel="noopener noreferrer" class="group p-3 rounded-xl bg-[#090b13] hover:bg-[#141726] border border-amber-500/35 hover:border-amber-400 transition-all flex items-center gap-3 shadow-md">
+          <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/50 flex items-center justify-center text-xl flex-shrink-0 group-hover:scale-105 transition-transform">📖</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs font-black font-serif text-amber-200 group-hover:text-gold truncate">Bhagavad Gita Portal</span>
+              <span class="text-[9px] font-mono text-emerald-400 bg-emerald-500/15 px-1.5 py-0.2 rounded flex-shrink-0">700 Shlokas ↗</span>
+            </div>
+            <p class="text-[10.5px] text-white/65 line-clamp-1 mt-0.5">18 Chapters in Kannada &amp; English, HD Video &amp; Krishna AI</p>
+            <span class="text-[9.5px] font-mono text-amber-400/80 block mt-0.5">gita.sanatana360.com</span>
+          </div>
+        </a>
+
+        <!-- 2. Shlokawise.sanatana360.com -->
+        <a href="https://shlokawise.sanatana360.com/" target="_blank" rel="noopener noreferrer" class="group p-3 rounded-xl bg-[#090b13] hover:bg-[#141726] border border-sky-500/35 hover:border-sky-400 transition-all flex items-center gap-3 shadow-md">
+          <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/50 flex items-center justify-center text-xl flex-shrink-0 group-hover:scale-105 transition-transform">🔍</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs font-black font-serif text-sky-200 group-hover:text-sky-300 truncate">Shlokawise AI Analyzer</span>
+              <span class="text-[9px] font-mono text-sky-300 bg-sky-500/15 px-1.5 py-0.2 rounded flex-shrink-0">Sanskrit AI ↗</span>
+            </div>
+            <p class="text-[10.5px] text-white/65 line-clamp-1 mt-0.5">Instant Word-by-Word Sanskrit Translation &amp; Grammar</p>
+            <span class="text-[9.5px] font-mono text-sky-400/80 block mt-0.5">shlokawise.sanatana360.com</span>
+          </div>
+        </a>
+
+        <!-- 3. Ramayana.sanatana360.com -->
+        <a href="https://ramayana.sanatana360.com/" target="_blank" rel="noopener noreferrer" class="group p-3 rounded-xl bg-[#090b13] hover:bg-[#141726] border border-orange-500/35 hover:border-orange-400 transition-all flex items-center gap-3 shadow-md">
+          <div class="w-10 h-10 rounded-xl bg-orange-500/15 border border-orange-400/50 flex items-center justify-center text-xl flex-shrink-0 group-hover:scale-105 transition-transform">🏹</div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs font-black font-serif text-orange-200 group-hover:text-amber-300 truncate">Sri Rama Journey Portal</span>
+              <span class="text-[9px] font-mono text-orange-300 bg-orange-500/15 px-1.5 py-0.2 rounded flex-shrink-0">7 Kandas ↗</span>
+            </div>
+            <p class="text-[10.5px] text-white/65 line-clamp-1 mt-0.5">Interactive Ramayana Map, Audio Slokas &amp; AI Companion</p>
+            <span class="text-[9.5px] font-mono text-orange-400/80 block mt-0.5">ramayana.sanatana360.com</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
   <!-- ── 🙏 COMPACT ABOVE-THE-FOLD SANCTUM BENTO: SRI RAM SHALAKA + AKHAND DIYA + AI DESK ── -->
   <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-2.5 pb-3">
     <section id="ram-shalaka-sanctum" class="scroll-mt-24 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-[#14100b] via-[#0c0e17] to-[#120d18] border border-gold/45 p-3 sm:p-4 shadow-2xl shadow-gold/10 relative overflow-hidden">
@@ -997,6 +1062,7 @@
       <!-- ── 🏷️ PRIME VIDEO / NETFLIX OTT CATEGORY FILTER RIBBON ── -->
       <div class="ott-genre-ribbon flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 pt-1 scroll-smooth">
         <button class="ott-filter-pill active px-4 py-2 rounded-full text-xs font-bold transition-all border border-gold bg-gradient-to-r from-gold to-amber-500 text-black shadow-md shadow-gold/20 flex-shrink-0 cursor-pointer" data-category="all">✨ All Sagas</button>
+        <button class="ott-filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all border border-amber-400/50 hover:border-gold text-amber-200 bg-amber-500/15 hover:bg-amber-500/25 flex-shrink-0 cursor-pointer" data-category="new">🆕 New This Month (Dec)</button>
         <button class="ott-filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all border border-white/10 hover:border-gold/40 text-white/80 bg-white/5 hover:bg-white/10 flex-shrink-0 cursor-pointer" data-category="top10">🏆 Top 10 in India</button>
         <button class="ott-filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all border border-white/10 hover:border-gold/40 text-white/80 bg-white/5 hover:bg-white/10 flex-shrink-0 cursor-pointer" data-category="docu">🎬 4K Docu-Series</button>
         <button class="ott-filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all border border-white/10 hover:border-gold/40 text-white/80 bg-white/5 hover:bg-white/10 flex-shrink-0 cursor-pointer" data-category="granthalaya">📖 26 Granthalaya Epics</button>
@@ -1005,6 +1071,9 @@
         <button class="ott-filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all border border-white/10 hover:border-gold/40 text-white/80 bg-white/5 hover:bg-white/10 flex-shrink-0 cursor-pointer" data-category="god">🔱 Divine God Series</button>
         <button class="ott-filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all border border-white/10 hover:border-gold/40 text-white/80 bg-white/5 hover:bg-white/10 flex-shrink-0 cursor-pointer" data-category="unknown">🔒 Secret Vaults</button>
       </div>
+
+      <!-- ── 🆕 NEWLY ADDED THIS MONTH ROW (DECEMBER 2026) ── -->
+      <div id="new-this-month-row" class="space-y-4"></div>
 
       <!-- ── 🏆 TOP 10 IN INDIA TODAY (NETFLIX SIGNATURE 3D RANKED ROW) ── -->
       <div id="top10-library-row" class="space-y-4"></div>
@@ -2892,51 +2961,72 @@
 
     </section>
 
-    <section id="pricing" class="scroll-mt-24 max-w-4xl mx-auto my-16">
+    <section id="pricing" class="scroll-mt-24 max-w-5xl mx-auto my-16 px-4">
       <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-[10px] font-bold text-gold uppercase tracking-widest block mb-2">Membership Plans</span>
-        <h2 class="text-3xl font-bold font-serif text-white mb-4">Pricing Plans</h2>
-        <p class="text-sm text-white/60">Choose a plan that fits your learning journey. Mentioned in Indian Rupees (INR).</p>
+        <span class="text-[10px] font-bold text-gold uppercase tracking-widest block mb-2">Choose Your Sacred Dakshina Plan</span>
+        <h2 class="text-3xl font-bold font-serif text-white mb-3">Instant Access Plans (Starts at ₹21)</h2>
+        <p class="text-sm text-white/60">100% RBI-Secured Cashfree UPI &bull; Instant Activation &bull; 7-Day Money-Back Guarantee.</p>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-8 items-stretch max-w-3xl mx-auto px-4">
-        <!-- Plan 1: Free Tier -->
-        <div class="bg-white/5 border border-white/5 rounded-3xl p-8 flex flex-col justify-between hover:border-white/10 transition-all relative overflow-hidden">
+      <div class="grid md:grid-cols-3 gap-6 items-stretch">
+        <!-- Plan 1: ₹21 Consecrated Remedy Kit -->
+        <div class="bg-[#0e1019] border border-purple-500/40 hover:border-purple-400 rounded-3xl p-6 flex flex-col justify-between transition-all relative overflow-hidden">
           <div>
-            <h3 class="text-lg font-bold text-white font-serif mb-2">Free Explorer Pass</h3>
-            <p class="text-xs text-white/50 mb-6">Start exploring Indian history and culture with standard access.</p>
-            <div class="mb-6">
-              <span class="text-4xl font-extrabold text-white font-mono">₹0</span>
-              <span class="text-sm text-white/40"> / free forever</span>
+            <span class="text-[9px] font-mono font-bold uppercase text-purple-300 bg-purple-500/15 border border-purple-500/30 px-2.5 py-0.5 rounded-full">Micro-Dakshina</span>
+            <h3 class="text-lg font-bold text-white font-serif mt-3 mb-1">21-Day Graha Remedy Kit</h3>
+            <p class="text-xs text-white/60 mb-5">Personal Beej Mantra, Rudraksha &amp; Yantra PDF tailored to your silent wish.</p>
+            <div class="mb-5">
+              <span class="text-4xl font-black text-amber-300 font-mono">₹21</span>
+              <span class="text-xs text-white/50"> / Instant PDF + Mantra</span>
             </div>
-            <ul class="space-y-3 text-xs text-white/70 font-sans mb-8">
-              <li class="flex items-center gap-2">✓ <span>Standard video documentaries</span></li>
-              <li class="flex items-center gap-2">✓ <span>Daily Panchang & Ayurveda search</span></li>
-              <li class="flex items-center gap-2">✓ <span>Basic 3D page-flip book reader</span></li>
+            <ul class="space-y-2.5 text-xs text-white/80 font-sans mb-6">
+              <li class="flex items-center gap-2">✓ <span>Custom 21-Day Sankalpa Beej Mantra</span></li>
+              <li class="flex items-center gap-2">✓ <span>Planetary Dosha Pacification Steps</span></li>
+              <li class="flex items-center gap-2">✓ <span>Printable Sacred Yantra Guide</span></li>
             </ul>
           </div>
-          <button class="w-full py-3 bg-white/5 hover:bg-white/10 text-white font-bold rounded-xl text-xs uppercase tracking-wider transition-all border border-white/10">Current Plan</button>
+          <button type="button" onclick="window.openPaymentModal ? window.openPaymentModal('kundali_21') : null" class="w-full py-3 bg-purple-600/25 hover:bg-purple-500 hover:text-white border border-purple-400/60 text-amber-200 font-extrabold rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer">Unlock Remedy Kit (₹21)</button>
         </div>
 
-        <!-- Plan 2: Premium Pass -->
-        <div class="bg-gradient-to-br from-gold/10 to-amber-700/15 border border-gold/40 rounded-3xl p-8 flex flex-col justify-between hover:border-gold/50 transition-all relative overflow-hidden shadow-xl shadow-gold/5">
-          <div class="absolute top-0 right-0 bg-gold text-black text-[9px] font-extrabold px-3 py-1 rounded-bl-lg uppercase tracking-wider">Best Value</div>
+        <!-- Plan 2: ₹29 7-Day Full All-Access Starter (Most Popular) -->
+        <div class="bg-gradient-to-br from-[#1d1609] via-[#13111c] to-[#0b0d15] border-2 border-gold rounded-3xl p-6 flex flex-col justify-between transition-all relative overflow-hidden shadow-2xl shadow-gold/15">
+          <div class="absolute top-0 right-0 bg-gold text-black text-[9px] font-black px-3 py-1 rounded-bl-xl uppercase tracking-wider">Most Popular</div>
           <div>
-            <h3 class="text-lg font-bold text-gold font-serif mb-2">Premium Heritage Pass</h3>
-            <p class="text-xs text-white/60 mb-6">Gain full, unrestricted access to the entire streaming catalog and games.</p>
-            <div class="mb-6">
-              <span class="text-4xl font-extrabold text-gold font-mono">₹399</span>
-              <span class="text-sm text-white/60"> / Year</span>
-              <div class="inline-block my-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold font-mono">⚡ Just ₹1.09 / Day (Less than a cup of chai)</div>
-              <span class="text-[10px] text-white/40 block mt-1">Billed annually in Indian Rupees (INR)</span>
+            <span class="text-[9px] font-mono font-bold uppercase text-gold bg-gold/15 border border-gold/40 px-2.5 py-0.5 rounded-full">7-Day Starter Pass</span>
+            <h3 class="text-lg font-bold text-gold font-serif mt-3 mb-1">Full Heritage OTT Pass</h3>
+            <p class="text-xs text-white/70 mb-5">Try everything unlocked for 7 days at less than the cost of one snack.</p>
+            <div class="mb-5">
+              <span class="text-4xl font-black text-gold font-mono">₹29</span>
+              <span class="text-xs text-white/60"> / 7 Days Unlimited</span>
             </div>
-            <ul class="space-y-3 text-xs text-white/80 font-sans mb-8">
-              <li class="flex items-center gap-2">✨ <span>All 100+ premium historical e-books</span></li>
-              <li class="flex items-center gap-2">✨ <span>360° VR interactive tours & audio narratives</span></li>
-              <li class="flex items-center gap-2">✨ <span>Interactive learning games & trivia awards</span></li>
+            <ul class="space-y-2.5 text-xs text-white/85 font-sans mb-6">
+              <li class="flex items-center gap-2">⚡ <span>All 260+ Epics &amp; Monthly New Releases</span></li>
+              <li class="flex items-center gap-2">🛕 <span>40+ Live Temple Darshanas &amp; 26 Granths</span></li>
+              <li class="flex items-center gap-2">🧒 <span>Kids Gurukula, Vedic Math &amp; 432Hz Nidra</span></li>
             </ul>
           </div>
-          <button class="trigger-checkout w-full py-3 bg-gradient-to-r from-gold to-amber-500 hover:from-gold/90 hover:to-amber-600 text-black font-extrabold rounded-xl text-xs uppercase tracking-wider transition-all shadow-lg shadow-gold/20">Get Premium Pass</button>
+          <button type="button" onclick="window.openPaymentModal ? window.openPaymentModal('trial') : null" class="w-full py-3.5 bg-gradient-to-r from-gold via-amber-400 to-yellow-500 hover:opacity-95 text-black font-black rounded-xl text-xs uppercase tracking-wider transition-all shadow-lg shadow-gold/30 cursor-pointer">Activate ₹29 Starter Pass ➔</button>
+        </div>
+
+        <!-- Plan 3: ₹399 Annual VIP Family Pass -->
+        <div class="bg-[#0e1019] border border-emerald-500/40 hover:border-gold/60 rounded-3xl p-6 flex flex-col justify-between transition-all relative overflow-hidden">
+          <div class="absolute top-0 right-0 bg-emerald-500 text-black text-[9px] font-black px-3 py-1 rounded-bl-xl uppercase tracking-wider">Save 75%</div>
+          <div>
+            <span class="text-[9px] font-mono font-bold uppercase text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">Full Year Family</span>
+            <h3 class="text-lg font-bold text-white font-serif mt-3 mb-1">Annual Heritage VIP</h3>
+            <p class="text-xs text-white/60 mb-5">Full-year ad-free access across Web, Mobile &amp; Smart TV for the entire family.</p>
+            <div class="mb-5">
+              <span class="text-4xl font-black text-white font-mono">₹399</span>
+              <span class="text-xs text-white/60"> / 365 Days</span>
+              <div class="mt-1.5 inline-block px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-[10px] font-bold font-mono">⚡ Only ₹1.09 / Day</div>
+            </div>
+            <ul class="space-y-2.5 text-xs text-white/80 font-sans mb-6">
+              <li class="flex items-center gap-2">👑 <span>Every Monthly New Course Included</span></li>
+              <li class="flex items-center gap-2">📖 <span>100+ E-Books &amp; 360° VR Temple Tours</span></li>
+              <li class="flex items-center gap-2">🎁 <span>Includes Free 21-Day Remedy PDF</span></li>
+            </ul>
+          </div>
+          <button type="button" onclick="window.openPaymentModal ? window.openPaymentModal('annual') : null" class="w-full py-3 bg-white/10 hover:bg-gold hover:text-black border border-gold/40 text-gold font-extrabold rounded-xl text-xs uppercase tracking-wider transition-all cursor-pointer">Get Annual VIP (₹399/Yr)</button>
         </div>
       </div>
     </section>
@@ -3074,8 +3164,9 @@
             <li><button class="open-legal-btn footer-link" data-tab="disclaimer">AI Artistry Notice</button></li>
             <li><button class="open-legal-btn footer-link" data-tab="contact">Merchant Contact</button></li>
             <li><a href="/press-release.html" class="footer-link text-gold font-bold">Official Press Release</a></li>
-            <li><a href="/japa-mala.html" class="footer-link">108 Japa Mala</a></li>
-            <li><a href="/geeta-ai.html" class="footer-link">Krishna Vani: Gita AI</a></li>
+            <li><a href="https://gita.sanatana360.com/" target="_blank" rel="noopener noreferrer" class="footer-link text-amber-300">gita.sanatana360.com ↗</a></li>
+            <li><a href="https://shlokawise.sanatana360.com/" target="_blank" rel="noopener noreferrer" class="footer-link text-sky-300">shlokawise.sanatana360.com ↗</a></li>
+            <li><a href="https://ramayana.sanatana360.com/" target="_blank" rel="noopener noreferrer" class="footer-link text-orange-300">ramayana.sanatana360.com ↗</a></li>
             <li><a href="/llms.txt" target="_blank" class="footer-link font-mono text-[10px]">LLMs.txt &bull; Sitemap</a></li>
           </ul>
         </div>
@@ -4943,8 +5034,8 @@
   <script src="auth-helpers.js?v=166.0" defer></script>
   <script src="legal-map-helpers.js?v=166.0" defer></script>
   <script src="flipbook.js?v=143.0" defer></script>
-  <script type="module" src="data.js?v=143.0"></script>
-  <script type="module" src="app-prod.js?v=166.1"></script>
+  <script type="module" src="data.js?v=167.0"></script>
+  <script type="module" src="app-prod.js?v=167.0"></script>
   <script src="ai-sevak-chat.js?v=161.0" defer></script>
 </body>
 </html>

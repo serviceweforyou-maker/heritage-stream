@@ -10,6 +10,231 @@ const COURSES_DATA = {
   ],
   "content": [
     {
+      "id": "new_dec_navagraha_mantra_science",
+      "title": "Navagraha Shanti & Rahu-Ketu Secrets: Cosmic Timing",
+      "category": "God Series",
+      "tagline": "New Dec 2026 • Planetary Beej Mantras, Sade Sati Relief & Graha Balance",
+      "description": "Newly added this month: Master authentic Vedic remedies for Rahu-Ketu, Shani Sade Sati, and Manglik dosha without superstition. Includes chanted Beej Mantras and planetary timing secrets.",
+      "duration": "48 Mins",
+      "rating": "9.9 ★",
+      "year": "2026",
+      "isNew": true,
+      "addedMonth": "Dec 2026",
+      "isPremium": true,
+      "imageUrl": "/images/thumb_navagraha_shanti_dec26.jpg",
+      "videoUrl": "https://www.youtube.com/embed/59YYd1rkZRQ",
+      "narrator": "Jyotishya Vidwan Acharya",
+      "content": [
+        {
+          "title": "Chapter 1: Why Graha Doshas Cause Sudden Career & Peace Delays (Free Preview)",
+          "text": "In Vedic Jyotisha, the nine Grahas do not punish blindly—they act as cosmic mirrors reflecting karmic momentum. Understanding Surya, Chandra, Shani, and the shadow nodes Rahu-Ketu reveals why sincere efforts sometimes stall right before breakthrough, and how aligned sankalpa restores inner clarity.",
+          "visual": "🪐",
+          "duration": "14:20",
+          "sanskrit": "॥ आदित्यय च सोमाय मङ्गलाय बुधाय च । गुरुशुक्रशनिभ्यश्च राहवे केतवे नमः ॥",
+          "meaning": "Salutations to the nine celestial forces: Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn, Rahu, and Ketu.",
+          "commentary": "Brihat Parashara Hora Shastra emphasizes mantra japa, daana (charity), and ethical conduct as the supreme tri-fold harmonizer of planetary transits."
+        },
+        {
+          "title": "Chapter 2: Exact Beej Mantras for Shani, Rahu & Ketu Pacification",
+          "text": "Learn the exact phonetic Beej syllables for each Navagraha along with twilight lighting rituals (sesame oil on Saturdays, camphor with cloves on Rahukaal) practiced safely in home sanctuaries.",
+          "visual": "🕉️",
+          "duration": "18:10",
+          "sanskrit": "॥ ॐ शं शनैश्चराय नमः । ॐ रां राहवे नमः । ॐ कें केतवे नमः ॥",
+          "meaning": "Sacred vibrational invocations to pacify Saturn, Rahu, and Ketu delays.",
+          "commentary": "Sound resonance in specific meters steadies autonomic stress while cultivating disciplined daily routine."
+        },
+        {
+          "title": "Chapter 3: 21-Day Home Yantra & Daily Sankalpa Protocol",
+          "text": "Complete step-by-step morning & evening Graha Shanti routine requiring just 9 minutes a day for career stability, debt clearance, and household peace.",
+          "visual": "✨",
+          "duration": "15:30",
+          "sanskrit": "॥ ग्रहदोषप्रशमनं सर्वविघ्ननिवारणम् ॥",
+          "meaning": "Complete pacification of planetary imbalances and removal of all unseen obstacles.",
+          "commentary": "Pairs seamlessly with Sanatana360's 21-Day Consecrated Remedy Kit."
+        }
+      ]
+    },
+    {
+      "id": "new_dec_ayodhya_surya_tilak_science",
+      "title": "Surya Tilak & Ayodhya Temple Engineering: 1,000-Year Design",
+      "category": "Docu-Series",
+      "tagline": "New Dec 2026 • Solar Optics, Bansi Paharpur Stone & Nagara Shilpa Shastra",
+      "description": "Newly added this month: Go inside the celestial opto-mechanical marvel that channels sunlight precisely onto Ram Lalla's forehead every Ram Navami, plus the iron-free interlocking stone architecture built to endure 1,000 years.",
+      "duration": "52 Mins",
+      "rating": "9.9 ★",
+      "year": "2026",
+      "isNew": true,
+      "addedMonth": "Dec 2026",
+      "isPremium": true,
+      "imageUrl": "/images/thumb_ayodhya_surya_tilak_dec26.jpg",
+      "videoUrl": "https://www.youtube.com/embed/6i2x1K5d3tM",
+      "narrator": "Dr. Aravind Deshmukh (Heritage Architect)",
+      "content": [
+        {
+          "title": "Chapter 1: How Brass Mirrors & 19 Gears Catch the Ram Navami Sun (Free Preview)",
+          "text": "Using zero electricity, four high-precision optical lenses and brass mirrors track the 19-year lunar-solar Metonic cycle of Chaitra Shukla Navami so a focused solar beam strikes the Garbhagriha crown at exact noon.",
+          "visual": "☀️",
+          "duration": "17:00",
+          "sanskrit": "॥ आदित्याय विद्महे सहस्रकिरणाय धीमहि । तन्नो रामः प्रचोदयात् ॥",
+          "meaning": "We meditate upon the radiant Sun of a thousand rays; may Lord Rama inspire our intellect.",
+          "commentary": "Combines traditional Surya Siddhanta solar geometry with modern astronomical precision."
+        },
+        {
+          "title": "Chapter 2: Zero Steel, 1,000-Year Seismic Foundation",
+          "text": "Why ancient Sthapatis forbade iron inside sanctum foundations: self-healing lime-surkhi mortar, copper lock pins, and rolled compacted stone layers.",
+          "visual": "🛕",
+          "duration": "18:40",
+          "sanskrit": "॥ देवालयं नरो यस्तु कारयेत् शास्त्रमार्गतः ॥",
+          "meaning": "He who constructs a sacred temple following Agamic engineering creates enduring harmony.",
+          "commentary": "Tested for severe Himalayan earthquake zones without corroded steel reinforcement."
+        },
+        {
+          "title": "Chapter 3: Nagara Shikharas & Acoustic Sanctum Harmonics",
+          "text": "Discover how the stepped mandapa domes amplify temple bells and Vedic chanting inside the Garbhagriha without microphones.",
+          "visual": "🔔",
+          "duration": "16:20",
+          "sanskrit": "॥ नादब्रह्ममयं सर्वं देवागारं सनातनम् ॥",
+          "meaning": "The entire eternal temple hall is woven from sacred sonic vibration.",
+          "commentary": "Inspired by classical Brihat Samhita and Mayamata temple texts."
+        }
+      ]
+    },
+    {
+      "id": "new_dec_lalita_sahasranama_power",
+      "title": "Lalita Sahasranama Secrets: 1,000 Names of Inner Shakti",
+      "category": "Audiobooks & Legends",
+      "tagline": "New Dec 2026 • Sri Chakra Yantra Meaning, Acoustic Chanting & Devi Grace",
+      "description": "Newly added free gift course this month: Unlock why the Lalita Sahasranama was composed without a single repeated name by the Vagdevatas, and how its Sri Chakra syllables calm deep fear and restore vitality.",
+      "duration": "42 Mins",
+      "rating": "10 ★",
+      "year": "2026",
+      "isNew": true,
+      "addedMonth": "Dec 2026",
+      "isPremium": false,
+      "imageUrl": "/images/thumb_lalita_sahasranama_dec26.jpg",
+      "videoUrl": "",
+      "narrator": "Devi Upasika Vidya Shastri",
+      "content": [
+        {
+          "title": "Chapter 1: Srimata — Calling the Cosmic Mother First",
+          "text": "Unlike hymns filled with harsh demands, Lalita Sahasranama opens with one tender word: 'Srimata'—Auspicious Mother. Spoken by the eight Vagdevatas before Lord Hayagriva and Sage Agastya, not one of its 1,000 names repeats.",
+          "visual": "🪷",
+          "duration": "14:00",
+          "sanskrit": "॥ श्रीमाता श्रीमहाराज्ञी श्रीमत्सिंहासनेश्वरी ॥",
+          "meaning": "Salutations to the Auspicious Mother, Supreme Empress seated upon the radiant Lion Throne.",
+          "commentary": "Recorded in Brahmanda Purana Lalitopakhyana."
+        },
+        {
+          "title": "Chapter 2: Mapping the 9 Enclosures of Sri Chakra Inside Yourself",
+          "text": "From Bhupura's earthly walls inward to the Bindu point, every verse mirrors subtle chakras and mental clarity during meditation.",
+          "visual": "🔱",
+          "duration": "14:30",
+          "sanskrit": "॥ बिन्दुमण्डलवासिनी श्रीचक्रराजराज्ञी ॥",
+          "meaning": "She who dwells in the central Bindu Point, Sovereign Queen of the Sri Chakra.",
+          "commentary": "Synchronizes beautifully with Shlokawise word-by-word Sanskrit study."
+        },
+        {
+          "title": "Chapter 3: 5-Minute Friday Evening Recitation Ritual",
+          "text": "A simple household lighting practice pairing 12 key Shakti names with pure ghee lamp meditation for abundance and family harmony.",
+          "visual": "🪔",
+          "duration": "13:30",
+          "sanskrit": "॥ ललितायाः सहस्राख्यं स्तोत्रं सर्वार्थसाधकम् ॥",
+          "meaning": "The thousand-name hymn of Lalita accomplishes all noble spiritual and worldly goals.",
+          "commentary": "Includes gentle 432Hz Tanpura backing audio mode."
+        }
+      ]
+    },
+    {
+      "id": "new_dec_dwarka_submerged_mystery",
+      "title": "Submerged Dwarka & Sonar Bathymetry: Mysteries Beneath the Sea",
+      "category": "Unknown Knowledge",
+      "tagline": "New Dec 2026 • Underwater Arabian Sea Ruins & Mahabharata Marine Archaeology",
+      "description": "Newly added this month: Explore marine excavations off Gomti Ghat & Bet Dwarka—submerged sandstone gateways, triangular stone anchors, and Harappan-era seals validating Krishna's golden maritime capital.",
+      "duration": "45 Mins",
+      "rating": "9.9 ★",
+      "year": "2026",
+      "isNew": true,
+      "addedMonth": "Dec 2026",
+      "isPremium": true,
+      "imageUrl": "/images/thumb_dwarka_submerged_dec26.jpg",
+      "videoUrl": "https://www.youtube.com/embed/6i2x1K5d3tM",
+      "narrator": "Dr. S. R. Rao Archive Scholars",
+      "content": [
+        {
+          "title": "Chapter 1: What Divers Found 120 Feet Beneath the Gulf of Khambhat (Free Preview)",
+          "text": "Side-scan sonar surveys uncovered dressed sandstone fortification blocks, semicircular bastion walls, and ancient river channels lying deep below Arabian Sea tides exactly where the Mausala Parva described Dwarka's submergence.",
+          "visual": "🌊",
+          "duration": "15:00",
+          "sanskrit": "॥ प्लावयामास तां सर्वां द्वारावतीं महासागरः ॥",
+          "meaning": "The mighty ocean rose gently to engulf the fortified gates of golden Dwaravati.",
+          "commentary": "Based on documented National Institute of Oceanography surveys led off Dwarka."
+        },
+        {
+          "title": "Chapter 2: Tri-Pierced Anchors & Ancient Oceanic Trade",
+          "text": "Three-holed triangular stone anchors weighing over 100kg prove massive multi-deck timber vessels anchored at Dwarka ports over 3,500+ years ago.",
+          "visual": "⚓",
+          "duration": "15:00",
+          "sanskrit": "॥ समुद्रतीरे रम्ये तु पुरी द्वारवती शुभा ॥",
+          "meaning": "Upon the scenic ocean shore stood the radiant maritime city of Dwaravati.",
+          "commentary": "Links Mahabharata coastal records with Indian Ocean trade history."
+        },
+        {
+          "title": "Chapter 3: The Clay Mudra Seal & Vishwakarma City Grid",
+          "text": "Why Vishnu Purana records Dwarka's six planned sectors and lotus ponds—and how marine stratigraphy preserves submerged street foundations.",
+          "visual": "🏛️",
+          "duration": "15:00",
+          "sanskrit": "॥ विश्वकर्मविनिर्मिता सुवर्णमयी द्वारका ॥",
+          "meaning": "Golden Dwarka, engineered by the celestial architect Vishwakarma.",
+          "commentary": "Pair with Sri Krishna chapters on gita.sanatana360.com."
+        }
+      ]
+    },
+    {
+      "id": "new_dec_kids_hanuman_buddhi",
+      "title": "Little Hanuman's Memory & Fearlessness (Kids Gurukula Series)",
+      "category": "Kids Stories",
+      "tagline": "New Dec 2026 • Moral Courage, Surya Gurukula & Focus Games for Ages 5–14",
+      "description": "Newly added this month: Joyful animated storytelling teaching children how young Maruti studied the Vedas flying alongside Lord Surya's chariot, sharpening unbeatable focus, humility, and fearless confidence.",
+      "duration": "32 Mins",
+      "rating": "10 ★",
+      "year": "2026",
+      "isNew": true,
+      "addedMonth": "Dec 2026",
+      "isPremium": true,
+      "imageUrl": "/images/thumb_little_hanuman_dec26.jpg",
+      "videoUrl": "https://www.youtube.com/embed/AETFv4SOSv4",
+      "narrator": "Guru Vasishtha Storytellers",
+      "content": [
+        {
+          "title": "Episode 1: Why Young Hanuman Chased the Rising Sun (Free Kids Preview)",
+          "text": "Seeing the glowing orange morning sun and mistaking it for a sweet ripe mango fruit, fearless little Maruti leaped straight toward the heavens! Children learn curiosity, playful courage, and why humility makes strength shine.",
+          "visual": "🌞",
+          "duration": "10:40",
+          "sanskrit": "॥ बुद्धिर्बलं यशो धैर्यं निर्भयत्वमरोगता ॥",
+          "meaning": "Sharp intellect, strength, good fame, patience, fearlessness, and vibrant health.",
+          "commentary": "Fun family episode designed to boost school memory & confidence."
+        },
+        {
+          "title": "Episode 2: Flying Backwards Before Surya's Chariot",
+          "text": "When Lord Surya warned he could never stop his chariot to teach, clever Hanuman learned every Veda flying effortlessly backwards facing his Guru—mastering speed reading and photographic recall!",
+          "visual": "📜",
+          "duration": "11:00",
+          "sanskrit": "॥ मनोजवं मारुततुल्यवेगं जितेन्द्रियं बुद्धिमतां वरिष्ठम् ॥",
+          "meaning": "Swift as thought and wind, master of senses, foremost among the wise.",
+          "commentary": "Great pre-study motivation alongside Sanatana360's Vedic Math Trainer."
+        },
+        {
+          "title": "Episode 3: Remembering Your Hidden Superpowers",
+          "text": "Before leaping over the ocean to Lanka, Jambavan reminded Hanuman of his forgotten divine strength. Kids discover how believing in their own good habits unlocks big achievements.",
+          "visual": "🐒",
+          "duration": "10:20",
+          "sanskrit": "॥ पवनतनय बल पवन समाना । बुधि बिबेक बिग्यान निधाना ॥",
+          "meaning": "Son of the Wind-God, mighty as the tempest, treasure-house of wisdom and discernment.",
+          "commentary": "Matches Story 1 of Sundara Kanda on ramayana.sanatana360.com."
+        }
+      ]
+    },
+    {
       "id": "free_kukke_subrahmanya_naga",
       "title": "Why Devotees Visit Kukke Subrahmanya for Naga Dosha",
       "category": "Unknown Knowledge",

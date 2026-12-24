@@ -1,5 +1,5 @@
 import { AYURVEDA_REMEDIES, GUIDED_PRANAYAMA, MONTHS_LUNAR, TITHIS, NAKSHATRAS, DEITIES, KARNATAKA_TEMPLES } from "./divya-data-prod.js?v=143.0";
-import heritageData from "./data.js?v=143.0";
+import heritageData from "./data.js?v=167.0";
 import { TriviaGame, ChronologyGame, MemoryGame } from "./games.js?v=143.0";
 
 // Base URL pointing to the backend. Automatically uses relative path on localhost.
@@ -1172,6 +1172,9 @@ class AppController {
     const standardContainer = document.getElementById('standard-library-rows');
     if (!this.contentData) return;
 
+    // 0. Render Newly Added This Month Row (December 2026 Showcase)
+    this.renderNewThisMonthRow();
+
     // 1. Render Top 10 Row
     this.renderTop10Row();
 
@@ -1365,10 +1368,15 @@ class AppController {
       <div class="content-card ${cardWidth} flex-shrink-0 rounded-lg overflow-hidden bg-[#181818] border border-white/[0.08] cursor-pointer relative group transition-all duration-300 hover:border-gold/60 hover:scale-105 hover:z-30 hover:shadow-2xl hover:shadow-black" data-id="${item.id}" data-type="${isAudio ? 'audio' : 'video'}">
         
         <!-- Top Badges -->
-        <div class="absolute top-2 right-2 z-20 flex items-center gap-1.5">
+        <div class="absolute top-2 left-2 right-2 z-20 flex items-center justify-between gap-1.5 pointer-events-none">
+          ${item.isNew ? `
+            <span class="text-[8px] font-mono font-black uppercase tracking-wider text-white bg-gradient-to-r from-red-600 to-amber-500 border border-amber-300/60 px-1.5 py-0.5 rounded shadow">
+              ✨ NEW
+            </span>
+          ` : '<span></span>'}
           ${item.isPremium ? `
-            <span class="w-5 h-5 rounded-full ${isLocked ? 'bg-red-950/90 border-red-500/50 text-red-300' : 'bg-amber-950/90 border-gold/50 text-gold'} border flex items-center justify-center text-[9px]">
-              ${isLocked ? '🔒' : '🔑'}
+            <span class="text-[8px] font-mono font-black px-1.5 py-0.5 rounded border ${isLocked ? 'bg-amber-950/95 border-amber-400/70 text-amber-300' : 'bg-gold/20 border-gold/50 text-gold'}">
+              ${isLocked ? '🔒 ₹29 PASS' : '🔑 VIP'}
             </span>
           ` : `
             <span class="text-[8px] font-extrabold text-emerald-300 bg-emerald-950/90 border border-emerald-500/40 px-1.5 py-0.5 rounded font-mono">
@@ -1501,21 +1509,8 @@ class AppController {
     }
     if (!item) return;
 
-    // Check Premium Access - allow if subscribed OR free trial is active
-    let isTrialActive = false;
-    try {
-      const tStart = parseInt(localStorage.getItem('hs_free_trial_start') || localStorage.getItem('hs_account_created_timestamp') || '0');
-      if (tStart && (Date.now() - tStart) < (3 * 24 * 60 * 60 * 1000)) {
-        isTrialActive = true;
-      }
-    } catch(e) {}
-
-    if (item.isPremium && !this.isSubscribed && !isTrialActive) {
-      if (typeof this.openPaymentModal === 'function') {
-        this.openPaymentModal('trial');
-      }
-      return;
-    }
+    // Paid Subscriber Check: paid Cashfree subscription unlocks all chapters; free preview unlocks Chapter 1 only
+    const isLockedSeries = Boolean(item.isPremium && !this.isSubscribed);
 
     const modal = document.getElementById('media-modal');
     const modalTitle = document.getElementById('media-modal-title');
@@ -1535,21 +1530,34 @@ class AppController {
     ];
 
     if (this.voiceNarrator) {
-      this.voiceNarrator.loadChapters(chapters);
+      this.voiceNarrator.loadChapters(isLockedSeries ? [chapters[0]] : chapters);
     }
 
     const updateHeaderTitle = () => {
       modalTitle.innerHTML = `
         <div class="flex items-center gap-3">
-          <span class="bg-gold text-black text-[10px] font-bold px-2 py-0.5 rounded font-mono uppercase tracking-wider">${activeMode === 'video' ? '🎬 4K STREAM' : '🎙️ SACRED AUDIO'}</span>
+          <span class="bg-gold text-black text-[10px] font-bold px-2 py-0.5 rounded font-mono uppercase tracking-wider">${isLockedSeries ? '👁️ EPISODE 1 PREVIEW' : (activeMode === 'video' ? '🎬 4K STREAM' : '🎙️ SACRED AUDIO')}</span>
           <h2 class="text-sm sm:text-base md:text-lg font-bold font-serif text-white truncate max-w-xs sm:max-w-md">${item.title}</h2>
         </div>
       `;
     };
     updateHeaderTitle();
 
+    const paywallPreviewBanner = isLockedSeries ? `
+      <div class="p-3.5 rounded-2xl bg-gradient-to-r from-amber-500/20 via-red-900/25 to-gold/20 border border-gold/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div class="space-y-0.5">
+          <span class="text-[10px] font-mono font-black uppercase text-gold block">👁️ Watching Free Chapter 1 Preview (${chapters.length} Total Chapters)</span>
+          <p class="text-xs text-white/85 font-sans">Unlock Chapters 2–${chapters.length}, Full Sacred Book &amp; all 260+ Epics in 15 seconds via UPI.</p>
+        </div>
+        <button type="button" onclick="window.openPaymentModal ? window.openPaymentModal('trial') : (window.appInstance && window.appInstance.openPaymentModal('trial'))" class="px-4 py-2 rounded-xl bg-gradient-to-r from-gold to-amber-400 text-black font-black text-xs uppercase tracking-wide shadow-lg shadow-gold/25 hover:scale-105 transition-all cursor-pointer whitespace-nowrap flex-shrink-0">
+          ⚡ Unlock All (₹29) ➔
+        </button>
+      </div>
+    ` : '';
+
     modalBody.innerHTML = `
       <div class="p-4 sm:p-6 space-y-5">
+        ${paywallPreviewBanner}
         
         <!-- Mode Switcher Tabs (If item supports both video & voice/book) -->
         <div class="flex items-center justify-center gap-2 p-1 bg-white/5 rounded-2xl border border-white/10 max-w-sm mx-auto">
@@ -1657,21 +1665,30 @@ class AppController {
           </div>
 
           <div class="space-y-2 max-h-64 overflow-y-auto pr-1">
-            ${chapters.map((ch, idx) => `
-              <div id="chapter-row-${idx}" class="chapter-interactive-row p-3 rounded-xl bg-white/5 border border-white/5 hover:border-gold/30 transition-all space-y-1.5 cursor-pointer ${idx === 0 ? 'border-gold/40 bg-gold/5' : ''}" data-ch-idx="${idx}">
+            ${chapters.map((ch, idx) => {
+              const chLocked = isLockedSeries && idx > 0;
+              return `
+              <div id="chapter-row-${idx}" class="${chLocked ? 'chapter-locked-row p-3 rounded-xl bg-amber-950/20 border border-amber-500/30 hover:border-gold cursor-pointer space-y-1' : `chapter-interactive-row p-3 rounded-xl bg-white/5 border border-white/5 hover:border-gold/30 transition-all space-y-1.5 cursor-pointer ${idx === 0 ? 'border-gold/40 bg-gold/5' : ''}`}" data-ch-idx="${idx}">
                 <div class="flex items-center justify-between gap-2">
-                  <div class="flex items-center gap-2 text-xs font-bold text-white">
-                    <span>${ch.visual || '📜'}</span>
+                  <div class="flex items-center gap-2 text-xs font-bold ${chLocked ? 'text-amber-200' : 'text-white'}">
+                    <span>${chLocked ? '🔒' : (ch.visual || '📜')}</span>
                     <span class="chapter-row-title">${ch.title}</span>
                   </div>
-                  <button class="chapter-listen-btn px-2.5 py-1 rounded bg-gold/20 hover:bg-gold hover:text-black text-gold text-[10px] font-mono font-bold flex items-center gap-1 transition-all cursor-pointer" data-ch-idx="${idx}" title="Listen to this chapter">
-                    <span>🔊</span>
-                    <span>Listen</span>
-                  </button>
+                  ${chLocked ? `
+                    <button type="button" onclick="event.stopPropagation(); window.openPaymentModal ? window.openPaymentModal('trial') : (window.appInstance && window.appInstance.openPaymentModal('trial'))" class="px-2.5 py-1 rounded bg-gold text-black text-[10px] font-mono font-black flex items-center gap-1 cursor-pointer">
+                      <span>⚡ Unlock ₹29</span>
+                    </button>
+                  ` : `
+                    <button class="chapter-listen-btn px-2.5 py-1 rounded bg-gold/20 hover:bg-gold hover:text-black text-gold text-[10px] font-mono font-bold flex items-center gap-1 transition-all cursor-pointer" data-ch-idx="${idx}" title="Listen to this chapter">
+                      <span>🔊</span>
+                      <span>${idx === 0 && isLockedSeries ? 'Free Listen' : 'Listen'}</span>
+                    </button>
+                  `}
                 </div>
-                <p class="text-xs text-white/70 leading-relaxed font-sans pl-6">${ch.text}</p>
+                <p class="text-xs ${chLocked ? 'text-white/40 blur-[2px] select-none' : 'text-white/70'} leading-relaxed font-sans pl-6">${ch.text}</p>
               </div>
-            `).join('')}
+              `;
+            }).join('')}
           </div>
         </div>
 
@@ -1837,6 +1854,11 @@ class AppController {
       };
     }
 
+    // Locked Chapter Click -> Instant Pass Checkout
+    modalBody.querySelectorAll('.chapter-locked-row').forEach(row => {
+      row.onclick = () => this.openPaymentModal('trial');
+    });
+
     // Individual Chapter Listen Buttons
     modalBody.querySelectorAll('.chapter-listen-btn').forEach(btn => {
       btn.onclick = (e) => {
@@ -1991,27 +2013,36 @@ class AppController {
           <!-- Error Feedback Box -->
           <div id="pay-error-msg" class="hidden text-xs text-red-400 bg-red-500/15 border border-red-500/30 p-3 rounded-xl mb-3 text-left max-w-sm mx-auto"></div>
 
-          <!-- Payment Form -->
-          <form id="payment-form" class="max-w-sm mx-auto text-left grid gap-3 mb-3">
+          <!-- Payment Form (1-Tap Friendly UPI Express Checkout) -->
+          <form id="payment-form" class="max-w-sm mx-auto text-left grid gap-2.5 mb-3">
             <div>
-              <label class="text-[10px] font-bold text-white/70 uppercase tracking-widest block mb-1">Your Full Name</label>
-              <input type="text" id="pay-name" value="${cleanName}" placeholder="e.g. Rahul Sharma" class="w-full bg-[#141826] border border-white/20 focus:border-gold rounded-xl px-3.5 py-2.5 text-white text-xs focus:outline-none transition-colors" required>
+              <label class="text-[10px] font-bold text-white/70 uppercase tracking-widest block mb-1">Your Name <span class="text-white/40 font-normal">(Optional)</span></label>
+              <input type="text" id="pay-name" value="${cleanName}" placeholder="e.g. Rahul Sharma" class="w-full bg-[#141826] border border-white/20 focus:border-gold rounded-xl px-3.5 py-2 text-white text-xs focus:outline-none transition-colors">
             </div>
             <div>
-              <label class="text-[10px] font-bold text-white/70 uppercase tracking-widest block mb-1">Email or Mobile Number</label>
-              <input type="text" id="pay-email" value="${existingEmail}" placeholder="e.g. rahul@example.com or 9876543210" class="w-full bg-[#141826] border border-white/20 focus:border-gold rounded-xl px-3.5 py-2.5 text-white text-xs focus:outline-none transition-colors" required>
+              <label class="text-[10px] font-bold text-white/70 uppercase tracking-widest block mb-1">Mobile or Email for Instant Pass Receipt</label>
+              <input type="text" id="pay-email" value="${existingEmail}" placeholder="10-digit Mobile or Email (GPay / PhonePe receipt)" class="w-full bg-[#141826] border border-white/20 focus:border-gold rounded-xl px-3.5 py-2 text-white text-xs focus:outline-none transition-colors">
+            </div>
+
+            <div class="flex items-center justify-center gap-1.5 text-[9.5px] font-mono text-white/65 py-0.5">
+              <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10">GPay</span>
+              <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10">PhonePe</span>
+              <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10">Paytm</span>
+              <span class="px-2 py-0.5 rounded bg-white/5 border border-white/10">BHIM UPI</span>
             </div>
             
-            <button type="submit" id="pay-submit-btn" class="w-full py-3.5 mt-1 bg-gradient-to-r from-gold via-amber-400 to-amber-500 hover:from-gold/90 hover:to-amber-600 text-black font-black rounded-xl text-xs uppercase tracking-wider transition-all shadow-lg shadow-gold/25 hover:scale-[1.01] flex items-center justify-center gap-2 cursor-pointer">
+            <button type="submit" id="pay-submit-btn" class="w-full py-3.5 bg-gradient-to-r from-gold via-amber-400 to-amber-500 hover:from-gold/90 hover:to-amber-600 text-black font-black rounded-xl text-xs uppercase tracking-wider transition-all shadow-lg shadow-gold/25 hover:scale-[1.01] flex items-center justify-center gap-2 cursor-pointer">
               <span>⚡ ${cfg.cta}</span>
               <span class="text-sm">🔒</span>
             </button>
           </form>
 
-          <div class="text-[10px] text-white/40 text-center flex items-center justify-center gap-2">
+          <div class="text-[10px] text-white/50 text-center flex items-center justify-center gap-2 flex-wrap">
             <span>🔒 256-Bit Encrypted</span>
             <span>&bull;</span>
-            <span>Official Cashfree Payment Gateway</span>
+            <span>7-Day Money-Back Guarantee</span>
+            <span>&bull;</span>
+            <span>Instant Access</span>
           </div>
         </div>
       `;
@@ -6523,13 +6554,13 @@ class AppController {
     // Force clear any legacy SW caches & register fresh versioned Service Worker
     if ('caches' in window) {
       caches.keys().then((keys) => {
-        keys.filter((k) => k !== 'sanatana360-cache-v166-1').forEach((k) => caches.delete(k));
+        keys.filter((k) => k !== 'sanatana360-cache-v167').forEach((k) => caches.delete(k));
       }).catch(() => {});
     }
 
     if ('serviceWorker' in navigator) {
       const registerSW = () => {
-        navigator.serviceWorker.register('/sw.js?v=166.1', { updateViaCache: 'none' }).then(reg => {
+        navigator.serviceWorker.register('/sw.js?v=167.0', { updateViaCache: 'none' }).then(reg => {
           reg.update().catch(() => {});
         }).catch(() => {});
       };
@@ -7992,6 +8023,48 @@ class AppController {
   }
 
   // ── 🏆 NETFLIX-STYLE "TOP 10 IN INDIA TODAY" RANKED ROW ──
+  // ── ✨ NEWLY ADDED THIS MONTH ROW (December 2026) ──
+  renderNewThisMonthRow() {
+    const container = document.getElementById('new-this-month-row');
+    if (!container || !this.contentData) return;
+
+    const all = this.contentData.content || [];
+    const newItems = all.filter(x => x && x.isNew === true);
+    if (!newItems.length) {
+      container.innerHTML = '';
+      return;
+    }
+
+    const cardsHTML = newItems.map(item => {
+      const isAudio = !item.videoUrl && (item.category === 'Audiobooks & Legends' || item.category === 'Ebook & Audio Series');
+      return this.createContentCardHTML(item, isAudio, 'w-[205px] xs:w-[235px] sm:w-[260px] md:w-[280px]');
+    }).join('');
+
+    container.innerHTML = `
+      <div class="netflix-row pb-2 rounded-2xl bg-gradient-to-r from-amber-500/[0.07] via-red-900/[0.05] to-transparent border border-gold/25 p-3 sm:p-5">
+        <div class="flex items-end justify-between mb-3.5">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span class="text-[10px] font-extrabold text-white uppercase tracking-widest bg-gradient-to-r from-red-600 to-amber-500 px-2.5 py-0.5 rounded-full font-mono shadow">
+                🆕 NEWLY ADDED • DEC 2026
+              </span>
+              <span class="text-[10px] text-amber-300 font-mono font-bold hidden sm:inline">Fresh Monthly Release &bull; Ch. 1 Free Preview</span>
+            </div>
+            <h2 class="text-xl sm:text-2xl font-bold font-serif text-white">New This Month: Sacred Courses &amp; Series</h2>
+          </div>
+          <div class="flex gap-2">
+            <button class="row-prev-btn carousel-nav-btn" data-row="new-month-scroll-row" aria-label="Previous">◀</button>
+            <button class="row-next-btn carousel-nav-btn" data-row="new-month-scroll-row" aria-label="Next">▶</button>
+          </div>
+        </div>
+        <div id="new-month-scroll-row" class="flex gap-4 sm:gap-5 overflow-x-auto pb-2 pt-1 no-scrollbar scroll-smooth scroll-snap-x">
+          ${cardsHTML}
+        </div>
+      </div>
+    `;
+    this.bindCardInteractions(container);
+  }
+
   renderTop10Row() {
     const top10Container = document.getElementById('top10-library-row');
     if (!top10Container || !this.contentData) return;
@@ -8130,14 +8203,25 @@ class AppController {
 
         const cat = pill.getAttribute('data-category');
         const rows = document.querySelectorAll('#standard-library-rows .netflix-row');
+        const newMonthRow = document.getElementById('new-this-month-row');
         const top10Row = document.getElementById('top10-library-row');
         const dynamicRow = document.getElementById('dynamic-library-rows');
 
         if (cat === 'all') {
+          if (newMonthRow) newMonthRow.style.display = 'block';
           if (top10Row) top10Row.style.display = 'block';
           if (dynamicRow) dynamicRow.style.display = 'block';
           rows.forEach(r => r.style.display = 'block');
+        } else if (cat === 'new') {
+          if (newMonthRow) {
+            newMonthRow.style.display = 'block';
+            newMonthRow.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+          if (top10Row) top10Row.style.display = 'none';
+          if (dynamicRow) dynamicRow.style.display = 'none';
+          rows.forEach(r => r.style.display = 'none');
         } else if (cat === 'top10') {
+          if (newMonthRow) newMonthRow.style.display = 'none';
           if (top10Row) {
             top10Row.style.display = 'block';
             top10Row.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -8145,6 +8229,7 @@ class AppController {
           if (dynamicRow) dynamicRow.style.display = 'none';
           rows.forEach(r => r.style.display = 'none');
         } else if (cat === 'docu') {
+          if (newMonthRow) newMonthRow.style.display = 'none';
           if (top10Row) top10Row.style.display = 'none';
           if (dynamicRow) dynamicRow.style.display = 'none';
           rows.forEach(r => {
@@ -8153,24 +8238,28 @@ class AppController {
         } else if (cat === 'granthalaya') {
           document.getElementById('granthalaya-library')?.scrollIntoView({ behavior: 'smooth' });
         } else if (cat === 'audio') {
+          if (newMonthRow) newMonthRow.style.display = 'none';
           if (top10Row) top10Row.style.display = 'none';
           if (dynamicRow) dynamicRow.style.display = 'none';
           rows.forEach(r => {
             r.style.display = r.id === 'audio-parent' ? 'block' : 'none';
           });
         } else if (cat === 'kids') {
+          if (newMonthRow) newMonthRow.style.display = 'none';
           if (top10Row) top10Row.style.display = 'none';
           if (dynamicRow) dynamicRow.style.display = 'none';
           rows.forEach(r => {
             r.style.display = r.id === 'kids-parent' ? 'block' : 'none';
           });
         } else if (cat === 'god') {
+          if (newMonthRow) newMonthRow.style.display = 'none';
           if (top10Row) top10Row.style.display = 'none';
           if (dynamicRow) dynamicRow.style.display = 'none';
           rows.forEach(r => {
             r.style.display = r.id === 'god-parent' ? 'block' : 'none';
           });
         } else if (cat === 'unknown') {
+          if (newMonthRow) newMonthRow.style.display = 'none';
           if (top10Row) top10Row.style.display = 'none';
           if (dynamicRow) dynamicRow.style.display = 'none';
           rows.forEach(r => {
