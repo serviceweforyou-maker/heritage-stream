@@ -777,6 +777,7 @@ class AppController {
     safeInit("renderSpotlight", this.renderSpotlight);
     safeInit("setupSearch", this.setupSearch);
     safeInit("setupPersonaFilters", this.setupPersonaFilters);
+    safeInit("initAgeProfileExperience", this.initAgeProfileExperience);
     safeInit("setupProfileSelector", this.setupProfileSelector);
     safeInit("checkPaymentStatus", this.checkPaymentStatus);
     safeInit("setupSubscriptionUI", this.setupSubscriptionUI);
@@ -1025,7 +1026,8 @@ class AppController {
                     </span>
                     <span class="text-[11px] sm:text-xs font-bold text-emerald-400 font-mono">${matchScore}% Match</span>
                     <span class="text-[10px] sm:text-[11px] font-mono text-white/80 bg-black/60 px-2 py-0.5 rounded border border-white/20">4K HD</span>
-                    <span class="hidden sm:inline text-[11px] font-mono text-white/80 bg-black/60 px-2 py-0.5 rounded border border-white/20">5.1 Spatial</span>
+                    <span class="hidden sm:inline text-[11px] font-mono text-amber-200 bg-black/60 px-2 py-0.5 rounded border border-gold/30">${item.duration || '30m'} &bull; ${item.isPremium && !this.isSubscribed ? 'Ep 1 Free' : 'All Ages'}</span>
+                    <span class="hidden md:inline text-[11px] font-mono text-white/75 bg-black/60 px-2 py-0.5 rounded border border-white/15">👥 18.4k Watching</span>
                   </div>
 
                   <!-- Billboard Title -->
@@ -1448,8 +1450,8 @@ class AppController {
             </span>
           ` : '<span></span>'}
           ${item.isPremium ? `
-            <span class="text-[8px] font-mono font-black px-1.5 py-0.5 rounded border ${isLocked ? 'bg-amber-950/95 border-amber-400/70 text-amber-300' : 'bg-gold/20 border-gold/50 text-gold'}">
-              ${isLocked ? '🔒 ₹29 PASS' : '🔑 VIP'}
+            <span class="text-[8px] font-mono font-black px-1.5 py-0.5 rounded border ${isLocked ? 'bg-amber-950/95 border-amber-400/70 text-amber-200' : 'bg-gold/20 border-gold/50 text-gold'}">
+              ${isLocked ? '🎬 EP 1 FREE • ₹29' : '🔑 VIP'}
             </span>
           ` : `
             <span class="text-[8px] font-extrabold text-emerald-300 bg-emerald-950/90 border border-emerald-500/40 px-1.5 py-0.5 rounded font-mono">
@@ -1466,8 +1468,8 @@ class AppController {
           <!-- Netflix Hover Action Tray -->
           <div class="card-hover-actions absolute inset-x-0 bottom-2 px-2.5 flex items-center justify-between z-20">
             <div class="flex items-center gap-1.5">
-              <button class="quick-play-btn w-8 h-8 rounded-full bg-white hover:bg-white/90 text-black flex items-center justify-center text-xs font-bold shadow-lg hover:scale-110 transition-all cursor-pointer" data-id="${item.id}" title="Play Now">
-                ${isLocked ? '🔒' : '▶'}
+              <button class="quick-play-btn w-8 h-8 rounded-full bg-white hover:bg-white/90 text-black flex items-center justify-center text-xs font-bold shadow-lg hover:scale-110 transition-all cursor-pointer" data-id="${item.id}" title="${isLocked ? 'Play Free Chapter 1 Preview' : 'Play Now'}">
+                ▶
               </button>
               <button class="watchlist-toggle-btn w-8 h-8 rounded-full bg-[#2a2a2a]/80 border border-white/20 hover:border-white text-white flex items-center justify-center text-xs hover:scale-110 transition-all cursor-pointer" data-id="${item.id}" title="${isOnWatchlist ? 'Remove from My List' : 'Add to My List'}">
                 ${isOnWatchlist ? '✓' : '＋'}
@@ -1620,11 +1622,16 @@ class AppController {
       <div class="p-3.5 rounded-2xl bg-gradient-to-r from-amber-500/20 via-red-900/25 to-gold/20 border border-gold/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div class="space-y-0.5">
           <span class="text-[10px] font-mono font-black uppercase text-gold block">👁️ Watching Free Chapter 1 Preview (${chapters.length} Total Chapters)</span>
-          <p class="text-xs text-white/85 font-sans">Unlock Chapters 2–${chapters.length}, Full Sacred Book &amp; all 260+ Epics in 15 seconds via UPI.</p>
+          <p class="text-xs text-white/85 font-sans">Enjoying Chapter 1? Unlock Chapters 2–${chapters.length}, Full Sacred Book &amp; all 260+ Epics in 15 seconds via UPI.</p>
         </div>
-        <button type="button" onclick="window.openPaymentModal ? window.openPaymentModal('trial') : (window.appInstance && window.appInstance.openPaymentModal('trial'))" class="px-4 py-2 rounded-xl bg-gradient-to-r from-gold to-amber-400 text-black font-black text-xs uppercase tracking-wide shadow-lg shadow-gold/25 hover:scale-105 transition-all cursor-pointer whitespace-nowrap flex-shrink-0">
-          ⚡ Unlock All (₹29) ➔
-        </button>
+        <div class="flex items-center gap-2 flex-shrink-0">
+          <button type="button" onclick="window.openPaymentModal ? window.openPaymentModal('trial') : (window.appInstance && window.appInstance.openPaymentModal('trial'))" class="px-4 py-2 rounded-xl bg-gradient-to-r from-gold to-amber-400 text-black font-black text-xs uppercase tracking-wide shadow-lg shadow-gold/25 hover:scale-105 transition-all cursor-pointer whitespace-nowrap">
+            ⚡ Unlock All (₹29) ➔
+          </button>
+          <button type="button" onclick="window.openReferralModal?.()" class="px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs cursor-pointer whitespace-nowrap">
+            🎁 Share
+          </button>
+        </div>
       </div>
     ` : '';
 
@@ -3567,6 +3574,124 @@ class AppController {
         }
       });
     });
+  }
+
+  initAgeProfileExperience() {
+    const ageBtns = document.querySelectorAll('.age-profile-btn');
+    const spotlightEl = document.getElementById('age-mode-spotlight');
+    const seniorToggleBtn = document.getElementById('senior-text-toggle-btn');
+    const surpriseBtn = document.getElementById('ott-surprise-btn');
+    if (!ageBtns.length || !spotlightEl) return;
+
+    const AGE_CARDS = {
+      all: [
+        { icon: '🎬', title: 'Top 10 Heritage Epics', sub: '260+ Sagas • Ep 1 Free', href: '#library', tone: 'text-gold' },
+        { icon: '👶', title: 'Kids Gurukula & Math', sub: 'Panchatantra + Speed Math', href: 'vedic-math.html', tone: 'text-emerald-300' },
+        { icon: '🔮', title: 'Ram Shalaka & Kundali', sub: 'Free Oracle + ₹21 Remedy', href: '#ram-shalaka-sanctum', tone: 'text-purple-300' },
+        { icon: '🛕', title: '40+ Live Temple Darshan', sub: '24/7 Aarti for Elders', href: 'divya-darshana.html', tone: 'text-amber-300' }
+      ],
+      Kids: [
+        { icon: '🦁', title: 'Panchatantra Audio', sub: '5 Languages • Screen-Free', href: 'panchatantra-audio.html', tone: 'text-emerald-300' },
+        { icon: '🧮', title: 'Vedic Speed Math', sub: '3-Second Brain Tricks', href: 'vedic-math.html', tone: 'text-amber-300' },
+        { icon: '🏹', title: 'Little Hanuman & Epics', sub: 'Animated Moral Sagas', href: '#library', tone: 'text-gold' },
+        { icon: '☀️', title: 'Daily 5-Min Challenge', sub: 'Earn Coins & Certificates', action: 'daily', tone: 'text-sky-300' }
+      ],
+      Adults: [
+        { icon: '📜', title: '5-Min Gita AI Guru', sub: 'Career & Life Decisions', href: 'geeta-ai.html', tone: 'text-amber-300' },
+        { icon: '🧘', title: 'Mudra Stress Relief', sub: '5-Element Focus & Calm', href: 'mudra-therapy.html', tone: 'text-emerald-300' },
+        { icon: '🗺️', title: 'Heritage Site Explorer', sub: '14 Ancient Landmarks', href: '#explorer', tone: 'text-gold' },
+        { icon: '🔮', title: '2027 Kundali Combo', sub: 'Transit Alert + OTT (₹39)', href: '#sacred-39-seva', tone: 'text-purple-300' }
+      ],
+      Seniors: [
+        { icon: '🛕', title: '40+ Live Shrines 24/7', sub: 'Kashi, Tirupati, Shirdi', href: 'divya-darshana.html', tone: 'text-amber-300' },
+        { icon: '📿', title: 'Digital 108 Japa Mala', sub: 'Large Beads + Chanting', href: 'japa-mala.html', tone: 'text-gold' },
+        { icon: '🌙', title: '432Hz Vedic Nidra', sub: 'Deep Peace & Sleep Audio', href: 'vedic-nidra.html', tone: 'text-sky-300' },
+        { icon: '🙏', title: 'Bless Family / Grandkids', sub: 'Create HD Blessing Card', href: '#emotional-seva-studio', tone: 'text-pink-300' }
+      ]
+    };
+
+    const applySeniorReadable = (enabled) => {
+      document.documentElement.classList.toggle('senior-readable-mode', enabled);
+      if (seniorToggleBtn) {
+        seniorToggleBtn.className = enabled
+          ? 'px-3 py-1.5 rounded-full text-[11px] font-mono font-bold border border-gold bg-gold text-black shadow-md transition-all whitespace-nowrap cursor-pointer'
+          : 'px-3 py-1.5 rounded-full text-[11px] font-mono font-bold border border-white/15 bg-white/5 hover:border-gold/50 text-white/80 hover:text-gold transition-all whitespace-nowrap cursor-pointer';
+      }
+      try { localStorage.setItem('hs_senior_text', enabled ? '1' : '0'); } catch(e) {}
+    };
+
+    const applyAgeMode = (mode, syncPersona = true) => {
+      const resolved = AGE_CARDS[mode] ? mode : 'all';
+      ageBtns.forEach((b) => {
+        const active = b.getAttribute('data-age-mode') === resolved;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+
+      const cards = AGE_CARDS[resolved];
+      spotlightEl.innerHTML = cards.map((c) => {
+        const inner = `
+          <span class="text-xl sm:text-2xl flex-shrink-0">${c.icon}</span>
+          <div class="min-w-0 text-left">
+            <div class="text-xs font-extrabold ${c.tone} truncate">${c.title}</div>
+            <div class="text-[10.5px] text-white/65 truncate">${c.sub}</div>
+          </div>
+        `;
+        if (c.action === 'daily') {
+          return `<button type="button" onclick="window.openDailyGurukulaModal?.()" class="min-w-0 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-gold/40 flex items-center gap-2.5 transition-all cursor-pointer">${inner}</button>`;
+        }
+        return `<a href="${c.href}" class="min-w-0 p-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 hover:border-gold/40 flex items-center gap-2.5 transition-all">${inner}</a>`;
+      }).join('');
+
+      if (syncPersona) {
+        const personaTab = document.querySelector(`.persona-tab-btn[data-persona="${resolved}"]`);
+        if (personaTab) personaTab.click();
+      }
+      if (resolved === 'Seniors' && localStorage.getItem('hs_senior_text') !== '0') {
+        applySeniorReadable(true);
+      }
+      try { localStorage.setItem('hs_age_mode', resolved); } catch(e) {}
+    };
+
+    ageBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const mode = btn.getAttribute('data-age-mode') || 'all';
+        applyAgeMode(mode, true);
+      });
+    });
+
+    if (seniorToggleBtn) {
+      seniorToggleBtn.addEventListener('click', () => {
+        const next = !document.documentElement.classList.contains('senior-readable-mode');
+        applySeniorReadable(next);
+        if (typeof window.showAuthToast === 'function') {
+          window.showAuthToast(
+            next ? 'Large readable font & higher contrast enabled.' : 'Standard text size restored.',
+            next ? 'Senior Reading Mode ON' : 'Standard Mode',
+            '👓'
+          );
+        }
+      });
+    }
+
+    if (surpriseBtn) {
+      surpriseBtn.addEventListener('click', () => {
+        const allItems = (this.contentData && this.contentData.content) || [];
+        const pool = allItems.filter((x) => x && x.id && (!x.isPremium || (x.content && x.content.length)));
+        if (!pool.length) return;
+        const pick = pool[Math.floor(Math.random() * pool.length)];
+        const isAudio = !pick.videoUrl && (pick.category === 'Audiobooks & Legends' || pick.category === 'Ebook & Audio Series');
+        if (typeof window.showAuthToast === 'function') {
+          window.showAuthToast(`Now opening: ${pick.title}`, '🎲 Surprise Pick', '✨');
+        }
+        this.playContent(pick, isAudio);
+      });
+    }
+
+    const savedSenior = localStorage.getItem('hs_senior_text') === '1';
+    if (savedSenior) applySeniorReadable(true);
+    const savedMode = localStorage.getItem('hs_age_mode') || 'all';
+    applyAgeMode(savedMode, savedMode !== 'all');
   }
 
   setupSearch() {
@@ -6498,138 +6623,367 @@ class AppController {
     const filterBtns = document.querySelectorAll('.region-filter-btn');
     const mapPins = document.querySelectorAll('.map-pin');
     const radarStatus = document.getElementById('map-radar-status');
+    const visibleCountEl = document.getElementById('map-visible-count');
     const detailPanel = document.getElementById('map-detail-panel');
+    const crosshair = document.getElementById('explorer-crosshair');
+    const quickChipsContainer = document.getElementById('explorer-quick-chips');
     if (!mapPins.length) return;
 
     const siteData = {
-      taj: {
-        name: "Taj Mahal & Agra Fort",
-        region: "North",
-        era: "1632 CE • Yamuna Riverbank",
-        img: "/images/hampi.jpg",
-        desc: "Masterpiece of symmetrical marble engineering, inlaid pietra dura lapis lazuli, and complex hydraulic waterworks along the sacred Yamuna."
-      },
       kedarnath: {
+        short: "Kedarnath",
         name: "Kedarnath Jyotirlinga",
         region: "North",
+        regionKey: "north",
         era: "8th Century CE • 3,583m Himalayas",
-        img: "/images/kedarnath.jpg",
-        desc: "High-altitude architectural miracle built of massive interlocking stone slabs that survived a 400-year glacial Ice Age and recent catastrophic floods."
+        coords: "30.7352° N, 79.0669° E",
+        badge: "Panch Kedar • Jyotirlinga",
+        style: "Interlocking Ashlar Stone",
+        wonder: "400-Yr Ice Age Survivor",
+        insight: "Built from massive unmortared grey stone slabs engineered to flex under Himalayan snowmelt and seismic stress.",
+        img: "/images/temple_badrinath.jpg",
+        sagaId: "granth_kailash_axis_mundi",
+        desc: "High-altitude architectural miracle built of massive interlocking stone slabs that survived a 400-year glacial Ice Age and catastrophic floods."
+      },
+      redfort: {
+        short: "Red Fort",
+        name: "Lal Qila (Red Fort, Delhi)",
+        region: "North",
+        regionKey: "north",
+        era: "1648 CE • Yamuna Citadel",
+        coords: "28.6562° N, 77.2410° E",
+        badge: "UNESCO World Heritage",
+        style: "Sandstone Citadel",
+        wonder: "Nahr-i-Bihisht Channels",
+        insight: "Chilled Yamuna river water flowed through marble channels inside the pavilions for natural evaporative cooling.",
+        img: "/images/ashoka.jpg",
+        sagaId: "ashoka",
+        desc: "Octagonal red-sandstone citadel built along the Yamuna featuring Persian-inspired water channels, Diwan-i-Khas acoustics, and imperial astronomical halls."
+      },
+      taj: {
+        short: "Taj Mahal",
+        name: "Taj Mahal & Yamuna Gardens",
+        region: "North",
+        regionKey: "north",
+        era: "1632 CE • Agra",
+        coords: "27.1751° N, 78.0421° E",
+        badge: "UNESCO • Wonder of the World",
+        style: "Makrana Marble & Pietra Dura",
+        wonder: "Sal Wood River Wells",
+        insight: "Rested atop deep brick wells braced with moisture-strengthened sal timber that grows harder when fed by the Yamuna.",
+        img: "/images/taj_cover.jpg",
+        sagaId: "eb_unknown_knowledge_13",
+        desc: "Masterpiece of symmetrical marble engineering, inlaid pietra dura lapis lazuli, and complex subterranean hydraulic foundations along the sacred Yamuna."
       },
       varanasi: {
+        short: "Kashi",
         name: "Kashi Vishwanath & Ganga Ghats",
         region: "North",
+        regionKey: "north",
         era: "Ancient Continuous • 5,000+ Years",
-        img: "/images/varanasi.jpg",
-        desc: "The spiritual heart of Sanatana Dharma. 84 sacred stone ghats, Jyotirlinga sanctum, and eternal solar cosmic alignment."
+        coords: "25.3109° N, 83.0107° E",
+        badge: "12 Jyotirlingas • Moksha Puri",
+        style: "Nagara Stone & Crescent Ghats",
+        wonder: "84 Sacred River Ghats",
+        insight: "The crescent curve of the northward-flowing Ganga aligns the 84 stone ghats with sunrise rituals across every solstice.",
+        img: "/images/temple_haridwar.jpg",
+        sagaId: "granth_kalabhairava",
+        desc: "The living spiritual heart of Sanatana Dharma. 84 crescent stone ghats, Jyotirlinga sanctum, and unbroken Vedic scholarship across millennia."
       },
       hampi: {
+        short: "Hampi",
         name: "Vijayanagara & Vitthala Temple",
         region: "South",
+        regionKey: "south",
         era: "1336–1565 CE • Tungabhadra Valley",
+        coords: "15.3350° N, 76.4600° E",
+        badge: "UNESCO World Heritage",
+        style: "Vijayanagara Granite",
+        wonder: "56 Musical Pillars",
+        insight: "Monolithic colonettes resonate with Saptaswara frequencies (Sa-Re-Ga-Ma) tuned by mineral density and pillar geometry.",
         img: "/images/hampi.jpg",
-        desc: "World's second-largest medieval city featuring the iconic Stone Chariot and 56 musical acoustic pillars that emit Sa-Re-Ga-Ma notes when struck."
-      },
-      meenakshi: {
-        name: "Madurai Meenakshi Sundareswarar",
-        region: "South",
-        era: "6th Century BCE / 16th Century CE",
-        img: "/images/meenakshi.jpg",
-        desc: "Dravidian masterwork featuring 14 soaring Gopurams containing 33,000 sculpted celestial deities in polychrome stone."
+        sagaId: "hampi",
+        desc: "World's second-largest medieval metropolis featuring the iconic Stone Chariot and 56 musical acoustic pillars that emit classical notes when tapped."
       },
       brihad: {
+        short: "Brihadeeswarar",
         name: "Brihadeeswarar Temple (Thanjavur)",
         region: "South",
+        regionKey: "south",
         era: "1010 CE • Chola Empire",
-        img: "/images/brihadisvara.jpg",
-        desc: "Granite architectural marvel topped with an 80-tonne monolithic stone dome, built entirely without binding cement."
+        coords: "10.7828° N, 79.1318° E",
+        badge: "UNESCO • Great Living Chola",
+        style: "Granite Vimana (66m)",
+        wonder: "80-Tonne Monolith Dome",
+        insight: "Engineered with zero binding mortar using precision interlocking granite blocks and a 6 km earthen ramp to raise its summit.",
+        img: "/images/chola.jpg",
+        sagaId: "eb_extra_39",
+        desc: "Granite architectural marvel topped with an 80-tonne monolithic stone dome, built entirely without binding cement under Raja Raja Chola I."
+      },
+      meenakshi: {
+        short: "Meenakshi",
+        name: "Madurai Meenakshi Sundareswarar",
+        region: "South",
+        regionKey: "south",
+        era: "6th Century BCE / 16th Century CE",
+        coords: "9.9195° N, 78.1193° E",
+        badge: "Sacred Shakti Complex",
+        style: "Dravidian Polychrome Gopuram",
+        wonder: "1,000-Pillar Hall",
+        insight: "Designed as a concentric cosmic mandala around the Golden Lotus Tank, housing 33,000 sculpted deities across 14 towers.",
+        img: "/images/meenakshi.jpg",
+        sagaId: "meenakshi",
+        desc: "Dravidian masterwork featuring 14 soaring Gopurams containing 33,000 sculpted celestial figures and the famed Hall of a Thousand Pillars."
       },
       konark: {
+        short: "Konark",
         name: "Konark Sun Temple",
         region: "East",
+        regionKey: "east",
         era: "1250 CE • Eastern Ganga Dynasty",
-        img: "/images/konark_sun.jpg",
-        desc: "Massive 24-wheeled colossal stone chariot dedicated to Surya Bhagavan, functioning as a high-precision solar sundial."
+        coords: "19.8876° N, 86.0945° E",
+        badge: "UNESCO • Solar Monument",
+        style: "Kalinga Sandstone Chariot",
+        wonder: "24 Sundial Chariot Wheels",
+        insight: "Each 10-foot carved spoke wheel functions as an accurate astronomical sundial measuring time down to the minute.",
+        img: "/images/sundials.jpg",
+        sagaId: "sundials",
+        desc: "Massive 24-wheeled colossal stone chariot dedicated to Surya Bhagavan, functioning as a high-precision solar sundial on the Bay of Bengal coast."
       },
       nalanda: {
+        short: "Nalanda",
         name: "Nalanda Mahavihara Ruins",
         region: "East",
+        regionKey: "east",
         era: "5th Century CE • Ancient University",
-        img: "/images/nalanda.jpg",
-        desc: "Ancient world's greatest residential university hosting 10,000 scholars and 2,000 professors with a 9-million manuscript library."
+        coords: "25.1357° N, 85.4438° E",
+        badge: "UNESCO • Global Knowledge Hub",
+        style: "Fired-Brick Monastic Campus",
+        wonder: "9-Million Scroll Library",
+        insight: "Hosted 10,000 residential scholars and 2,000 teachers across multi-storey brick viharas and Dharmaganja library towers.",
+        img: "/images/maurya_dynasty.jpg",
+        sagaId: "eb_extra_88",
+        desc: "Ancient world's foremost residential university hosting scholars from across Asia with astronomy halls, debate courtyards, and nine-storey manuscript towers."
       },
       kamakhya: {
+        short: "Kamakhya",
         name: "Maa Kamakhya Temple",
         region: "East",
+        regionKey: "east",
         era: "8th Century CE • Nilachal Hills",
-        img: "/images/kamakhya.jpg",
-        desc: "One of the 51 sacred Shakti Peethas celebrated for profound Tantric metaphysics and subterranean natural spring shrine."
+        coords: "26.1664° N, 91.7055° E",
+        badge: "51 Shakti Peethas",
+        style: "Nilachala Shikhara Dome",
+        wonder: "Subterranean Spring Garbhagriha",
+        insight: "Instead of a stone idol, the deep cave sanctum reveres a natural rock fissure continuously bathed by an underground spring.",
+        img: "/images/shiva.jpg",
+        sagaId: "eb_extra_93",
+        desc: "One of the premier 51 sacred Shakti Peethas overlooking the Brahmaputra, celebrated for profound Tantric metaphysics and living spring sanctum."
       },
       ajanta: {
+        short: "Ajanta & Ellora",
         name: "Ajanta & Ellora Rock Caves",
         region: "West",
+        regionKey: "west",
         era: "2nd Century BCE – 10th Century CE",
-        img: "/images/ajanta.jpg",
-        desc: "Monolithic Kailasa Temple carved top-down from a single solid basalt mountain cliff, removing 200,000 tonnes of rock."
+        coords: "20.0258° N, 75.1790° E",
+        badge: "UNESCO • Monolithic Wonder",
+        style: "Top-Down Basalt Excavation",
+        wonder: "200,000-Tonne Cliff Carving",
+        insight: "Kailasa Temple (Cave 16) was chiselled top-down from a single living basalt cliff face with zero room for error.",
+        img: "/images/ellora_kailasa.jpg",
+        sagaId: "ajanta",
+        desc: "Monolithic Kailasa Temple and luminous mineral-pigment fresco caves carved directly out of solid volcanic Deccan basalt."
       },
       jaisalmer: {
+        short: "Jaisalmer",
         name: "Jaisalmer Golden Fort",
         region: "West",
+        regionKey: "west",
         era: "1156 CE • Thar Desert",
-        img: "/images/jaisalmer.jpg",
-        desc: "The world's only living golden sandstone fort, glowing amber in desert sunlight with ancient water harvesting reservoirs."
+        coords: "26.9124° N, 70.9120° E",
+        badge: "UNESCO • Living Hill Fort",
+        style: "Yellow Jurassic Sandstone",
+        wonder: "99 Desert Bastions",
+        insight: "Interlocking dry-fit yellow sandstone blocks and subterranean rain-harvesting lakes sustained thousands inside the Thar Desert.",
+        img: "/images/bhangarh_cover.jpg",
+        sagaId: "eb_unknown_knowledge_5",
+        desc: "The world's only living golden sandstone fort, glowing honey-amber in desert sunlight with intricate haveli stonework and desert water reservoirs."
       },
       dwarka: {
+        short: "Dwarka",
         name: "Dwarkadhish & Submerged Dwarka",
         region: "West",
+        regionKey: "west",
         era: "Ancient Marine Archaeology • Arabian Sea",
-        img: "/images/dwarka.jpg",
-        desc: "The legendary maritime kingdom of Lord Krishna, with underwater marine archaeological structures dating thousands of years."
+        coords: "22.2376° N, 68.9674° E",
+        badge: "Char Dham • Marine Site",
+        style: "Limestone Shikhara & Sea Walls",
+        wonder: "Underwater Sonar Walls",
+        insight: "Marine surveys off Gomti Ghat mapped dressed sandstone bastions and 100 kg triangular stone anchors beneath the Arabian Sea.",
+        img: "/images/thumb_dwarka_submerged_dec26.jpg",
+        sagaId: "new_dec_dwarka_submerged_mystery",
+        desc: "The legendary maritime kingdom of Lord Krishna, uniting the soaring five-storey Jagat Mandir with submerged coastal archaeology."
       },
       khajuraho: {
+        short: "Khajuraho",
         name: "Khajuraho Monument Group",
         region: "Central",
+        regionKey: "central",
         era: "950–1050 CE • Chandela Dynasty",
-        img: "/images/khajuraho.jpg",
-        desc: "UNESCO World Heritage pinnacle of Nagara temple architecture, celebrating Dharma, Artha, Kama, and Moksha."
+        coords: "24.8318° N, 79.9199° E",
+        badge: "UNESCO World Heritage",
+        style: "Panchayatana Nagara Spires",
+        wonder: "84 Ascending Shikharas",
+        insight: "Kandariya Mahadeva rises through 84 miniature mountain-peak spires joined without mortar via mortise-and-tenon stone joints.",
+        img: "/images/mysterious_ruins.jpg",
+        sagaId: "eb_extra_52",
+        desc: "UNESCO World Heritage pinnacle of Nagara temple geometry celebrating Dharma, Artha, Kama, and Moksha in sandstone relief."
       }
     };
 
+    const siteOrder = Object.keys(siteData);
+    let currentRegion = 'all';
+    let currentSiteKey = 'hampi';
+
+    const getVisibleKeys = () =>
+      currentRegion === 'all'
+        ? siteOrder
+        : siteOrder.filter((key) => siteData[key].regionKey === currentRegion);
+
+    const renderQuickChips = () => {
+      if (!quickChipsContainer) return;
+      const keys = getVisibleKeys();
+      quickChipsContainer.innerHTML = keys
+        .map((key) => {
+          const item = siteData[key];
+          const activeClass = key === currentSiteKey ? 'is-active' : '';
+          return `<button type="button" class="explorer-site-chip ${activeClass}" data-chip-site="${key}">${item.short}</button>`;
+        })
+        .join('');
+
+      quickChipsContainer.querySelectorAll('[data-chip-site]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          const k = chip.getAttribute('data-chip-site');
+          if (k) selectSite(k);
+        });
+      });
+    };
+
     const selectSite = (siteKey) => {
-      const site = siteData[siteKey] || siteData.hampi;
+      const resolvedKey = siteData[siteKey] ? siteKey : 'hampi';
+      currentSiteKey = resolvedKey;
+      const site = siteData[resolvedKey];
+
       if (radarStatus) {
-        radarStatus.textContent = '📡 LOCKED: ' + site.name.toUpperCase();
+        radarStatus.textContent = '📡 LOCKED: ' + site.short.toUpperCase();
       }
+
+      mapPins.forEach((pin) => {
+        const isMatch = pin.getAttribute('data-site') === resolvedKey;
+        pin.classList.toggle('is-active', isMatch);
+        pin.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+        if (isMatch && crosshair) {
+          crosshair.style.left = pin.style.left || getComputedStyle(pin).left;
+          crosshair.style.top = pin.style.top || getComputedStyle(pin).top;
+          crosshair.style.opacity = '1';
+        }
+      });
+
+      renderQuickChips();
+
+      const visibleKeys = getVisibleKeys();
+      const idx = Math.max(0, visibleKeys.indexOf(resolvedKey));
+      const total = visibleKeys.length || 1;
+      const prevKey = visibleKeys[(idx - 1 + total) % total];
+      const nextKey = visibleKeys[(idx + 1) % total];
 
       if (detailPanel) {
         detailPanel.innerHTML = `
           <div class="h-full flex flex-col justify-between space-y-4">
             <div class="space-y-3">
-              <div class="h-44 w-full rounded-2xl overflow-hidden relative border border-white/10">
-                <img src="${site.img}" class="w-full h-full object-cover" alt="${site.name}">
-                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent"></div>
-                <span class="absolute bottom-2.5 left-3 text-[9px] font-mono font-bold text-gold bg-black/70 px-2 py-0.5 rounded border border-gold/30 uppercase">
+              <div class="h-44 sm:h-48 w-full rounded-2xl overflow-hidden relative border border-white/15 bg-black/50">
+                <img src="${site.img}" onerror="this.onerror=null;this.src='/images/hampi.jpg';" class="w-full h-full object-cover transition-transform duration-500 hover:scale-105" alt="${site.name}">
+                <div class="absolute inset-0 bg-gradient-to-t from-[#080a12] via-black/25 to-transparent"></div>
+                <span class="absolute top-2.5 right-3 text-[9px] font-mono font-bold text-white px-2.5 py-0.5 rounded-full border border-white/20 backdrop-blur-sm" style="background: rgba(7, 8, 12, 0.85);">
+                  ${site.badge}
+                </span>
+                <span class="absolute bottom-2.5 left-3 text-[9px] font-mono font-bold text-gold px-2.5 py-0.5 rounded-full border border-gold/40 uppercase" style="background: rgba(7, 8, 12, 0.88);">
                   ${site.region} Region • ${site.era}
                 </span>
               </div>
-              <h3 class="text-xl font-bold font-serif text-white">${site.name}</h3>
-              <p class="text-xs text-white/70 leading-relaxed font-sans">${site.desc}</p>
+
+              <div>
+                <div class="flex items-center justify-between gap-2 text-[10px] font-mono text-white/50 mb-1">
+                  <span>📍 ${site.coords}</span>
+                  <span class="text-gold/90 font-bold">NODE ${idx + 1} / ${total}</span>
+                </div>
+                <h3 class="text-xl font-bold font-serif text-white leading-snug">${site.name}</h3>
+              </div>
+
+              <p class="text-xs text-white/75 leading-relaxed font-sans">${site.desc}</p>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div class="explorer-stat-pill">
+                  <div class="text-[9px] font-mono uppercase tracking-wider text-white/45">Architecture</div>
+                  <div class="text-[11px] font-bold text-white mt-0.5 line-clamp-1">${site.style}</div>
+                </div>
+                <div class="explorer-stat-pill">
+                  <div class="text-[9px] font-mono uppercase tracking-wider text-white/45">Key Marvel</div>
+                  <div class="text-[11px] font-bold text-gold mt-0.5 line-clamp-1">${site.wonder}</div>
+                </div>
+              </div>
+
+              <div class="explorer-insight-box">
+                <div class="text-[9px] font-mono font-bold uppercase tracking-wider text-gold mb-0.5">✨ Engineering &amp; Sacred Insight</div>
+                <p class="text-[11px] text-white/80 leading-relaxed font-sans">${site.insight}</p>
+              </div>
             </div>
-            <div class="pt-3 border-t border-white/10 flex gap-2.5">
-              <a href="#library" class="flex-1 py-2.5 bg-gold text-black hover:bg-gold/90 font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-md">
-                <span>▶ Watch Saga</span>
-              </a>
-              <a href="#divya-darshana" class="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-bold text-xs uppercase rounded-xl transition-all flex items-center justify-center gap-1">
-                <span>🛕 Darshana</span>
-              </a>
+
+            <div class="space-y-2.5 pt-3 border-t border-white/10">
+              <div class="flex gap-2">
+                <button type="button" id="explorer-watch-saga-btn" class="flex-1 py-2.5 bg-gold text-black hover:bg-gold/90 font-extrabold text-xs uppercase tracking-wider rounded-xl transition-all flex items-center justify-center gap-1.5 shadow-md cursor-pointer">
+                  <span>▶ Watch Chronicle</span>
+                </button>
+                <a href="divya-darshana.html" class="px-4 py-2.5 bg-white/10 hover:bg-white/20 border border-white/10 text-white font-bold text-xs uppercase rounded-xl transition-all flex items-center justify-center gap-1">
+                  <span>🛕 Darshana</span>
+                </a>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
+                <button type="button" id="explorer-prev-btn" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white/75 hover:text-white transition-all cursor-pointer">
+                  ← Prev
+                </button>
+                <a href="maha-yatra.html" class="text-[10px] font-bold text-gold/85 hover:text-gold uppercase tracking-wider transition-colors">
+                  🧭 Open 3D Maha-Yatra →
+                </a>
+                <button type="button" id="explorer-next-btn" class="px-3 py-1.5 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white/75 hover:text-white transition-all cursor-pointer">
+                  Next →
+                </button>
+              </div>
             </div>
           </div>
         `;
+
+        const watchBtn = document.getElementById('explorer-watch-saga-btn');
+        if (watchBtn) {
+          watchBtn.addEventListener('click', () => {
+            if (site.sagaId && typeof this.playContent === 'function') {
+              this.playContent(site.sagaId, false);
+            } else {
+              document.getElementById('library')?.scrollIntoView({ behavior: 'smooth' });
+            }
+          });
+        }
+        const prevBtn = document.getElementById('explorer-prev-btn');
+        if (prevBtn) prevBtn.addEventListener('click', () => selectSite(prevKey));
+        const nextBtn = document.getElementById('explorer-next-btn');
+        if (nextBtn) nextBtn.addEventListener('click', () => selectSite(nextKey));
       }
     };
 
     // Bind map pin clicks
-    mapPins.forEach(pin => {
+    mapPins.forEach((pin) => {
       pin.addEventListener('click', (e) => {
         e.preventDefault();
         const siteKey = pin.getAttribute('data-site');
@@ -6638,24 +6992,39 @@ class AppController {
     });
 
     // Bind region filter buttons
-    filterBtns.forEach(btn => {
+    filterBtns.forEach((btn) => {
       btn.addEventListener('click', (e) => {
         e.preventDefault();
-        const reg = btn.getAttribute('data-region');
+        const reg = btn.getAttribute('data-region') || 'all';
+        currentRegion = reg;
 
-        filterBtns.forEach(b => {
-          b.className = "region-filter-btn px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase border border-white/10 hover:border-gold/30 text-white/70 cursor-pointer transition-all";
+        filterBtns.forEach((b) => {
+          b.className = 'region-filter-btn px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase border border-white/10 hover:border-gold/40 text-white/75 cursor-pointer transition-all';
+          b.setAttribute('aria-pressed', 'false');
         });
-        btn.className = "region-filter-btn px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase border border-gold bg-gold text-black shadow-lg cursor-pointer transition-all";
+        btn.className = 'region-filter-btn px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase border border-gold bg-gold text-black shadow-lg cursor-pointer transition-all';
+        btn.setAttribute('aria-pressed', 'true');
 
-        mapPins.forEach(pin => {
+        let visibleCount = 0;
+        let firstVisibleKey = null;
+        mapPins.forEach((pin) => {
           const pinReg = pin.getAttribute('data-region');
-          if (reg === 'all' || pinReg === reg) {
-            pin.style.display = 'block';
-          } else {
-            pin.style.display = 'none';
+          const matches = reg === 'all' || pinReg === reg;
+          pin.style.display = matches ? 'block' : 'none';
+          if (matches) {
+            visibleCount += 1;
+            if (!firstVisibleKey) firstVisibleKey = pin.getAttribute('data-site');
           }
         });
+
+        if (visibleCountEl) visibleCountEl.textContent = String(visibleCount);
+
+        const visibleKeys = getVisibleKeys();
+        if (!visibleKeys.includes(currentSiteKey) && firstVisibleKey) {
+          selectSite(firstVisibleKey);
+        } else {
+          selectSite(currentSiteKey);
+        }
       });
     });
 

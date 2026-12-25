@@ -585,10 +585,69 @@
         title: '📖 Granthalaya Epics',
         badge: 'Books',
         text: "📖 Read 26 illustrated Indian epics, Ramayana, Mahabharata, Upanishads & Vedic audiobooks on Sanatana360: https://www.sanatana360.com/?ref=GURUKULA50"
+      },
+      {
+        id: 'parents',
+        title: '💝 Parents & Seniors',
+        badge: 'Elders',
+        text: "🙏 Namaste! Watch 40+ Live Temples (Kashi, Tirupati, Shirdi, Ayodhya), Morning Suprabhatam, 108 Japa Mala & 432Hz Bhajans ad-free on Sanatana360: https://www.sanatana360.com/?ref=GURUKULA50"
       }
     ];
 
     window.currentShareIndex = 0;
+
+    window.getPersonalReferralCode = function() {
+      try {
+        var raw = (localStorage.getItem('hs_user_name') || '').trim();
+        if (raw && raw !== 'Guest' && raw !== 'Scholar' && raw !== 'Guest Explorer') {
+          var clean = raw.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 8);
+          if (clean.length >= 3) return clean + '50';
+        }
+      } catch(e) {}
+      return 'GURUKULA50';
+    };
+
+    window.updateReferralProgressUI = function() {
+      try {
+        var code = window.getPersonalReferralCode();
+        var link = 'https://www.sanatana360.com/?ref=' + encodeURIComponent(code);
+        var linkInput = document.getElementById('referral-link-input');
+        var codeBadge = document.getElementById('referral-code-badge');
+        if (linkInput) linkInput.value = link;
+        if (codeBadge) codeBadge.textContent = code + ' (₹50 OFF Annual)';
+
+        var shares = parseInt(localStorage.getItem('hs_referral_shares') || '0', 10) || 0;
+        var capped = Math.min(shares, 3);
+        var pct = Math.round((capped / 3) * 100);
+        var countEl = document.getElementById('referral-progress-count');
+        var barEl = document.getElementById('referral-progress-bar');
+        var statusEl = document.getElementById('referral-reward-status');
+
+        if (countEl) countEl.textContent = capped + ' / 3 Shared';
+        if (barEl) barEl.style.width = pct + '%';
+        if (statusEl) {
+          if (capped >= 3) {
+            statusEl.textContent = '🎉 Bonus Unlocked! Extra 3-Day VIP Trial & ₹50 Annual Coupon Active';
+            statusEl.className = 'text-[11px] font-bold text-emerald-300';
+          } else {
+            statusEl.textContent = 'Share with ' + (3 - capped) + ' more friend' + (3 - capped === 1 ? '' : 's') + ' or family group to unlock bonus VIP days!';
+            statusEl.className = 'text-[11px] text-amber-200/85';
+          }
+        }
+      } catch(e) {}
+    };
+
+    window.logReferralShare = function() {
+      try {
+        var shares = parseInt(localStorage.getItem('hs_referral_shares') || '0', 10) || 0;
+        var next = Math.min(shares + 1, 99);
+        localStorage.setItem('hs_referral_shares', String(next));
+        window.updateReferralProgressUI();
+        if (next === 3 && typeof window.showAuthToast === 'function') {
+          window.showAuthToast('3/3 Family Shares Completed! Bonus VIP perk & ₹50 Annual Coupon unlocked.', 'Referral Milestone 🎉', '🎁');
+        }
+      } catch(e) {}
+    };
 
     window.openReferralModal = function() {
       try {
@@ -597,6 +656,7 @@
           m.classList.remove('hidden');
           m.classList.add('flex');
           m.style.display = 'flex';
+          window.updateReferralProgressUI();
           window.selectShareTemplate(window.currentShareIndex || 0);
         }
       } catch(e) {
@@ -621,8 +681,9 @@
       try {
         window.currentShareIndex = index;
         var tpl = window.SHARE_TEMPLATES[index] || window.SHARE_TEMPLATES[0];
+        var code = window.getPersonalReferralCode();
         var txtArea = document.getElementById('share-message-preview');
-        if (txtArea) txtArea.value = tpl.text;
+        if (txtArea) txtArea.value = tpl.text.replace(/GURUKULA50/g, code);
 
         var allPills = document.querySelectorAll('.share-template-pill');
         allPills.forEach(function(p, i) {
@@ -647,9 +708,11 @@
     window.shareTo = function(platform) {
       try {
         var msg = window.getShareMessage();
-        var url = 'https://www.sanatana360.com/?ref=GURUKULA50';
+        var code = window.getPersonalReferralCode();
+        var url = 'https://www.sanatana360.com/?ref=' + encodeURIComponent(code);
         var encodedMsg = encodeURIComponent(msg);
         var encodedUrl = encodeURIComponent(url);
+        window.logReferralShare();
 
         if (platform === 'whatsapp') {
           window.open('https://api.whatsapp.com/send?text=' + encodedMsg, '_blank');

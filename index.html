@@ -259,7 +259,7 @@
   }
   </script>
   <link rel="stylesheet" href="tailwind-built.css?v=170.0">
-  <link rel="stylesheet" href="styles.css?v=170.0">
+  <link rel="stylesheet" href="styles.css?v=170.6">
   <link rel="stylesheet" href="flipbook.css?v=143.0" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300..800&display=swap" media="print" onload="this.media='all'">
   <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=Outfit:wght@300..800&display=swap"></noscript>
@@ -723,6 +723,39 @@
     <!-- Content injected dynamically via app.js -->
   </section>
 
+  <!-- ── 👨‍👩‍👧‍👦 AGE-GROUP PROFILE SWITCHER ("Who's Watching Today?" • Kids, Adults & Seniors) ── -->
+  <section id="age-profile-hub" class="w-full max-w-7xl min-w-0 mx-auto px-3 sm:px-6 pt-4 pb-1">
+    <div class="age-spotlight-shell rounded-2xl p-3 sm:p-4 space-y-3">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-2.5 min-w-0">
+        <div class="flex items-center gap-2 flex-wrap min-w-0">
+          <span class="px-2.5 py-0.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-[10px] font-mono font-black uppercase tracking-wider">✨ One Hub For All Ages</span>
+          <h2 class="text-sm sm:text-base font-black font-serif text-white">Who&apos;s Watching Today?</h2>
+        </div>
+
+        <div class="w-full md:w-auto max-w-full flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar pb-0.5 min-w-0" role="group" aria-label="Choose Age Experience">
+          <button type="button" class="age-profile-btn active" data-age-mode="all" aria-pressed="true">
+            <span>🌟</span><span>All Ages</span>
+          </button>
+          <button type="button" class="age-profile-btn" data-age-mode="Kids" aria-pressed="false">
+            <span>👶</span><span>Kids (4–14)</span>
+          </button>
+          <button type="button" class="age-profile-btn" data-age-mode="Adults" aria-pressed="false">
+            <span>🧑</span><span>Adults (18–50)</span>
+          </button>
+          <button type="button" class="age-profile-btn" data-age-mode="Seniors" aria-pressed="false">
+            <span>🧓</span><span>Seniors (55+)</span>
+          </button>
+          <button type="button" id="senior-text-toggle-btn" class="px-3 py-1.5 rounded-full text-[11px] font-mono font-bold border border-white/15 bg-white/5 hover:border-gold/50 text-white/80 hover:text-gold transition-all whitespace-nowrap cursor-pointer" title="Increase text readability for elders">
+            <span>A+</span> <span class="hidden sm:inline">Large Text</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dynamic Age-Curated Strip (Populated by app.js) -->
+      <div id="age-mode-spotlight" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-2.5"></div>
+    </div>
+  </section>
+
   <!-- ── 🎯 START HERE: 4-PATH USER INTENT ORGANIZER (Simple, Beautiful, Guided) ── -->
   <section id="start-here-navigator" class="max-w-7xl mx-auto px-3 sm:px-6 pt-5 pb-2 space-y-4">
     <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
@@ -839,60 +872,6 @@
         <span class="text-[9px] font-mono text-blue-300/80 mt-0.5">432Hz Healing</span>
       </a>
 
-    </div>
-  </section>
-
-  <!-- ── 🌐 SANATANA360 SISTER PORTALS CROSS-MARKETING HUB (Gita • Shlokawise • Ramayana) ── -->
-  <section id="sanatana360-ecosystem" class="max-w-7xl mx-auto px-3 sm:px-6 pt-2 pb-1">
-    <div class="rounded-2xl bg-gradient-to-r from-[#12101d] via-[#0c101a] to-[#17110b] border border-gold/30 p-3 sm:p-4 shadow-xl">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-2.5">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-2 py-0.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-[9.5px] font-mono font-black uppercase tracking-wider">🌐 Sanatana360 Network</span>
-          <h3 class="text-xs sm:text-sm font-black font-serif text-white">Explore Our Specialized Scripture Portals (Free Access)</h3>
-        </div>
-        <span class="text-[10px] font-mono text-white/50 hidden md:inline">Seamless cross-learning across Gita, Sanskrit AI &amp; Ramayana</span>
-      </div>
-
-      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-        <!-- 1. Gita.sanatana360.com -->
-        <a href="https://gita.sanatana360.com/" target="_blank" rel="noopener noreferrer" class="group p-3 rounded-xl bg-[#090b13] hover:bg-[#141726] border border-amber-500/35 hover:border-amber-400 transition-all flex items-center gap-3 shadow-md">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/50 flex items-center justify-center text-xl flex-shrink-0 group-hover:scale-105 transition-transform">📖</div>
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center justify-between gap-1">
-              <span class="text-xs font-black font-serif text-amber-200 group-hover:text-gold truncate">Bhagavad Gita Portal</span>
-              <span class="text-[9px] font-mono text-emerald-400 bg-emerald-500/15 px-1.5 py-0.2 rounded flex-shrink-0">700 Shlokas ↗</span>
-            </div>
-            <p class="text-[10.5px] text-white/65 line-clamp-1 mt-0.5">18 Chapters in Kannada &amp; English, HD Video &amp; Krishna AI</p>
-            <span class="text-[9.5px] font-mono text-amber-400/80 block mt-0.5">gita.sanatana360.com</span>
-          </div>
-        </a>
-
-        <!-- 2. Shlokawise.sanatana360.com -->
-        <a href="https://shlokawise.sanatana360.com/" target="_blank" rel="noopener noreferrer" class="group p-3 rounded-xl bg-[#090b13] hover:bg-[#141726] border border-sky-500/35 hover:border-sky-400 transition-all flex items-center gap-3 shadow-md">
-          <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/50 flex items-center justify-center text-xl flex-shrink-0 group-hover:scale-105 transition-transform">🔍</div>
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center justify-between gap-1">
-              <span class="text-xs font-black font-serif text-sky-200 group-hover:text-sky-300 truncate">Shlokawise AI Analyzer</span>
-              <span class="text-[9px] font-mono text-sky-300 bg-sky-500/15 px-1.5 py-0.2 rounded flex-shrink-0">Sanskrit AI ↗</span>
-            </div>
-            <p class="text-[10.5px] text-white/65 line-clamp-1 mt-0.5">Instant Word-by-Word Sanskrit Translation &amp; Grammar</p>
-            <span class="text-[9.5px] font-mono text-sky-400/80 block mt-0.5">shlokawise.sanatana360.com</span>
-          </div>
-        </a>
-
-        <!-- 3. Ramayana.sanatana360.com -->
-        <a href="https://ramayana.sanatana360.com/" target="_blank" rel="noopener noreferrer" class="group p-3 rounded-xl bg-[#090b13] hover:bg-[#141726] border border-orange-500/35 hover:border-orange-400 transition-all flex items-center gap-3 shadow-md">
-          <div class="w-10 h-10 rounded-xl bg-orange-500/15 border border-orange-400/50 flex items-center justify-center text-xl flex-shrink-0 group-hover:scale-105 transition-transform">🏹</div>
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center justify-between gap-1">
-              <span class="text-xs font-black font-serif text-orange-200 group-hover:text-amber-300 truncate">Sri Rama Journey Portal</span>
-              <span class="text-[9px] font-mono text-orange-300 bg-orange-500/15 px-1.5 py-0.2 rounded flex-shrink-0">7 Kandas ↗</span>
-            </div>
-            <p class="text-[10.5px] text-white/65 line-clamp-1 mt-0.5">Interactive Ramayana Map, Audio Slokas &amp; AI Companion</p>
-            <span class="text-[9.5px] font-mono text-orange-400/80 block mt-0.5">ramayana.sanatana360.com</span>
-          </div>
-        </a>
-      </div>
     </div>
   </section>
 
@@ -1181,8 +1160,11 @@
         <!-- Rendered dynamically by app.js -->
       </div>
 
-      <!-- ── 🏷️ PRIME VIDEO / NETFLIX OTT CATEGORY FILTER RIBBON ── -->
+      <!-- ── 🏷️ PRIME VIDEO / NETFLIX OTT CATEGORY FILTER RIBBON + SURPRISE ME ── -->
       <div class="ott-genre-ribbon flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 pt-1 scroll-smooth">
+        <button type="button" id="ott-surprise-btn" class="px-4 py-2 rounded-full text-xs font-black transition-all border border-emerald-400/60 bg-emerald-500/20 hover:bg-emerald-500 hover:text-black text-emerald-200 shadow-md flex-shrink-0 cursor-pointer flex items-center gap-1.5" title="Play a curated free or Episode-1 preview chronicle">
+          <span>🎲</span><span>Surprise Me</span>
+        </button>
         <button class="ott-filter-pill active px-4 py-2 rounded-full text-xs font-bold transition-all border border-gold bg-gradient-to-r from-gold to-amber-500 text-black shadow-md shadow-gold/20 flex-shrink-0 cursor-pointer" data-category="all">✨ All Sagas</button>
         <button class="ott-filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all border border-amber-400/50 hover:border-gold text-amber-200 bg-amber-500/15 hover:bg-amber-500/25 flex-shrink-0 cursor-pointer" data-category="new">🆕 New This Month (Dec)</button>
         <button class="ott-filter-pill px-4 py-2 rounded-full text-xs font-bold transition-all border border-white/10 hover:border-gold/40 text-white/80 bg-white/5 hover:bg-white/10 flex-shrink-0 cursor-pointer" data-category="top10">🏆 Top 10 in India</button>
@@ -1219,37 +1201,89 @@
           </div>
           <div class="space-y-1">
             <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-gold/20 border border-gold/50 text-gold text-[10px] font-mono font-black uppercase tracking-wider">
-              <span>🔥 70% OFF LIMITED TIME BLESSING PASS</span>
+              <span>🔥 70% OFF • 4,200+ FAMILIES JOINED THIS MONTH</span>
             </div>
             <h3 class="text-lg sm:text-2xl font-black font-serif text-white leading-tight">
               Unlock All 260+ Sacred Epics, 40+ Live Shrines &amp; Audiobooks for Just <span class="text-gold font-mono">₹29</span>
             </h3>
             <p class="text-xs sm:text-sm text-white/70 max-w-2xl font-sans">
-              Instant 7-Day All-Access Pass &bull; No Ads &bull; 4K Ultra HD &bull; Vedic Sleep Stories &bull; 24/7 AI Sevak Chat Support
+              Covers Kids Gurukula, Adult Clarity &amp; Senior Live Darshan &bull; Zero Ads &bull; 4K Ultra HD &bull; 24/7 AI Sevak
             </p>
           </div>
         </div>
 
-        <div class="flex flex-col sm:flex-row items-center gap-3 w-full lg:w-auto flex-shrink-0">
-          <button onclick="window.openPaymentModal ? window.openPaymentModal('trial') : (window.appInstance && window.appInstance.openPaymentModal('trial'))" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-gradient-to-r from-gold via-amber-400 to-yellow-500 hover:from-gold/90 hover:to-amber-500 text-black font-black text-sm uppercase tracking-wider shadow-xl shadow-gold/30 hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap">
+        <div class="flex flex-col sm:flex-row items-center gap-2.5 w-full lg:w-auto flex-shrink-0">
+          <button onclick="window.openPaymentModal ? window.openPaymentModal('trial') : (window.appInstance && window.appInstance.openPaymentModal('trial'))" class="w-full sm:w-auto px-5 py-3.5 rounded-2xl bg-gradient-to-r from-gold via-amber-400 to-yellow-500 hover:from-gold/90 hover:to-amber-500 text-black font-black text-sm uppercase tracking-wider shadow-xl shadow-gold/30 hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap">
             <span>⚡</span>
-            <span>Activate ₹29 Pass Now</span>
+            <span>Activate ₹29 Pass</span>
             <span>➔</span>
           </button>
-          <div class="text-[10px] text-emerald-400 font-bold flex items-center gap-1 text-center sm:text-left">
-            <span>✓</span> <span>UPI, GPay, Paytm, Cards</span>
-          </div>
+          <button type="button" onclick="window.openReferralModal?.()" class="w-full sm:w-auto px-4 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs uppercase tracking-wider transition-all flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap">
+            <span>🎁</span>
+            <span>Refer / Gift</span>
+          </button>
         </div>
       </div>
 
       <!-- Trust Badges Bar -->
       <div class="mt-4 pt-3.5 border-t border-gold/20 flex flex-wrap items-center justify-between gap-2 text-[10px] sm:text-xs text-white/60 font-mono">
         <span class="flex items-center gap-1 text-gold">💳 Cashfree UPI &amp; Cards</span>
-        <span class="flex items-center gap-1 text-emerald-400">⚡ Instant Digital Activation</span>
+        <span class="flex items-center gap-1 text-emerald-400">⚡ Instant Family Activation</span>
         <span class="flex items-center gap-1 text-amber-300">🤖 24/7 Instant AI Sevak Support</span>
-        <span class="flex items-center gap-1 text-white/70">✨ Cancel Anytime</span>
+        <span class="flex items-center gap-1 text-white/70">✨ 7-Day Money-Back Guarantee</span>
       </div>
     </div>
+
+    <!-- ── 🌐 SANATANA360 SISTER PORTALS CROSS-MARKETING HUB (Below Main OTT Showcase) ── -->
+    <section id="sanatana360-ecosystem" class="pt-1 pb-1">
+      <div class="rounded-2xl bg-gradient-to-r from-[#12101d] via-[#0c101a] to-[#17110b] border border-gold/30 p-3.5 sm:p-4 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 mb-2.5">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2 py-0.5 rounded-full bg-gold/15 border border-gold/40 text-gold text-[9.5px] font-mono font-black uppercase tracking-wider">🌐 Sanatana360 Network</span>
+            <h3 class="text-xs sm:text-sm font-black font-serif text-white">Explore Our Specialized Scripture Portals (Free Access)</h3>
+          </div>
+          <span class="text-[10px] font-mono text-white/50 hidden md:inline">Seamless cross-learning across Gita, Sanskrit AI &amp; Ramayana</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <a href="https://gita.sanatana360.com/" target="_blank" rel="noopener noreferrer" class="group p-3 rounded-xl bg-[#090b13] hover:bg-[#141726] border border-amber-500/35 hover:border-amber-400 transition-all flex items-center gap-3 shadow-md">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-400/50 flex items-center justify-center text-xl flex-shrink-0 group-hover:scale-105 transition-transform">📖</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-black font-serif text-amber-200 group-hover:text-gold truncate">Bhagavad Gita Portal</span>
+                <span class="text-[9px] font-mono text-emerald-400 bg-emerald-500/15 px-1.5 py-0.2 rounded flex-shrink-0">700 Shlokas ↗</span>
+              </div>
+              <p class="text-[10.5px] text-white/65 line-clamp-1 mt-0.5">18 Chapters in Kannada &amp; English, HD Video &amp; Krishna AI</p>
+              <span class="text-[9.5px] font-mono text-amber-400/80 block mt-0.5">gita.sanatana360.com</span>
+            </div>
+          </a>
+
+          <a href="https://shlokawise.sanatana360.com/" target="_blank" rel="noopener noreferrer" class="group p-3 rounded-xl bg-[#090b13] hover:bg-[#141726] border border-sky-500/35 hover:border-sky-400 transition-all flex items-center gap-3 shadow-md">
+            <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/50 flex items-center justify-center text-xl flex-shrink-0 group-hover:scale-105 transition-transform">🔍</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-black font-serif text-sky-200 group-hover:text-sky-300 truncate">Shlokawise AI Analyzer</span>
+                <span class="text-[9px] font-mono text-sky-300 bg-sky-500/15 px-1.5 py-0.2 rounded flex-shrink-0">Sanskrit AI ↗</span>
+              </div>
+              <p class="text-[10.5px] text-white/65 line-clamp-1 mt-0.5">Instant Word-by-Word Sanskrit Translation &amp; Grammar</p>
+              <span class="text-[9.5px] font-mono text-sky-400/80 block mt-0.5">shlokawise.sanatana360.com</span>
+            </div>
+          </a>
+
+          <a href="https://ramayana.sanatana360.com/" target="_blank" rel="noopener noreferrer" class="group p-3 rounded-xl bg-[#090b13] hover:bg-[#141726] border border-orange-500/35 hover:border-orange-400 transition-all flex items-center gap-3 shadow-md">
+            <div class="w-10 h-10 rounded-xl bg-orange-500/15 border border-orange-400/50 flex items-center justify-center text-xl flex-shrink-0 group-hover:scale-105 transition-transform">🏹</div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-black font-serif text-orange-200 group-hover:text-amber-300 truncate">Sri Rama Journey Portal</span>
+                <span class="text-[9px] font-mono text-orange-300 bg-orange-500/15 px-1.5 py-0.2 rounded flex-shrink-0">7 Kandas ↗</span>
+              </div>
+              <p class="text-[10.5px] text-white/65 line-clamp-1 mt-0.5">Interactive Ramayana Map, Audio Slokas &amp; AI Companion</p>
+              <span class="text-[9.5px] font-mono text-orange-400/80 block mt-0.5">ramayana.sanatana360.com</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
 
     <!-- ── 🧭 SANATANA GUIDED SADHANA & GOAL COMPASS (LINEAR A ➔ B ➔ C ➔ D JOURNEY) ── -->
     <section id="guided-sadhana-hub" class="space-y-8 scroll-mt-28">
@@ -1572,162 +1606,216 @@
     
     <!-- Map Explorer -->
     <section id="explorer" class="scroll-mt-24">
-      <div class="text-center max-w-2xl mx-auto mb-8">
-        <span class="text-[10px] font-bold text-gold uppercase tracking-widest block mb-2">Interactive Learning</span>
-        <h2 class="text-3xl md:text-4xl font-bold font-serif text-white mb-4">Heritage Site Explorer</h2>
-        <p class="text-sm text-white/60">Select ancient cities and wonders on the historical quadrant map to reveal their cultural significance.</p>
+      <div class="text-center max-w-3xl mx-auto mb-7">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold/10 border border-gold/30 mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold animate-pulse"></span>
+          <span class="text-[10px] font-mono font-bold text-gold uppercase tracking-widest">Interactive Sacred Atlas • 14 Landmarks</span>
+        </div>
+        <h2 class="text-3xl md:text-4xl font-bold font-serif text-white mb-3">Heritage Site Explorer</h2>
+        <p class="text-sm text-white/65 max-w-xl mx-auto">Lock onto ancient cities, Jyotirlingas, and architectural marvels across India to inspect their era, engineering secrets, and connected chronicles.</p>
       </div>
 
       <!-- Region Filter Tabs -->
-      <div class="flex items-center justify-center gap-2 overflow-x-auto no-scrollbar pb-4 max-w-2xl mx-auto">
-        <button class="region-filter-btn px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase border border-gold bg-gold text-black shadow-lg" data-region="all">📍 All Regions</button>
-        <button class="region-filter-btn px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase border border-white/10 hover:border-gold/30 text-white/70" data-region="north">🏔️ North</button>
-        <button class="region-filter-btn px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase border border-white/10 hover:border-gold/30 text-white/70" data-region="south">🌴 South</button>
-        <button class="region-filter-btn px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase border border-white/10 hover:border-gold/30 text-white/70" data-region="east">🌅 East</button>
-        <button class="region-filter-btn px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase border border-white/10 hover:border-gold/30 text-white/70" data-region="west">🏜️ West</button>
-        <button class="region-filter-btn px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase border border-white/10 hover:border-gold/30 text-white/70" data-region="central">🏛️ Central</button>
+      <div class="flex items-center justify-center gap-2 flex-wrap pb-5 max-w-4xl mx-auto">
+        <button class="region-filter-btn px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase border border-gold bg-gold text-black shadow-lg cursor-pointer transition-all" data-region="all" aria-pressed="true">📍 All (14)</button>
+        <button class="region-filter-btn px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase border border-white/10 hover:border-gold/40 text-white/75 cursor-pointer transition-all" data-region="north" aria-pressed="false">🏔️ North (4)</button>
+        <button class="region-filter-btn px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase border border-white/10 hover:border-gold/40 text-white/75 cursor-pointer transition-all" data-region="south" aria-pressed="false">🌴 South (3)</button>
+        <button class="region-filter-btn px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase border border-white/10 hover:border-gold/40 text-white/75 cursor-pointer transition-all" data-region="east" aria-pressed="false">🌅 East (3)</button>
+        <button class="region-filter-btn px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase border border-white/10 hover:border-gold/40 text-white/75 cursor-pointer transition-all" data-region="west" aria-pressed="false">🏜️ West (3)</button>
+        <button class="region-filter-btn px-4 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase border border-white/10 hover:border-gold/40 text-white/75 cursor-pointer transition-all" data-region="central" aria-pressed="false">🏛️ Central (1)</button>
       </div>
 
-      <div class="grid lg:grid-cols-5 gap-8 items-stretch">
+      <div class="grid lg:grid-cols-5 gap-6 items-stretch">
         <!-- Interactive Quadrant Map -->
-        <div class="lg:col-span-3 bg-white/5 border border-white/5 rounded-3xl p-6 relative overflow-hidden flex flex-col justify-between min-h-[460px]">
-          <!-- Grid BG Lines -->
-          <div class="absolute inset-0 grid grid-cols-8 grid-rows-8 opacity-[0.03] pointer-events-none">
-            <div class="border border-white"></div><div class="border border-white"></div><div class="border border-white"></div><div class="border border-white"></div>
-            <div class="border border-white"></div><div class="border border-white"></div><div class="border border-white"></div><div class="border border-white"></div>
-            <div class="border border-white"></div><div class="border border-white"></div><div class="border border-white"></div><div class="border border-white"></div>
-          </div>
-          
-          <div class="flex justify-between text-[10px] font-mono text-white/40 tracking-wider">
-            <span>REGION: IND-SUB</span>
-            <span id="map-radar-status" class="text-gold animate-pulse">📡 SCANNING RADAR ACTIVE...</span>
+        <div class="lg:col-span-3 explorer-scanner-shell rounded-3xl p-5 sm:p-6 relative overflow-hidden flex flex-col justify-between">
+          <!-- Subtle CSS Grid Overlay -->
+          <div class="explorer-grid-overlay"></div>
+
+          <!-- Top Telemetry Header -->
+          <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono tracking-wider">
+            <span class="px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-white/70">SECTOR: BHARAT-GEO • <span id="map-visible-count" class="text-gold font-bold">14</span> NODES</span>
+            <span id="map-radar-status" class="px-2.5 py-1 rounded-full bg-gold/10 border border-gold/30 text-gold font-bold">📡 SCANNING RADAR ACTIVE...</span>
           </div>
 
-          <!-- Stylized Marker Map Plot -->
-          <div class="relative w-full h-80 my-auto flex items-center justify-center" style="background: radial-gradient(circle, rgba(212,175,55,0.02) 0%, transparent 70%);">
-            <!-- Map Outlines (Stylized) -->
-            <div class="absolute w-96 h-72 bg-gold/5 rounded-full filter blur-3xl opacity-20"></div>
-            
-            <!-- Site Pins -->
-            
+          <!-- Stylized Map Plot with India Silhouette & Radar Sweep -->
+          <div class="explorer-map-stage">
+            <!-- Concentric Radar Rings -->
+            <div class="explorer-ring explorer-ring-outer"></div>
+            <div class="explorer-ring explorer-ring-mid"></div>
+            <div class="explorer-ring explorer-ring-inner"></div>
+            <div class="explorer-radar-sweep"></div>
+
+            <!-- Compass Rose -->
+            <div class="explorer-compass">
+              🧭 N ↑
+            </div>
+
+            <!-- Stylized India Subcontinent Silhouette SVG -->
+            <svg id="explorer-india-svg" viewBox="0 0 400 440" class="w-full h-full pointer-events-none select-none" aria-hidden="true">
+              <defs>
+                <radialGradient id="indiaFillGrad" cx="50%" cy="46%" r="54%">
+                  <stop offset="0%" stop-color="rgba(212,175,55,0.22)" />
+                  <stop offset="65%" stop-color="rgba(212,175,55,0.08)" />
+                  <stop offset="100%" stop-color="rgba(212,175,55,0.02)" />
+                </radialGradient>
+              </defs>
+              <!-- Mainland India Contour -->
+              <path
+                d="M158,28 L184,22 L205,34 L208,58 L224,78 L244,96 L278,108 L302,102 L322,94 L350,96 L368,112 L352,132 L338,144 L344,166 L326,174 L310,162 L292,164 L286,188 L272,216 L248,256 L220,308 L206,356 L190,398 L176,406 L160,378 L142,330 L126,282 L114,242 L96,214 L68,208 L64,188 L88,178 L80,152 L106,120 L126,96 L140,66 Z"
+                fill="url(#indiaFillGrad)"
+                stroke="rgba(212,175,55,0.48)"
+                stroke-width="1.6"
+                stroke-linejoin="round"
+              />
+              <!-- Subtle Sacred River & Meridian Arcs -->
+              <path d="M174,66 Q216,118 272,150" fill="none" stroke="rgba(56,189,248,0.28)" stroke-width="1.2" stroke-dasharray="3 3" />
+              <path d="M126,246 Q180,260 232,278" fill="none" stroke="rgba(251,191,36,0.22)" stroke-width="1" stroke-dasharray="3 3" />
+              <!-- Sri Lanka Silhouette -->
+              <path d="M214,394 C224,394 232,408 228,424 C222,434 210,432 206,418 C204,406 208,394 214,394 Z" fill="rgba(212,175,55,0.06)" stroke="rgba(212,175,55,0.3)" stroke-width="1.1" />
+            </svg>
+
+            <!-- Active Target Lock Crosshair -->
+            <div id="explorer-crosshair" class="explorer-crosshair" style="left: 39%; top: 69%;"></div>
+
+            <!-- Site Pins (inline percentages guarantee exact SVG alignment) -->
             <!-- NORTH -->
-            <button class="map-pin absolute top-[28%] left-[49%] group transition-all" data-site="taj" data-region="north">
+            <button type="button" class="map-pin absolute group transition-all" style="top: 16%; left: 45%;" data-site="kedarnath" data-region="north" aria-label="Kedarnath Jyotirlinga">
               <span class="relative flex h-3.5 w-3.5">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-gold border border-black shadow"></span>
               </span>
-              <span class="absolute left-1/2 -translate-x-1/2 bottom-5 bg-black/80 border border-white/10 text-white text-[9px] font-bold py-0.5 px-2 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Taj Mahal</span>
+              <span class="pin-label absolute left-1/2 bottom-5 bg-black/90 border border-white/15 text-white text-[9px] font-bold py-0.5 px-2 rounded-full whitespace-nowrap">Kedarnath</span>
             </button>
 
-            <button class="map-pin absolute top-[15%] left-[54%] group transition-all" data-site="kedarnath" data-region="north">
+            <button type="button" class="map-pin absolute group transition-all" style="top: 24%; left: 40%;" data-site="redfort" data-region="north" aria-label="Red Fort">
               <span class="relative flex h-3.5 w-3.5">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-gold border border-black shadow"></span>
               </span>
-              <span class="absolute left-1/2 -translate-x-1/2 bottom-5 bg-black/80 border border-white/10 text-white text-[9px] font-bold py-0.5 px-2 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Kedarnath</span>
+              <span class="pin-label absolute left-1/2 bottom-5 bg-black/90 border border-white/15 text-white text-[9px] font-bold py-0.5 px-2 rounded-full whitespace-nowrap">Red Fort</span>
             </button>
 
-            <button class="map-pin absolute top-[24%] left-[45%] group transition-all" data-site="redfort" data-region="north">
+            <button type="button" class="map-pin absolute group transition-all" style="top: 30%; left: 44%;" data-site="taj" data-region="north" aria-label="Taj Mahal">
               <span class="relative flex h-3.5 w-3.5">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-gold border border-black shadow"></span>
               </span>
-              <span class="absolute left-1/2 -translate-x-1/2 bottom-5 bg-black/80 border border-white/10 text-white text-[9px] font-bold py-0.5 px-2 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Red Fort</span>
+              <span class="pin-label absolute left-1/2 bottom-5 bg-black/90 border border-white/15 text-white text-[9px] font-bold py-0.5 px-2 rounded-full whitespace-nowrap">Taj Mahal</span>
+            </button>
+
+            <button type="button" class="map-pin absolute group transition-all" style="top: 35%; left: 55%;" data-site="varanasi" data-region="north" aria-label="Kashi Vishwanath">
+              <span class="relative flex h-3.5 w-3.5">
+                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-gold opacity-75"></span>
+                <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-gold border border-black shadow"></span>
+              </span>
+              <span class="pin-label absolute left-1/2 bottom-5 bg-black/90 border border-white/15 text-white text-[9px] font-bold py-0.5 px-2 rounded-full whitespace-nowrap">Kashi</span>
             </button>
 
             <!-- SOUTH -->
-            <button class="map-pin absolute top-[74%] left-[43%] group transition-all" data-site="hampi" data-region="south">
+            <button type="button" class="map-pin absolute group transition-all" style="top: 68%; left: 40%;" data-site="hampi" data-region="south" aria-label="Hampi">
               <span class="relative flex h-3.5 w-3.5">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-500 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-amber-500 border border-black shadow"></span>
               </span>
-              <span class="absolute left-1/2 -translate-x-1/2 bottom-5 bg-black/80 border border-white/10 text-white text-[9px] font-bold py-0.5 px-2 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Hampi</span>
+              <span class="pin-label absolute left-1/2 bottom-5 bg-black/90 border border-white/15 text-white text-[9px] font-bold py-0.5 px-2 rounded-full whitespace-nowrap">Hampi</span>
             </button>
 
-            <button class="map-pin absolute top-[85%] left-[48%] group transition-all" data-site="meenakshi" data-region="south">
+            <button type="button" class="map-pin absolute group transition-all" style="top: 80%; left: 48%;" data-site="brihad" data-region="south" aria-label="Brihadeeswarar">
               <span class="relative flex h-3.5 w-3.5">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-500 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-amber-500 border border-black shadow"></span>
               </span>
-              <span class="absolute left-1/2 -translate-x-1/2 bottom-5 bg-black/80 border border-white/10 text-white text-[9px] font-bold py-0.5 px-2 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Meenakshi Temple</span>
+              <span class="pin-label absolute left-1/2 bottom-5 bg-black/90 border border-white/15 text-white text-[9px] font-bold py-0.5 px-2 rounded-full whitespace-nowrap">Brihadeeswarar</span>
             </button>
 
-            <button class="map-pin absolute top-[79%] left-[51%] group transition-all" data-site="brihad" data-region="south">
+            <button type="button" class="map-pin absolute group transition-all" style="top: 86%; left: 44%;" data-site="meenakshi" data-region="south" aria-label="Meenakshi Temple">
               <span class="relative flex h-3.5 w-3.5">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-500 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-amber-500 border border-black shadow"></span>
               </span>
-              <span class="absolute left-1/2 -translate-x-1/2 bottom-5 bg-black/80 border border-white/10 text-white text-[9px] font-bold py-0.5 px-2 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Brihadeeswarar</span>
+              <span class="pin-label absolute left-1/2 bottom-5 bg-black/90 border border-white/15 text-white text-[9px] font-bold py-0.5 px-2 rounded-full whitespace-nowrap">Meenakshi Temple</span>
             </button>
 
             <!-- EAST -->
-            <button class="map-pin absolute top-[58%] left-[64%] group transition-all" data-site="konark" data-region="east">
+            <button type="button" class="map-pin absolute group transition-all" style="top: 55%; left: 62%;" data-site="konark" data-region="east" aria-label="Konark Sun Temple">
               <span class="relative flex h-3.5 w-3.5">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-rose-500 border border-black shadow"></span>
               </span>
-              <span class="absolute left-1/2 -translate-x-1/2 bottom-5 bg-black/80 border border-white/10 text-white text-[9px] font-bold py-0.5 px-2 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Konark Temple</span>
+              <span class="pin-label absolute left-1/2 bottom-5 bg-black/90 border border-white/15 text-white text-[9px] font-bold py-0.5 px-2 rounded-full whitespace-nowrap">Konark Temple</span>
             </button>
 
-            <button class="map-pin absolute top-[44%] left-[60%] group transition-all" data-site="nalanda" data-region="east">
+            <button type="button" class="map-pin absolute group transition-all" style="top: 39%; left: 64%;" data-site="nalanda" data-region="east" aria-label="Nalanda Ruins">
               <span class="relative flex h-3.5 w-3.5">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-rose-500 border border-black shadow"></span>
               </span>
-              <span class="absolute left-1/2 -translate-x-1/2 bottom-5 bg-black/80 border border-white/10 text-white text-[9px] font-bold py-0.5 px-2 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Nalanda Ruins</span>
+              <span class="pin-label absolute left-1/2 bottom-5 bg-black/90 border border-white/15 text-white text-[9px] font-bold py-0.5 px-2 rounded-full whitespace-nowrap">Nalanda Ruins</span>
             </button>
 
-            <button class="map-pin absolute top-[38%] left-[78%] group transition-all" data-site="kamakhya" data-region="east">
+            <button type="button" class="map-pin absolute group transition-all" style="top: 34%; left: 81%;" data-site="kamakhya" data-region="east" aria-label="Kamakhya Temple">
               <span class="relative flex h-3.5 w-3.5">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-500 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-rose-500 border border-black shadow"></span>
               </span>
-              <span class="absolute left-1/2 -translate-x-1/2 bottom-5 bg-black/80 border border-white/10 text-white text-[9px] font-bold py-0.5 px-2 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Kamakhya Temple</span>
+              <span class="pin-label absolute left-1/2 bottom-5 bg-black/90 border border-white/15 text-white text-[9px] font-bold py-0.5 px-2 rounded-full whitespace-nowrap">Kamakhya Temple</span>
             </button>
 
             <!-- WEST -->
-            <button class="map-pin absolute top-[54%] left-[38%] group transition-all" data-site="ajanta" data-region="west">
+            <button type="button" class="map-pin absolute group transition-all" style="top: 56%; left: 37%;" data-site="ajanta" data-region="west" aria-label="Ajanta & Ellora Caves">
               <span class="relative flex h-3.5 w-3.5">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-teal-400 border border-black shadow"></span>
               </span>
-              <span class="absolute left-1/2 -translate-x-1/2 bottom-5 bg-black/80 border border-white/10 text-white text-[9px] font-bold py-0.5 px-2 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Ajanta Caves</span>
+              <span class="pin-label absolute left-1/2 bottom-5 bg-black/90 border border-white/15 text-white text-[9px] font-bold py-0.5 px-2 rounded-full whitespace-nowrap">Ajanta Caves</span>
             </button>
 
-            <button class="map-pin absolute top-[38%] left-[32%] group transition-all" data-site="jaisalmer" data-region="west">
+            <button type="button" class="map-pin absolute group transition-all" style="top: 34%; left: 26%;" data-site="jaisalmer" data-region="west" aria-label="Jaisalmer Fort">
               <span class="relative flex h-3.5 w-3.5">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-teal-400 border border-black shadow"></span>
               </span>
-              <span class="absolute left-1/2 -translate-x-1/2 bottom-5 bg-black/80 border border-white/10 text-white text-[9px] font-bold py-0.5 px-2 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Jaisalmer Fort</span>
+              <span class="pin-label absolute left-1/2 bottom-5 bg-black/90 border border-white/15 text-white text-[9px] font-bold py-0.5 px-2 rounded-full whitespace-nowrap">Jaisalmer Fort</span>
             </button>
 
-            <button class="map-pin absolute top-[50%] left-[24%] group transition-all" data-site="dwarka" data-region="west">
+            <button type="button" class="map-pin absolute group transition-all" style="top: 48%; left: 20%;" data-site="dwarka" data-region="west" aria-label="Dwarka Temple">
               <span class="relative flex h-3.5 w-3.5">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-teal-400 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-teal-400 border border-black shadow"></span>
               </span>
-              <span class="absolute left-1/2 -translate-x-1/2 bottom-5 bg-black/80 border border-white/10 text-white text-[9px] font-bold py-0.5 px-2 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Dwarka Temple</span>
+              <span class="pin-label absolute left-1/2 bottom-5 bg-black/90 border border-white/15 text-white text-[9px] font-bold py-0.5 px-2 rounded-full whitespace-nowrap">Dwarka</span>
             </button>
 
             <!-- CENTRAL -->
-            <button class="map-pin absolute top-[44%] left-[50%] group transition-all" data-site="khajuraho" data-region="central">
+            <button type="button" class="map-pin absolute group transition-all" style="top: 42%; left: 48%;" data-site="khajuraho" data-region="central" aria-label="Khajuraho">
               <span class="relative flex h-3.5 w-3.5">
                 <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-purple-500 opacity-75"></span>
                 <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-purple-500 border border-black shadow"></span>
               </span>
-              <span class="absolute left-1/2 -translate-x-1/2 bottom-5 bg-black/80 border border-white/10 text-white text-[9px] font-bold py-0.5 px-2 rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity duration-300">Khajuraho</span>
+              <span class="pin-label absolute left-1/2 bottom-5 bg-black/90 border border-white/15 text-white text-[9px] font-bold py-0.5 px-2 rounded-full whitespace-nowrap">Khajuraho</span>
             </button>
-
           </div>
 
-          <div class="text-[10px] text-white/50 text-center font-mono uppercase tracking-wider">
-            Click nodes on the coordinates scanner to lock telemetry
+          <!-- Quick Jump Site Ribbon -->
+          <div class="relative z-10 pt-3 border-t border-white/10 space-y-2.5">
+            <div id="explorer-quick-chips" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+              <!-- Populated dynamically by initMapExplorer() -->
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[10px] font-mono text-white/50">
+              <div class="flex items-center gap-3 flex-wrap">
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-gold"></span> North</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-amber-500"></span> South</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span> East</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-teal-400"></span> West</span>
+                <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-purple-500"></span> Central</span>
+              </div>
+              <span class="uppercase tracking-wider text-white/40">Tap pin or chip to lock</span>
+            </div>
           </div>
         </div>
 
         <!-- Site Detail card -->
-        <div class="lg:col-span-2 bg-white/5 border border-white/5 rounded-3xl p-6 flex flex-col justify-between" id="map-detail-panel">
+        <div class="lg:col-span-2 explorer-detail-shell rounded-3xl p-5 sm:p-6 flex flex-col justify-between" id="map-detail-panel">
           <div class="my-auto text-center p-8" id="map-detail-empty">
             <span class="text-4xl text-white/20 block mb-3">🗺️</span>
             <h4 class="font-bold font-serif text-lg text-white mb-1">Telemetry Offline</h4>
@@ -3256,9 +3344,17 @@
 
     <section id="pricing" class="scroll-mt-24 max-w-6xl mx-auto my-16 px-4">
       <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-[10px] font-bold text-gold uppercase tracking-widest block mb-2">Choose Your Sacred Dakshina Plan</span>
+        <span class="text-[10px] font-bold text-gold uppercase tracking-widest block mb-2">One Family Plan • Kids, Adults &amp; Seniors</span>
         <h2 class="text-3xl font-bold font-serif text-white mb-3">Instant Access Plans (₹21 &bull; ₹29 &bull; ₹39 &bull; ₹399)</h2>
-        <p class="text-sm text-white/60">Cashfree UPI &amp; Cards &bull; Instant Activation &bull; 7-Day Money-Back Guarantee.</p>
+        <p class="text-sm text-white/65">Annual Family VIP is just <strong class="text-gold">₹1.09/day</strong> for the whole household &bull; Cashfree UPI &amp; Cards &bull; 7-Day Money-Back Guarantee.</p>
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+          <button type="button" onclick="window.openPaymentModal ? window.openPaymentModal('annual') : null" class="px-4 py-2 rounded-full bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/50 text-emerald-300 text-xs font-bold cursor-pointer transition-all">
+            💝 Gift Annual Family VIP (₹399) to Parents
+          </button>
+          <button type="button" onclick="window.openReferralModal?.()" class="px-4 py-2 rounded-full bg-gold/15 hover:bg-gold/25 border border-gold/40 text-gold text-xs font-bold cursor-pointer transition-all">
+            🎁 Refer 3 Friends = Bonus VIP Days
+          </button>
+        </div>
       </div>
 
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
@@ -5092,16 +5188,27 @@
       </div>
 
       <!-- Referral Link & Code Copy Bar -->
-      <div class="bg-[#141724] border border-gold/30 rounded-2xl p-3.5 space-y-2">
+      <div class="bg-[#141724] border border-gold/30 rounded-2xl p-3.5 space-y-2.5">
         <div class="flex items-center justify-between text-[10px] font-mono text-gold uppercase tracking-wider font-bold">
           <span>Your Referral Link &amp; Code</span>
-          <span class="text-emerald-400">GURUKULA50 (₹50 OFF)</span>
+          <span id="referral-code-badge" class="text-emerald-400">GURUKULA50 (₹50 OFF Annual)</span>
         </div>
         <div class="flex items-center gap-2">
           <input type="text" readonly id="referral-link-input" value="https://www.sanatana360.com/?ref=GURUKULA50" class="w-full bg-[#090b12] border border-white/15 rounded-xl px-3 py-2 text-xs text-white/90 font-mono focus:outline-none select-all truncate">
           <button type="button" onclick="window.shareTo('copy_link')" class="px-3.5 py-2 rounded-xl bg-gold hover:bg-amber-400 text-black font-extrabold text-xs whitespace-nowrap transition-all shadow-md cursor-pointer flex-shrink-0 flex items-center gap-1">
             <span>🔗</span> <span>Copy</span>
           </button>
+        </div>
+        <!-- 3-Share Milestone Reward Progress -->
+        <div class="pt-2 border-t border-white/10 space-y-1.5">
+          <div class="flex items-center justify-between text-[10.5px] font-mono">
+            <span class="text-white/80 font-bold">🎯 Invite 3 Friends = Extra VIP Days</span>
+            <span id="referral-progress-count" class="text-gold font-bold">0 / 3 Shared</span>
+          </div>
+          <div class="referral-progress-track">
+            <div id="referral-progress-bar" class="referral-progress-fill" style="width: 0%;"></div>
+          </div>
+          <p id="referral-reward-status" class="text-[11px] text-amber-200/85">Share with 3 friends or family groups to unlock bonus VIP days!</p>
         </div>
       </div>
 
@@ -5124,6 +5231,10 @@
           <button type="button" onclick="window.selectShareTemplate(3, this)" class="share-template-pill p-2 rounded-xl bg-[#141826] text-white/80 border border-white/10 hover:border-gold text-xs font-bold text-left transition-all flex items-center justify-between cursor-pointer">
             <span>📖 Granthalaya Epics</span>
             <span class="text-[8px] font-mono uppercase bg-white/10 px-1 py-0.5 rounded">Books</span>
+          </button>
+          <button type="button" onclick="window.selectShareTemplate(4, this)" class="col-span-2 share-template-pill p-2 rounded-xl bg-[#141826] text-white/80 border border-white/10 hover:border-gold text-xs font-bold text-left transition-all flex items-center justify-between cursor-pointer">
+            <span>💝 Invite Parents &amp; Seniors (40+ Live Temples &amp; Bhajans)</span>
+            <span class="text-[8px] font-mono uppercase bg-amber-500/20 text-amber-300 px-1.5 py-0.5 rounded">Elders</span>
           </button>
         </div>
       </div>
@@ -5237,11 +5348,11 @@
     </button>
   </div>
 
-  <script src="auth-helpers.js?v=169.2" defer></script>
+  <script src="auth-helpers.js?v=170.6" defer></script>
   <script src="legal-map-helpers.js?v=166.0" defer></script>
   <script src="flipbook.js?v=143.0" defer></script>
   <script type="module" src="data.js?v=167.0"></script>
-  <script type="module" src="app-prod.js?v=170.1"></script>
+  <script type="module" src="app-prod.js?v=170.6"></script>
   <script src="seva-studio.js?v=168.0" defer></script>
   <script src="ai-sevak-chat.js?v=161.0" defer></script>
 </body>

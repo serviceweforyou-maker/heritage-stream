@@ -1,13 +1,13 @@
-// Sanatana360 Service Worker v170.1
-const CACHE_NAME = 'sanatana360-cache-v170-1';
+// Sanatana360 Service Worker v170.6
+const CACHE_NAME = 'sanatana360-cache-v170-6';
 
 // Critical versioned static assets for offline fallback
 const CRITICAL_ASSETS = [
   '/tailwind-built.css?v=170.0',
-  '/styles.css?v=170.0',
-  '/auth-helpers.js?v=169.2',
+  '/styles.css?v=170.6',
+  '/auth-helpers.js?v=170.6',
   '/legal-map-helpers.js?v=166.0',
-  '/app-prod.js?v=170.1',
+  '/app-prod.js?v=170.6',
   '/seva-studio.js?v=168.0',
   '/data.js?v=167.0',
   '/ai-sevak-chat.js?v=161.0',

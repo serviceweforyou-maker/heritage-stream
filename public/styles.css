@@ -483,7 +483,321 @@ header#main-header {
 #play-zone,
 footer {
   content-visibility: auto;
-  contain-intrinsic-size: 400px;
+  contain-intrinsic-size: 720px;
+}
+
+/* ── HERITAGE SITE EXPLORER ENRICHMENT ── */
+.explorer-scanner-shell {
+  background: radial-gradient(circle at 50% 45%, rgba(212, 175, 55, 0.08) 0%, rgba(12, 15, 25, 0.94) 68%, rgba(7, 8, 12, 0.98) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 60px -24px rgba(0, 0, 0, 0.9);
+  min-height: 510px;
+}
+
+.explorer-grid-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 44px 44px;
+  pointer-events: none;
+}
+
+.explorer-map-stage {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  height: 380px;
+  margin: 0.75rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (max-width: 480px) {
+  .explorer-map-stage {
+    height: 320px;
+  }
+}
+
+.explorer-ring {
+  position: absolute;
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.explorer-ring-outer {
+  inset: 16px;
+  border: 1px solid rgba(212, 175, 55, 0.11);
+}
+
+.explorer-ring-mid {
+  inset: 56px;
+  border: 1px dashed rgba(255, 255, 255, 0.09);
+}
+
+.explorer-ring-inner {
+  inset: 104px;
+  border: 1px solid rgba(212, 175, 55, 0.16);
+}
+
+.explorer-compass {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 10;
+  font-size: 10px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  color: rgba(251, 191, 36, 0.85);
+  background: rgba(7, 8, 12, 0.72);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  border-radius: 9999px;
+  padding: 2px 9px;
+  pointer-events: none;
+}
+
+.explorer-detail-shell {
+  background: linear-gradient(160deg, rgba(20, 24, 38, 0.92) 0%, rgba(10, 12, 20, 0.97) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 60px -24px rgba(0, 0, 0, 0.9);
+}
+
+.explorer-radar-sweep {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 360px;
+  height: 360px;
+  margin-left: -180px;
+  margin-top: -180px;
+  border-radius: 9999px;
+  background: conic-gradient(from 0deg, rgba(212, 175, 55, 0.16) 0deg, rgba(212, 175, 55, 0.03) 48deg, transparent 90deg, transparent 360deg);
+  animation: explorerSweep 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes explorerSweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explorer-radar-sweep {
+    animation: none;
+  }
+}
+
+.explorer-crosshair {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1), top 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+  z-index: 12;
+}
+
+.explorer-crosshair::before,
+.explorer-crosshair::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1.5px dashed rgba(212, 175, 55, 0.78);
+}
+
+.explorer-crosshair::after {
+  inset: 8px;
+  border-style: solid;
+  border-color: rgba(251, 191, 36, 0.9);
+  box-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
+}
+
+.map-pin {
+  transform: translate(-50%, -50%);
+  z-index: 15;
+  cursor: pointer;
+}
+
+.map-pin .pin-label {
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition: opacity 0.22s ease, transform 0.22s ease, border-color 0.22s ease;
+  pointer-events: none;
+}
+
+.map-pin:hover .pin-label,
+.map-pin:focus-visible .pin-label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.map-pin.is-active {
+  z-index: 25;
+  transform: translate(-50%, -50%) scale(1.25);
+}
+
+.map-pin.is-active .pin-label {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  background: rgba(15, 18, 28, 0.95);
+  border-color: rgba(212, 175, 55, 0.7);
+  color: #fbbf24;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.75);
+}
+
+.explorer-site-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.75);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.explorer-site-chip:hover {
+  border-color: rgba(212, 175, 55, 0.45);
+  color: #ffffff;
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.explorer-site-chip.is-active {
+  border-color: #d4af37;
+  background: rgba(212, 175, 55, 0.2);
+  color: #fde68a;
+  box-shadow: 0 0 14px rgba(212, 175, 55, 0.22);
+}
+
+.explorer-stat-pill {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 0.875rem;
+  padding: 0.5rem 0.65rem;
+}
+
+.explorer-insight-box {
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.1), rgba(245, 158, 11, 0.04));
+  border: 1px solid rgba(212, 175, 55, 0.26);
+  border-radius: 0.875rem;
+  padding: 0.65rem 0.85rem;
+}
+
+/* ── MOBILE HEADER FIT (<480px: prevents Menu/Sign-In clipping at 390px, even in Senior Mode) ── */
+@media (max-width: 480px) {
+  #main-header {
+    font-size: 14px;
+  }
+  #main-header .max-w-7xl {
+    padding-left: 10px !important;
+    padding-right: 10px !important;
+    gap: 6px !important;
+  }
+  #main-header a[href="/"] span:first-child {
+    font-size: 15px !important;
+  }
+  #search-input {
+    width: 68px !important;
+    height: 30px !important;
+    padding-left: 22px !important;
+    padding-right: 6px !important;
+    font-size: 11px !important;
+  }
+  #header-get-pass-btn {
+    height: 30px !important;
+    padding: 0 8px !important;
+    font-size: 11px !important;
+  }
+  #header-auth-btn {
+    display: none !important;
+  }
+  #mobile-menu-btn {
+    width: 32px !important;
+    height: 32px !important;
+  }
+}
+
+/* ── SENIOR READABLE MODE (55+ Accessibility Toggle) ── */
+html.senior-readable-mode {
+  font-size: 18px;
+}
+
+html.senior-readable-mode body {
+  line-height: 1.72;
+}
+
+html.senior-readable-mode .text-white\/60,
+html.senior-readable-mode .text-white\/65,
+html.senior-readable-mode .text-white\/70 {
+  color: rgba(255, 255, 255, 0.9) !important;
+}
+
+/* ── AGE PROFILE BAR & SPOTLIGHT ── */
+.age-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.82);
+  transition: all 0.22s ease;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.age-profile-btn:hover {
+  border-color: rgba(212, 175, 55, 0.5);
+  color: #ffffff;
+  background: rgba(212, 175, 55, 0.1);
+}
+
+.age-profile-btn.active {
+  background: linear-gradient(90deg, #d4af37, #f59e0b);
+  border-color: #fde68a;
+  color: #07080c;
+  box-shadow: 0 6px 20px -6px rgba(212, 175, 55, 0.65);
+}
+
+#age-profile-hub {
+  width: 100%;
+  min-width: 0;
+  max-width: 80rem;
+}
+
+.age-spotlight-shell {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  background: linear-gradient(135deg, rgba(22, 26, 42, 0.92) 0%, rgba(11, 14, 24, 0.96) 100%);
+  border: 1px solid rgba(212, 175, 55, 0.28);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 18px 42px -20px rgba(0, 0, 0, 0.85);
+}
+
+/* ── REFERRAL PROGRESS TRACK ── */
+.referral-progress-track {
+  width: 100%;
+  height: 0.55rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+.referral-progress-fill {
+  height: 100%;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #10b981, #d4af37, #f59e0b);
+  transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 img {
